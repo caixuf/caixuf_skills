@@ -183,6 +183,28 @@ def _prune_enabled_lines(text: str, forbidden: list[str]) -> str:
     return "\n".join(out) + "\n"
 
 
+# 角色 profile 绝不能持有前台 bot 的平台凭据：一个平台 token 只能服务一个网关，
+# 网关启动时的 profile reconcile 会把共用凭据判成 MULTIPLEX 冲突，bot 归先声明它的 profile。
+ENV_DENY_PREFIXES = ("FEISHU_", "HERMES_FEISHU_CARD_")
+
+
+def _filter_env(text: str) -> tuple[str, list[str]]:
+    """Return env text without platform-credential keys, plus the dropped key names."""
+    kept: list[str] = []
+    dropped: list[str] = []
+    for line in text.splitlines():
+        stripped = line.strip()
+        key = stripped.split("=", 1)[0].strip() if "=" in stripped and not stripped.startswith("#") else ""
+        if key and key.startswith(ENV_DENY_PREFIXES):
+            dropped.append(key)
+            continue
+        kept.append(line)
+    out = "\n".join(kept)
+    if text.endswith("\n"):
+        out += "\n"
+    return out, sorted(set(dropped))
+
+
 def sync_role_config(spec: dict, paths: dict, rid: str, role: dict, apply: bool) -> dict:
     import yaml
     _agentcore(paths["engine"])
@@ -205,11 +227,24 @@ def sync_role_config(spec: dict, paths: dict, rid: str, role: dict, apply: bool)
         _write_text(target, text, mode=0o600)
         result["written"] = True
     env_src, env_dst = paths["home"] / ".env", profile / ".env"
-    if apply and env_src.is_file() and not env_dst.is_file():
-        profile.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(env_src, env_dst)
-        os.chmod(env_dst, 0o600)
-        result["env_copied"] = True
+    if env_src.is_file() and not env_dst.is_file():
+        wanted, dropped_src = _filter_env(env_src.read_text(encoding="utf-8"))
+        result["env_would_create"] = True
+        result["env_dropped_keys"] = dropped_src
+        if apply:
+            profile.mkdir(parents=True, exist_ok=True)
+            _write_text(env_dst, wanted, mode=0o600)
+            result["env_copied"] = True
+    elif env_dst.is_file():
+        current_env = env_dst.read_text(encoding="utf-8")
+        pruned, dropped_dst = _filter_env(current_env)
+        result["env_dropped_keys"] = dropped_dst
+        if pruned != current_env:
+            result["env_would_prune"] = True
+            if apply:
+                result["env_backup"] = _backup(env_dst)
+                _write_text(env_dst, pruned, mode=0o600)
+                result["env_pruned"] = True
     return result
 
 
