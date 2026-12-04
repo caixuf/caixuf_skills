@@ -43,6 +43,25 @@
 - 13:19:52 到 13:20:14 曾在上一版网关上完成一次真实往返：用户消息进入网关消息表，助手回复生成，delivery obligation 状态为 delivered。该证据属于重启前的进程，不代表当前 PID 已处理过入站。
 - 当前网关（14:34:57 启动）尚未处理新的入站消息；bot 自己发出的消息不会触发自己的入站事件，实时入站仍需真实用户发一条消息。
 
+## 卡片交互现状（2026-12-04）
+
+- 当前普通回复走纯文本：`<hermes 目录>/config.yaml` 的 `platforms.feishu.card_replies` 为 `false`，`exec_approval_text` 为 `true`。
+- 运行中的宿主适配器是 clean 上游树，不含 `_build_reply_card` / `card_replies`；`apply_feishu_card_replies.py --check` 的三个探针全为 false。
+- 卡片生命周期补丁与投递守卫补丁均未在位：`apply_feishu_card_lifecycle.py --check` 与 `apply_card_delivery_guard.py --check` 报 absent/incompatible。
+- 根因是版本错位：`feishu_card_lifecycle.patch` 的前像 blob 对应 2026-11-06 的适配器（`59c5ec6`），当前宿主是 2026-11-16 的 `ae2a81cc`（适配器 blob `06d7bb47`）；`git apply --check` 在 clean HEAD 上也失败。
+- 旧 install workspace 里的适配器是 11-06 底座加卡片补丁（post-image `232fd52`），但不是当前运行树；复制它等于回退十天上游修复。
+- `feishu_card_observation` 在 `card_replies` 不是 true 时返回 `not_requested`，所以标准部署健康检查不会报卡片缺失。
+- `HERMES_FEISHU_CARD_V2=1` 只是渲染开关，没有卡片补丁时不起作用。
+- 结论：不是标准部署不能做卡片，而是当前卡片补丁落后于宿主版本，且配置开关是关的；两者都要修。
+
+启用前置（待版本确认后执行，不要在当前树上直接试）：
+
+1. 取得与宿主 commit `ae2a81cc` 匹配的卡片生命周期补丁，或先把补丁 rebase 到当前适配器；`git apply --check` 必须干净通过。
+2. 在副本上验证 `apply_feishu_card_lifecycle.py --check`、`apply_card_delivery_guard.py --check`、`apply_feishu_card_replies.py --check` 全部在位，再动生产树。
+3. 打开 `platforms.feishu.card_replies`，按需关闭 `exec_approval_text`，保留 `streaming.enabled: true` 与 `streaming.transport: edit`。
+4. 重启网关后先看 `feishu_card_observation` 是否从 `not_requested` 变成 `configured`，再发一条真实卡片并点一次按钮，确认回调与投递账本。
+5. 只通过代码探针不算验收；必须有真实卡片发送与按钮回执。
+
 ## 在真实会话里动手之前
 
 1. 先确认目标：用户明确说了发到哪个会话或哪个人才动手；只说发出去时先问。
