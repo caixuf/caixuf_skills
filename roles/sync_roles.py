@@ -183,6 +183,55 @@ def _prune_enabled_lines(text: str, forbidden: list[str]) -> str:
     return "\n".join(out) + "\n"
 
 
+def _disable_platform_enabled(text: str, platform: str = "feishu") -> tuple[str, bool]:
+    """把 platforms.<platform>.enabled 置 false，其余字节不动。
+
+    角色 profile 不持有前台平台凭据；仍声明 enabled: true 会让网关启动时报
+    config validation failed 并 MULTIPLEX skip 这个 profile。用 compose 取标量所在行，
+    只替换那一行的值，缩进与行尾注释保持原样；改完重新解析确认，不成立就原样返回。
+    """
+    import yaml
+
+    try:
+        root = yaml.compose(text)
+    except yaml.YAMLError:
+        return text, False
+    if not isinstance(root, yaml.MappingNode):
+        return text, False
+
+    def child(node, key):
+        if not isinstance(node, yaml.MappingNode):
+            return None
+        for name, value in node.value:
+            if isinstance(name, yaml.ScalarNode) and name.value == key:
+                return value
+        return None
+
+    enabled = child(child(root, "platforms"), platform)
+    enabled = child(enabled, "enabled")
+    if not isinstance(enabled, yaml.ScalarNode):
+        return text, False
+    if enabled.value.strip().lower() in ("false", "no", "off", "0"):
+        return text, False
+    lines = text.splitlines()
+    index = enabled.start_mark.line
+    if not 0 <= index < len(lines) or "enabled" not in lines[index]:
+        return text, False
+    line = lines[index]
+    indent = len(line) - len(line.lstrip())
+    comment = "  #" + line.split("#", 1)[1].strip() if "#" in line else ""
+    lines[index] = " " * indent + "enabled: false" + comment
+    updated = "\n".join(lines) + ("\n" if text.endswith("\n") else "")
+    try:
+        data = yaml.safe_load(updated) or {}
+    except yaml.YAMLError:
+        return text, False
+    block = (data.get("platforms") or {}).get(platform) or {}
+    if block.get("enabled") is not False:
+        return text, False
+    return updated, True
+
+
 # 角色 profile 绝不能持有前台 bot 的平台凭据：一个平台 token 只能服务一个网关，
 # 网关启动时的 profile reconcile 会把共用凭据判成 MULTIPLEX 冲突，bot 归先声明它的 profile。
 ENV_DENY_PREFIXES = ("FEISHU_", "HERMES_FEISHU_CARD_")
@@ -214,6 +263,7 @@ def sync_role_config(spec: dict, paths: dict, rid: str, role: dict, apply: bool)
         return {"role": rid, "skipped": "main_config_missing"}
     forbidden = list(load_base_profiles().get(role["base"], {}).get("forbidden_plugins") or [])
     text = _prune_enabled_lines(source.read_text(encoding="utf-8"), forbidden)
+    text, platform_off = _disable_platform_enabled(text, "feishu")
     parsed = yaml.safe_load(text) or {}
     still = sorted(set((parsed.get("plugins") or {}).get("enabled") or []) & set(forbidden))
     if still:
@@ -221,7 +271,8 @@ def sync_role_config(spec: dict, paths: dict, rid: str, role: dict, apply: bool)
     profile = role_dir(paths, rid)
     target = profile / "config.yaml"
     current = target.read_text(encoding="utf-8") if target.is_file() else ""
-    result = {"role": rid, "target": str(target), "changed": current != text, "pruned": forbidden}
+    result = {"role": rid, "target": str(target), "changed": current != text, "pruned": forbidden,
+              "platform_feishu_off": platform_off}
     if apply and result["changed"]:
         result["backup"] = _backup(target)
         _write_text(target, text, mode=0o600)
@@ -435,6 +486,10 @@ def verify(spec: dict, paths: dict, require_active: bool = False) -> dict:
             checks[f"{rid}.config"] = not bad
             if bad:
                 problems.append(f"{rid}: 角色启用了基类禁用插件 {bad}")
+            feishu_on = (((data.get("platforms") or {}).get("feishu") or {}).get("enabled") is True)
+            checks[f"{rid}.platform_feishu_off"] = not feishu_on
+            if feishu_on:
+                problems.append(f"{rid}: 角色 config 仍启用 platforms.feishu（跑 --apply）")
         checks[f"{rid}.registry"] = rid in roles_db and rid in members_db
         if not checks[f"{rid}.registry"]:
             problems.append(f"{rid}: 名册缺角色或成员")
