@@ -30,6 +30,14 @@
 - 命令：`python3 skills/feishu/lark-cli-ops/scripts/lark_cli_probe.py --json` -> 退出码 3，`not_configured`；命令行通道未授权，不影响网关通道。
 - 提交：`a5346b4775eb1c525c224761bcafe1fdb194135c`（lark-cli-ops 技能与 bot1 现场记录）。
 
+## 卡片修复决策（2026-12-04）
+
+- 现象：普通回复没有卡片；`platforms.feishu.card_replies` 为 false，宿主树没有卡片层。
+- 根因：`feishu_card_lifecycle.patch` 前像为 2026-11-06 适配器 `59c5ec6`，当前宿主为 2026-11-16 `ae2a81cc`，补丁无法应用。
+- 决策：保留 `~/.hermes` 的会话、记忆、凭据与 SOUL；删除受管根 `~/super_agent/default` 和旧 install workspace，使用 master 提供的、与 `ae2a81cc` 匹配的 bundle/版本重装。
+- 备份：用户 home 下 `super_agent-pre-wipe-<timestamp>-full.tar.gz`，权限 600。
+- 阻塞：等待 master 给出 bundle 路径、目标 commit 与安装命令；当前仓库固定版本重装会复现无卡片状态。
+
 ## 未核实项
 
 - [ ] 当前网关的实时入站：当前 PID 1103494 于 14:34:57 启动后尚未处理新的用户消息；重启前的往返不能替代这次验证。
@@ -38,11 +46,12 @@
 
 ## 下一步
 
-1. 用户：在飞书里给 bot1 发一条任意文本（如 ping），发完告知，随后核对当前网关是否新增 user 消息并生成回复。
-2. 运维：需要命令行通道时再配置 `lark-cli`，不要用网关凭据代替 CLI 授权。
+1. 用户：向 master 取与宿主 `ae2a81cc` 匹配的 bundle/版本、目标 commit 与安装命令。
+2. 部署：收到制品后按“停服务 -> uninstall（不保留受管根）-> deploy-bundle/install -> 卡片补丁 --check -> 真实卡片与按钮验收”执行。
+3. 用户：在飞书里给 bot1 发一条任意文本（如 ping），发完告知，随后核对当前网关是否新增 user 消息并生成回复；此项可与卡片修复并行。
 
 ## 阻塞
 
-- 阻塞点：当前网关的实时入站需要一条真实用户消息。
-- 需要什么：用户在飞书里发一条测试文本。
-- 临时绕行：出站与重启前往返已分别验证，但在收到新用户消息前，不宣称当前网关的实时入站已验证。
+- 阻塞点：缺少与宿主 `ae2a81cc` 匹配的卡片补丁或完整 bundle。
+- 需要什么：master 提供的制品路径、目标 commit、安装命令与卡片回调配置。
+- 临时绕行：当前实例继续以纯文本运行；不做破坏性重装，避免无卡片状态复现。
