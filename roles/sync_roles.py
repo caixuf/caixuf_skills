@@ -3,6 +3,10 @@
 
 默认只打印计划；--apply 才落盘（先备份）；--doctor-roles 自愈补齐后校验；--verify-config 只校验。
 站点 config.yaml 的改动在 site_config.py 里做（文本插入 + 结构比对），这里只负责编排与校验。
+
+机器相关字段（路径、team_id 等）不在 roles_spec.json 里写死：spec 只留 ${HOME} / ${PROFILE}
+可移植模板，真值来自本机 override（roles/local.json，不进版本库）、环境变量
+SUPERAGENT_ROLES_<FIELD> 或命令行参数，优先级依次升高。同一份 overlay 仓因此能驱动多台机器。
 """
 from __future__ import annotations
 
@@ -30,12 +34,72 @@ TIERS = ("pro", "main", "flash")
 CATEGORIES = ("business_lead", "business_only")
 CATALOG_FIELDS = ("display_name", "duty", "can_do", "boundaries")
 
+#: 机器相关字段：spec 里只留可移植模板，真值来自本机 override / 环境变量 / 命令行。
+MACHINE_FIELDS = ("hermes_home", "engine_root", "state_root", "workspace_root",
+                   "registry_path", "team_id", "primary_id", "python_bin", "allowed_roots")
+ENV_PREFIX = "SUPERAGENT_ROLES_"
+LOCAL_SPEC_NAME = "local.json"
+
 
 def load_spec(path: Path) -> dict:
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     if data.get("schema") != SPEC_SCHEMA:
         raise SystemExit("spec_schema_mismatch")
     return data
+
+
+def _expand_template(value: str, profile: str) -> str:
+    return value.replace("${HOME}", str(Path.home())).replace("${PROFILE}", profile)
+
+
+def _local_overrides(path: Path) -> dict:
+    """本机 override：只认机器字段，其余键（含说明）忽略。"""
+    if not path.is_file():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:  # noqa: BLE001 - 报出确切文件与原因
+        raise SystemExit(f"local_override_unreadable: {path}: {exc}")
+    if not isinstance(data, dict):
+        raise SystemExit(f"local_override_not_object: {path}")
+    return {key: value for key, value in data.items() if key in MACHINE_FIELDS}
+
+
+def resolve_spec(spec: dict, *, profile: str = "", local: Path | None = None,
+                 env: dict | None = None, overrides: dict | None = None) -> dict:
+    """把 spec 里的可移植模板解析成本机绝对值。
+
+    优先级：命令行 > 环境变量 > 本机 override 文件 > spec 模板。
+
+    roles_spec.json 只声明可移植模板（``${HOME}`` / ``${PROFILE}``），机器身份
+    （``team_id``）与偏离默认布局的路径放在本机 override 里 —— 同一份 overlay 仓
+    因此能在多台机器上驱动同一套角色，不必每台机器改一份 spec。
+    """
+    env = os.environ if env is None else env
+    resolved = dict(spec)
+    profile = profile or str(spec.get("profile") or "")
+    local_data = _local_overrides(local) if local is not None else {}
+    cli = overrides or {}
+    for field in MACHINE_FIELDS:
+        value = spec.get(field)
+        for candidate in (local_data.get(field), env.get(ENV_PREFIX + field.upper()), cli.get(field)):
+            if candidate not in (None, "", []):
+                value = candidate
+        if field == "allowed_roots" and isinstance(value, str):
+            value = [item for item in value.split(os.pathsep) if item]
+        if isinstance(value, str):
+            value = _expand_template(value, profile)
+        elif isinstance(value, list):
+            value = [_expand_template(str(item), profile) for item in value]
+        resolved[field] = value
+    missing = [field for field in ("team_id", "engine_root", "state_root", "registry_path")
+               if not resolved.get(field)]
+    if missing:
+        raise SystemExit(
+            "machine_fields_unresolved: %s —— 在本机 override（%s）、环境变量 %s<FIELD> "
+            "或命令行参数里补齐"
+            % (", ".join(missing), local or (REPO / "roles" / LOCAL_SPEC_NAME), ENV_PREFIX))
+    return resolved
 
 
 def spec_paths(spec: dict, hermes_dir: str = "", profile: str = "") -> dict:
@@ -546,6 +610,17 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--host", default="localhost")
     ap.add_argument("--hermes-dir", default="")
     ap.add_argument("--frontdesk-profile", default="")
+    ap.add_argument("--local", default=str(REPO / "roles" / LOCAL_SPEC_NAME),
+                    help="本机 override 文件（默认 roles/local.json，不进版本库）")
+    ap.add_argument("--engine-root", default="")
+    ap.add_argument("--state-root", default="")
+    ap.add_argument("--workspace-root", default="")
+    ap.add_argument("--registry-path", default="")
+    ap.add_argument("--team-id", default="")
+    ap.add_argument("--primary-id", default="")
+    ap.add_argument("--python-bin", default="")
+    ap.add_argument("--allowed-root", action="append", default=[],
+                    help="可重复；覆盖 spec 的 allowed_roots")
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--doctor-roles", action="store_true")
     ap.add_argument("--verify-config", action="store_true")
@@ -555,7 +630,23 @@ def main(argv: list[str] | None = None) -> int:
                     help="就地重写站点 config.yaml 里已存在的角色块（会覆盖对它们的手工修改）")
     args = ap.parse_args(argv)
     spec = load_spec(Path(args.spec))
-    paths = spec_paths(spec, args.hermes_dir, args.frontdesk_profile)
+    profile = args.frontdesk_profile or str(spec.get("profile") or "")
+    spec = resolve_spec(
+        spec,
+        profile=profile,
+        local=Path(args.local),
+        overrides={
+            "engine_root": args.engine_root,
+            "state_root": args.state_root,
+            "workspace_root": args.workspace_root,
+            "registry_path": args.registry_path,
+            "team_id": args.team_id,
+            "primary_id": args.primary_id,
+            "python_bin": args.python_bin,
+            "allowed_roots": args.allowed_root,
+        },
+    )
+    paths = spec_paths(spec, args.hermes_dir, profile)
     problems = validate_spec(spec) + validate_catalog(spec, paths["engine"])
     if problems:
         print(json.dumps({"ok": False, "problems": problems}, ensure_ascii=False, indent=2))

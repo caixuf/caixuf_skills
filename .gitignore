@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 .DS_Store
+
+# 本机 override：机器身份与偏离默认布局的路径，不进版本库
+roles/local.json

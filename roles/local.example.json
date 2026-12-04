@@ -1,0 +1,12 @@
+{
+  "_说明": "复制成 roles/local.json（不进版本库）后按本机实际值填写；留空或删掉的键继续用 roles_spec.json 里的可移植模板。team_id 是本机团队身份，必须填。",
+  "team_id": "team-<本机团队 id>",
+  "hermes_home": "",
+  "engine_root": "",
+  "state_root": "",
+  "workspace_root": "",
+  "registry_path": "",
+  "primary_id": "",
+  "python_bin": "",
+  "allowed_roots": []
+}

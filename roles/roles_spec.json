@@ -1,16 +1,16 @@
 {
   "schema": "caixuf_skills/roles_spec/v1",
   "profile": "default",
-  "hermes_home": "/home/caixuf/.hermes",
-  "engine_root": "/home/caixuf/super_agent/default/current",
-  "state_root": "/home/caixuf/super_agent/default/state",
-  "workspace_root": "/home/caixuf/code/colleague-workspaces",
-  "registry_path": "/home/caixuf/super_agent/default/state/colleague-team/registry.sqlite",
-  "team_id": "team-4c52123082d7e579",
-  "primary_id": "default",
+  "hermes_home": "${HOME}/.hermes",
+  "engine_root": "${HOME}/super_agent/${PROFILE}/current",
+  "state_root": "${HOME}/super_agent/${PROFILE}/state",
+  "workspace_root": "${HOME}/code/colleague-workspaces",
+  "registry_path": "${HOME}/super_agent/${PROFILE}/state/colleague-team/registry.sqlite",
+  "team_id": "",
+  "primary_id": "${PROFILE}",
   "python_bin": "/usr/bin/python3",
   "allowed_roots": [
-    "/home/caixuf/code"
+    "${HOME}/code"
   ],
   "denied_globs": [
     "*.pem",

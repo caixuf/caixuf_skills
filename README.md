@@ -28,6 +28,8 @@ python3 roles/sync_roles.py --hermes-dir ~/.hermes --frontdesk-profile default  
 
 validate 是安装与角色同步的前置门禁：目录结构不对、决策树漏技能、详细参考与实际文件对不上、description 超长，都在这一步失败，所以先跑 validate 再安装。
 
+角色同步前先准备本机 override：把 `roles/local.example.json` 复制成 `roles/` 下的 `local.json`（不进版本库），至少填 `team_id`。`roles_spec.json` 里只留 `${HOME}` / `${PROFILE}` 可移植模板，机器身份与偏离默认布局的路径都可以在 `roles/local.json`、环境变量 `SUPERAGENT_ROLES_<FIELD>` 或命令行参数里覆盖，优先级依次升高。
+
 ## 目录结构
 
 ```
@@ -38,7 +40,7 @@ caixuf_skills/
 │   ├── conventions.md     # 目录、frontmatter、正文骨架、脚本纪律与踩坑表
 │   └── handover/          # L0 记忆层：交接说明与交接模板
 ├── evals/                 # 触发评测集与评测脚本
-├── roles/                 # 角色真相源 roles_spec.json 与接线脚本
+├── roles/                 # 角色真相源 roles_spec.json、本机 override local.json 与接线脚本
 ├── scripts/               # 校验、安装、评测脚本
 └── skills/
     ├── _entry/skill-router/   # 路由层
