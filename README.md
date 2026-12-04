@@ -42,12 +42,14 @@ caixuf_skills/
 ├── evals/                 # 触发评测集与评测脚本
 ├── roles/                 # 角色真相源 roles_spec.json、本机 override local.json 与接线脚本
 ├── scripts/               # 校验、安装、评测脚本
-└── skills/
-    ├── _entry/skill-router/   # 路由层
-    ├── design/                # 设计师
-    ├── engineering/           # 程序员
-    ├── growth/                # 运营
-    └── office/                # 文员
+├── skills/
+│   ├── _entry/skill-router/   # 路由层
+│   ├── design/                # 设计师
+│   ├── engineering/           # 程序员
+│   ├── feishu/                # 飞书机器人（lark-cli 操作）
+│   ├── growth/                # 运营
+│   └── office/                # 文员
+└── vendor/                # 上游 lark-cli 技能只读快照（不路由、不安装）
 ```
 
 ## 场景边界表
@@ -65,6 +67,7 @@ caixuf_skills/
 | 渠道文案初稿与自检校对 | `copy-review` | 整月选题与发布节奏 |
 | 会议纪要转行动项：负责人、截止、依据 | `minutes-to-actions` | 表格字段与单位规范 |
 | 表格清洗：字段名、单位、空值标注 | `table-cleanup` | 纪要原文摘录与依据标注 |
+| 用 lark-cli 操作飞书：发消息与卡片、查会话、解析联系人、订阅事件 | `lark-cli-ops` | 渠道文案初稿与纪要正文 |
 
 第三列写的是「哪些内容不要在两个技能里各写一份」，避免同一段判定出现两个版本而慢慢漂移。
 

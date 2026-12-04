@@ -1,0 +1,54 @@
+# bot1 现场：两条通道怎么分工
+
+本文件记录本机现场事实，只写标识与分工，不写任何凭据。以下状态是 2026-12-04 的观测结果，状态类结论用之前先复核。
+
+## 现场事实
+
+- 站点 profile 是 `default`，网关单元是 `hermes-gateway-default.service`。
+- 网关已连上飞书，当前服务的 profile 列表是 default、clerk、designer、growth_ops、programmer。
+- bot1 的飞书会话 id 是 `oc_6ae2ee0814cd9d0aac267749daeceb0f`。它是站点专属标识，换机器或换租户要改；它不是凭据，也不要从它推断其它 id。
+- 机器人对外交互走卡片形式，卡片状态账本在站点 state 目录下的 cards 目录里。
+
+## 两条通道
+
+| 通道 | 入口 | 用途 |
+|---|---|---|
+| 网关通道 | `hermes-gateway-default.service` 里的 Hermes 网关 | 机器人自己收发消息、卡片生命周期、事件订阅 |
+| 命令行通道 | `lark-cli` | 人工或 agent 主动查会话、发消息、解析联系人、调试接口 |
+
+- 两条通道各有自己的配置与授权。lark-cli 未配置不代表机器人没连上；机器人发不出消息也不一定要用 lark-cli 修。
+- 不要用 lark-cli 去改网关配置、服务单元或站点版本，那些走标准发布流程。
+- 不要读写机器人凭据文件，不要把 appSecret 或 token 贴进仓库或日志。
+- 要确认机器人是否在线，看网关单元状态与网关状态文件；要用命令主动查飞书，用 lark-cli。
+
+## 部署完成判定
+
+按四层证据依次核对，前一层通过再进入下一层：
+
+1. 单元：`systemctl --user is-active hermes-gateway-default.service` 返回 `active`。
+2. 运行态：读 `<hermes 目录>/gateway_state.json`，要求 `gateway_state` 为 `running`、`platforms.feishu.state` 为 `connected`、`platforms.feishu.needs_attention` 为 `false`，且 `served_profiles` 包含预期 profile。
+3. 连接日志：`journalctl --user -u hermes-gateway-default.service` 里，最后一次启动后出现 `[Lark] ... connected to wss://`。断连行只有后面又出现新的 connected 行才算恢复。
+4. 身份：由站点管理员在受控环境用站点凭据换 tenant_access_token，再调 `GET /open-apis/bot/v3/info`，只比对 `app_name` 与 `open_id`。token、appId、appSecret 不落盘、不出现在输出与仓库里。
+
+四层都过只说明「网关在线且应用身份正确」，不等于「消息往返已验证」。真实收发要另做一次受控测试，并先取得用户对目标会话与内容的明确同意。
+
+## 本次验证（2026-12-04）
+
+- `hermes-gateway-default.service` 为 `active`，本次启动于 14:34:57。
+- `gateway_state.json` 显示 `gateway_state=running`、`platforms.feishu.state=connected`、`needs_attention=false`，`served_profiles` 为 default、clerk、designer、growth_ops、programmer。
+- 最后一次启动后日志出现 `[Lark] ... connected to wss://`。
+- OpenAPI `bot/v3/info` 返回 `app_name=bot1`，与用户指定的 bot1 身份一致。
+- `lark-cli` 入口版本为 1.0.100，`auth status` 为 `not_configured`；这只说明命令行通道未授权，不影响网关通道。
+- 未做真实消息往返测试。
+
+## 在真实会话里动手之前
+
+1. 先确认目标：用户明确说了发到哪个会话或哪个人才动手；只说发出去时先问。
+2. 写入类操作先 `--dry-run`（命令支持时），把请求给用户看过再执行。
+3. 一次只发一条；批量或群发要用户显式同意。
+4. 发完把命令、目标 id 与返回的 ok 状态回给用户，不夸大成功。
+
+## 本机验证入口
+
+- `scripts/lark_cli_probe.py`：确认 lark-cli 入口、版本与授权状态。
+- `python3 roles/sync_roles.py --hermes-dir <hermes 目录> --frontdesk-profile default --verify-config`：确认角色与技能接线，只读。

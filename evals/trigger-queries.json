@@ -256,6 +256,54 @@
       "split": "validation",
       "query": "这张表多少行",
       "note": "near-miss：只问行数，不涉及字段名、单位与空值"
+    },
+    {
+      "id": "lco-p1",
+      "skill": ["lark-cli-ops"],
+      "should_trigger": true,
+      "split": "train",
+      "query": "用飞书给张三发条消息，说方案我下午发他",
+      "note": "正式说法：点名飞书发消息，需要先解析人再发"
+    },
+    {
+      "id": "lco-p2",
+      "skill": ["lark-cli-ops", "skill-router"],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "把这个结果做成卡片发到飞书群里",
+      "note": "口语：只说要发卡片到群，没说用哪条命令"
+    },
+    {
+      "id": "lco-p3",
+      "skill": ["lark-cli-ops"],
+      "should_trigger": true,
+      "split": "train",
+      "query": "看看那个飞书群最近聊了什么，把要点捞出来",
+      "note": "查会话记录：只读操作，仍属飞书接口调用"
+    },
+    {
+      "id": "lco-n1",
+      "skill": ["lark-cli-ops"],
+      "should_trigger": false,
+      "split": "train",
+      "query": "帮我把飞书通知声音关掉",
+      "note": "near-miss：飞书域，但要的是客户端设置，不调用 lark-cli"
+    },
+    {
+      "id": "lco-n2",
+      "skill": ["lark-cli-ops"],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "飞书会员怎么续费",
+      "note": "near-miss：飞书域，但要的是账号与计费，不调用 lark-cli"
+    },
+    {
+      "id": "lco-n3",
+      "skill": ["lark-cli-ops"],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "网关服务重启命令是什么",
+      "note": "near-miss：要的是本机服务运维命令，不是飞书接口调用"
     }
   ]
 }

@@ -5,7 +5,8 @@
 ## 1. 目录契约
 
 - 技能目录固定为 skills/<分类>/<技能 id>/。技能 id 必须等于目录名，也必须等于 frontmatter 里的 name。
-- 分类目录只有五个：_entry（入口）、design、engineering、growth、office。
+- 分类目录只有六个：_entry（入口）、design、engineering、growth、office、feishu（飞书机器人操作）。
+- vendor/ 是上游工具技能的只读快照：不参与路由、不被安装、不被角色同步；只做整目录刷新与去 emoji，不在里面改内容。
 - 每个技能目录固定包含 SKILL.md 与 references/；scripts/ 可选，只放确定性脚本。
 - 一个引擎一个技能目录：同族子模式写进 references/mode-*.md，不为每个模式新开并列技能。
 - SKILL.md 是唯一正文入口，references 与 scripts 不能绕过 SKILL.md 被直接引用。

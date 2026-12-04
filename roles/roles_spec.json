@@ -22,7 +22,8 @@
     "secrets*"
   ],
   "shared_skills": [
-    "skill-router"
+    "skill-router",
+    "lark-cli-ops"
   ],
   "roles": {
     "designer": {
