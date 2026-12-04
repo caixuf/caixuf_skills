@@ -1,0 +1,261 @@
+{
+  "schema": "caixuf_skills/trigger-queries/v1",
+  "queries": [
+    {
+      "id": "vbi-p1",
+      "skill": ["visual-brief-to-image", "skill-router"],
+      "should_trigger": true,
+      "split": "train",
+      "query": "把这个自然语言描述转成出图指令，生成封面并说明尺寸配色",
+      "note": "正式说法：需求转出图指令，要结构化产出（尺寸/配色/用途）"
+    },
+    {
+      "id": "vbi-p2",
+      "skill": ["visual-brief-to-image"],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "按这个风格出张社交图，配色淡一点",
+      "note": "口语且只给半句：只说风格和用途，不提尺寸"
+    },
+    {
+      "id": "vbi-n1",
+      "skill": ["visual-brief-to-image"],
+      "should_trigger": false,
+      "split": "train",
+      "query": "这批海报的印刷报价能出个单吗",
+      "note": "near-miss：提到海报，但要的是印刷报价与下单，属于采购不是出图"
+    },
+    {
+      "id": "vbi-n2",
+      "skill": ["visual-brief-to-image"],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "公司logo的矢量源文件在哪儿能找到",
+      "note": "near-miss：设计素材场景，但要找现成文件，不是生成图片"
+    },
+    {
+      "id": "lr-p1",
+      "skill": ["layout-review"],
+      "should_trigger": true,
+      "split": "train",
+      "query": "这个版式的对齐、层级、留白、对比度看着都糊了，列一下问题",
+      "note": "正式说法：点名版式四个维度，要分级问题清单与修改建议"
+    },
+    {
+      "id": "lr-p2",
+      "skill": ["layout-review", "skill-router"],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "这图排得乱不乱？字号太小看不清",
+      "note": "口语疑问句：只问能不能用，不给具体维度"
+    },
+    {
+      "id": "lr-n1",
+      "skill": ["layout-review"],
+      "should_trigger": false,
+      "split": "train",
+      "query": "海报印刷报价能出个单吗",
+      "note": "near-miss：同样是海报场景，问的是报价不是版式可读性"
+    },
+    {
+      "id": "lr-n2",
+      "skill": ["layout-review"],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "这张图的像素和分辨率是多少",
+      "note": "near-miss：问图片参数，不做对齐层级留白判断"
+    },
+    {
+      "id": "cwe-p1",
+      "skill": ["change-with-evidence"],
+      "should_trigger": true,
+      "split": "train",
+      "query": "改一下这个函数，加个重试，跑完把命令和退出码贴给我",
+      "note": "正式说法：既要改动，也要可核对的命令与退出码证据"
+    },
+    {
+      "id": "cwe-p2",
+      "skill": ["change-with-evidence", "skill-router"],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "这个需求要重构一小块，最小改动就好，改完给我看证据",
+      "note": "口语：提需求和重构，强调最小必要改动与证据"
+    },
+    {
+      "id": "cwe-n1",
+      "skill": ["change-with-evidence"],
+      "should_trigger": false,
+      "split": "train",
+      "query": "报错信息丢群里就行",
+      "note": "near-miss：出现报错字样，但只是转述，不改代码也不出证据"
+    },
+    {
+      "id": "cwe-n2",
+      "skill": ["change-with-evidence"],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "这个PR能不能合",
+      "note": "near-miss：代码协作场景，但不要求改代码与给出证据"
+    },
+    {
+      "id": "wh-p1",
+      "skill": ["workspace-hygiene"],
+      "should_trigger": true,
+      "split": "train",
+      "query": "清理一下工作区，把编译缓存和打包产物都清掉",
+      "note": "正式说法：点名编译缓存与打包产物，要清理工作区"
+    },
+    {
+      "id": "wh-p2",
+      "skill": ["workspace-hygiene", "skill-router"],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "盘点一下这个项目，看看有哪些残留文件和空目录",
+      "note": "口语盘点：要残留清单与分级建议，不改代码"
+    },
+    {
+      "id": "wh-n1",
+      "skill": ["workspace-hygiene"],
+      "should_trigger": false,
+      "split": "train",
+      "query": "这个仓库磁盘占了多少，能清理吗",
+      "note": "near-miss：提到清理，实则是磁盘容量问题，不盘点残留"
+    },
+    {
+      "id": "wh-n2",
+      "skill": ["workspace-hygiene"],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "这些截图归档到桌面文件夹",
+      "note": "near-miss：文件整理，但不是工作区残留与未跟踪产物盘点"
+    },
+    {
+      "id": "cc-p1",
+      "skill": ["content-calendar", "skill-router"],
+      "should_trigger": true,
+      "split": "train",
+      "query": "下个月要发什么？排个内容日历，带上渠道和素材截止",
+      "note": "正式说法：要排期表，含渠道、依赖与素材截止"
+    },
+    {
+      "id": "cc-p2",
+      "skill": ["content-calendar"],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "做一份选题清单，按周排期，标上依赖和素材",
+      "note": "口语：只要选题清单加排期，不要单条文案"
+    },
+    {
+      "id": "cc-n1",
+      "skill": ["content-calendar"],
+      "should_trigger": false,
+      "split": "train",
+      "query": "这篇文章的阅读量怎么涨",
+      "note": "near-miss：内容话题，但不是新一期选题与排期"
+    },
+    {
+      "id": "cc-n2",
+      "skill": ["content-calendar"],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "去年一共发了多少篇",
+      "note": "near-miss：统计历史发布量，不需要产出新排期表"
+    },
+    {
+      "id": "cr-p1",
+      "skill": ["copy-review"],
+      "should_trigger": true,
+      "split": "train",
+      "query": "帮我润色这段文案，标题也想换个更抓人的",
+      "note": "正式说法：给现成文案做润色与标题优化"
+    },
+    {
+      "id": "cr-p2",
+      "skill": ["copy-review", "skill-router"],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "小红书这条文案帮我按清单自检下标题和措辞",
+      "note": "口语：点名渠道，按自检清单校对措辞风险"
+    },
+    {
+      "id": "cr-n1",
+      "skill": ["copy-review"],
+      "should_trigger": false,
+      "split": "train",
+      "query": "这段话翻译成英文",
+      "note": "near-miss：给了一段文字，但需求是翻译，不是写渠道文案"
+    },
+    {
+      "id": "cr-n2",
+      "skill": ["copy-review"],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "数一下这段文案有多少字",
+      "note": "near-miss：提到文案但只算字数，不写也不校"
+    },
+    {
+      "id": "mta-p1",
+      "skill": ["minutes-to-actions", "skill-router"],
+      "should_trigger": true,
+      "split": "train",
+      "query": "把这次会议纪要转成行动项，标上负责人和截止时间",
+      "note": "正式说法：纪要转行动项，要负责人与截止依据"
+    },
+    {
+      "id": "mta-p2",
+      "skill": ["minutes-to-actions"],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "这次会定了什么，谁要做什么，整理成跟进事项",
+      "note": "口语：没提纪要，要的是行动项与跟进事项"
+    },
+    {
+      "id": "mta-n1",
+      "skill": ["minutes-to-actions"],
+      "should_trigger": false,
+      "split": "train",
+      "query": "这次会有几个人参加",
+      "note": "near-miss：会议话题，但只要参会人数，不抽行动项"
+    },
+    {
+      "id": "mta-n2",
+      "skill": ["minutes-to-actions"],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "这个会的结论怎么同步给全员",
+      "note": "near-miss：要会议结论的同步，不是可追溯的行动项清单"
+    },
+    {
+      "id": "tc-p1",
+      "skill": ["table-cleanup"],
+      "should_trigger": true,
+      "split": "train",
+      "query": "清洗这张表，字段名和单位都统一一下，空值标出来",
+      "note": "正式说法：字段名、单位、空值三件套的清洗"
+    },
+    {
+      "id": "tc-p2",
+      "skill": ["table-cleanup", "skill-router"],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "这表太乱了，把单位归一，异常值标注一下",
+      "note": "口语：抱怨表格乱，要归一单位与异常值标注"
+    },
+    {
+      "id": "tc-n1",
+      "skill": ["table-cleanup"],
+      "should_trigger": false,
+      "split": "train",
+      "query": "表格转成CSV发我",
+      "note": "near-miss：提到表格但只要格式转换，不清洗字段与口径"
+    },
+    {
+      "id": "tc-n2",
+      "skill": ["table-cleanup"],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "这张表多少行",
+      "note": "near-miss：只问行数，不涉及字段名、单位与空值"
+    }
+  ]
+}

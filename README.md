@@ -1,0 +1,77 @@
+# caixuf_skills
+
+个人技能仓：把「什么时候该做什么」写成机器可校验的技能资产，让 agent 在正确的时机只加载正确的一小块上下文。
+
+这不是一堆 prompt 的堆放，而是一套带路由、门禁、安装、评测、角色接线与记忆分层的技能操作系统。仓库自身的写作约定写在 docs/conventions.md，给 agent 的行为契约写在 AGENTS.md。
+
+## 五层架构
+
+| 层 | 位置 | 作用 | 何时加载 |
+|---|---|---|---|
+| 路由层 | skills/_entry/skill-router/SKILL.md | 唯一的意图分流入口，一个请求只分到一个技能 | 接到任务的第一秒 |
+| 技能资产层 | skills/<分类>/<技能>/SKILL.md | 每个技能一节的定位、触发条件、判定规则、边界 | 命中该技能之后 |
+| 资源层 | skills/<分类>/<技能>/references/ 与 scripts/ | 清单、判据、模板、确定性脚本 | 执行到那一步才读或才跑 |
+| 角色接线层 | roles/ | 角色职责、边界与技能挂载关系 | 派工与安装时 |
+| 记忆层 | docs/handover/ 与 git 提交 | 跨 Agent 的结论与证据 | 任务结束或被打断时 |
+
+三层渐进披露贯穿其中：第 1 层 name 与 description 在启动时预载，只用来判断该不该触发；第 2 层 SKILL.md 正文在触发之后加载；第 3 层 references 与 scripts 到真正执行到那一步才按需读取或运行。
+
+## 安装与校验
+
+```
+python3 scripts/validate_skills.py                 # 结构 + 路由 + 引用门禁
+bash scripts/install-skills.sh [--dry-run]         # 先 validate 再拍平复制安装
+python3 scripts/eval_trigger.py --runs 3 --split train
+python3 scripts/eval_trigger.py --runs 3 --split validation
+python3 roles/sync_roles.py --hermes-dir ~/.hermes --frontdesk-profile default   # 角色接线（只出计划）
+```
+
+validate 是安装与角色同步的前置门禁：目录结构不对、决策树漏技能、详细参考与实际文件对不上、description 超长，都在这一步失败，所以先跑 validate 再安装。
+
+## 目录结构
+
+```
+caixuf_skills/
+├── README.md              # 本文件：仓库定位与场景边界表
+├── AGENTS.md              # 给 agent 的入口契约与记忆分层
+├── docs/
+│   ├── conventions.md     # 目录、frontmatter、正文骨架、脚本纪律与踩坑表
+│   └── handover/          # L0 记忆层：交接说明与交接模板
+├── evals/                 # 触发评测集与评测脚本
+├── roles/                 # 角色真相源 roles_spec.json 与接线脚本
+├── scripts/               # 校验、安装、评测脚本
+└── skills/
+    ├── _entry/skill-router/   # 路由层
+    ├── design/                # 设计师
+    ├── engineering/           # 程序员
+    ├── growth/                # 运营
+    └── office/                # 文员
+```
+
+## 场景边界表
+
+路由以 skills/_entry/skill-router/SKILL.md 的决策树为准，本表只回答「同一件事由谁主写」，两者不要各写一份判定规则。
+
+| 场景 | 首选 skill | 避免重复写到 |
+|---|---|---|
+| 任何任务的第一步分流 | `skill-router` | 各叶子技能的触发条件段落 |
+| 把自然语言需求转成出图指令并产出图片 | `visual-brief-to-image` | 排版与可读性判定 |
+| 版式与可读性自检：对齐、层级、留白、对比 | `layout-review` | 出图前的尺寸与配色建议 |
+| 隔离工作区做最小改动并给出可核对证据 | `change-with-evidence` | 残留文件盘点结论 |
+| 盘点残留文件、未跟踪产物与临时目录 | `workspace-hygiene` | 改动点定位与回滚说明 |
+| 选题清单与内容排期表 | `content-calendar` | 单条文案的字句初稿 |
+| 渠道文案初稿与自检校对 | `copy-review` | 整月选题与发布节奏 |
+| 会议纪要转行动项：负责人、截止、依据 | `minutes-to-actions` | 表格字段与单位规范 |
+| 表格清洗：字段名、单位、空值标注 | `table-cleanup` | 纪要原文摘录与依据标注 |
+
+第三列写的是「哪些内容不要在两个技能里各写一份」，避免同一段判定出现两个版本而慢慢漂移。
+
+## 增删改名的同步义务
+
+技能 id 增删改名必须同时改三处，缺任何一处都会被校验或安装挡住：
+
+1. 决策树：skills/_entry/skill-router/SKILL.md 里的 router-tree 围栏块。
+2. 边界表：上面这张场景表。
+3. 安装目录：skills/ 下对应的技能目录，以及角色真相源 roles_spec.json 里该技能挂给哪个角色。
+
+改完之后依次跑 validate、install-skills、eval_trigger，三步都过了再提交。

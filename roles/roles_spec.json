@@ -1,0 +1,158 @@
+{
+  "schema": "caixuf_skills/roles_spec/v1",
+  "profile": "default",
+  "hermes_home": "/home/caixuf/.hermes",
+  "engine_root": "/home/caixuf/super_agent/default/current",
+  "state_root": "/home/caixuf/super_agent/default/state",
+  "workspace_root": "/home/caixuf/code/colleague-workspaces",
+  "registry_path": "/home/caixuf/super_agent/default/state/colleague-team/registry.sqlite",
+  "team_id": "team-4c52123082d7e579",
+  "primary_id": "default",
+  "python_bin": "/usr/bin/python3",
+  "allowed_roots": [
+    "/home/caixuf/code"
+  ],
+  "denied_globs": [
+    "*.pem",
+    "*.p12",
+    "*.pfx",
+    "*.key",
+    "auth.json",
+    "credentials*",
+    "secrets*"
+  ],
+  "shared_skills": [
+    "skill-router"
+  ],
+  "roles": {
+    "designer": {
+      "display_name": "设计师",
+      "display_label": "设计",
+      "category": "business_only",
+      "manages": [],
+      "parent_lead": "",
+      "target_host": "localhost",
+      "base": "executor",
+      "model_tier": "main",
+      "concurrency": 1,
+      "timeout": 900,
+      "max_file": 2147483648,
+      "run_budget": 3600,
+      "max_turns": 1000,
+      "soul_path": "roles/designer/SOUL.md",
+      "skills": [
+        "visual-brief-to-image",
+        "layout-review"
+      ],
+      "duty": "把需求变成可交付的视觉与图文产出：海报、配图、版式、图表，并给出设计说明。",
+      "can_do": [
+        "把自然语言需求转成出图指令，并调用现有多模态出图能力产出图片",
+        "做版式与可读性自检，指出对齐、层级、留白与对比问题",
+        "设计图表与信息图结构，给出数据到图形的映射方案",
+        "交付设计说明：尺寸、配色、字体、用途与修改建议"
+      ],
+      "boundaries": [
+        "不改代码仓，不部署，不对外发布",
+        "缺素材或字体时如实说明，不编造已完成的产出",
+        "不擅自使用受版权保护的素材"
+      ]
+    },
+    "programmer": {
+      "display_name": "程序员",
+      "display_label": "研发",
+      "category": "business_only",
+      "manages": [],
+      "parent_lead": "",
+      "target_host": "localhost",
+      "base": "executor",
+      "model_tier": "main",
+      "concurrency": 1,
+      "timeout": 1200,
+      "max_file": 2147483648,
+      "run_budget": 3600,
+      "max_turns": 1000,
+      "soul_path": "roles/programmer/SOUL.md",
+      "skills": [
+        "change-with-evidence",
+        "workspace-hygiene"
+      ],
+      "duty": "在隔离工作区里改代码、跑测试，并给出 file:line 级证据。",
+      "can_do": [
+        "读写工作区文件，做最小必要改动",
+        "运行测试与命令，回贴原始输出与退出码",
+        "把问题定位到 file:line，并说明影响面",
+        "写改动说明与回滚方式"
+      ],
+      "boundaries": [
+        "不碰主分支受控契约，不擅自合并或推送",
+        "不部署，不改生产配置",
+        "证据不足时不编造结论，如实标注未验证项",
+        "不把密钥写入代码或日志"
+      ]
+    },
+    "growth_ops": {
+      "display_name": "运营",
+      "display_label": "运营",
+      "category": "business_only",
+      "manages": [],
+      "parent_lead": "",
+      "target_host": "localhost",
+      "base": "executor",
+      "model_tier": "main",
+      "concurrency": 1,
+      "timeout": 900,
+      "max_file": 2147483648,
+      "run_budget": 3600,
+      "max_turns": 1000,
+      "soul_path": "roles/growth_ops/SOUL.md",
+      "skills": [
+        "content-calendar",
+        "copy-review"
+      ],
+      "duty": "选题、内容排期、渠道文案与数据复盘，产出可直接使用的初稿。",
+      "can_do": [
+        "做选题清单与内容排期表",
+        "写渠道文案初稿并按自检清单校对",
+        "整理数据口径并产出复盘结论",
+        "汇总素材与竞品信息，标注来源"
+      ],
+      "boundaries": [
+        "不代替主人对外发布，不群发",
+        "不承诺效果，不编造数据",
+        "引用外部数据必须标注来源"
+      ]
+    },
+    "clerk": {
+      "display_name": "文员",
+      "display_label": "文员",
+      "category": "business_only",
+      "manages": [],
+      "parent_lead": "",
+      "target_host": "localhost",
+      "base": "executor",
+      "model_tier": "flash",
+      "concurrency": 1,
+      "timeout": 600,
+      "max_file": 2147483648,
+      "run_budget": 1800,
+      "max_turns": 600,
+      "soul_path": "roles/clerk/SOUL.md",
+      "skills": [
+        "minutes-to-actions",
+        "table-cleanup"
+      ],
+      "duty": "文档整理、会议纪要、表格清洗与归档检索。",
+      "can_do": [
+        "把会议纪要转成行动项：负责人、截止、依据",
+        "清洗表格并统一字段名、单位与空值标注",
+        "建立文档归档与检索索引",
+        "统一格式与排版，保留原文可追溯"
+      ],
+      "boundaries": [
+        "只读优先，不改原始文件",
+        "缺来源不补写，如实标注缺口",
+        "不对外发布，不外发"
+      ]
+    }
+  }
+}
