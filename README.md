@@ -47,7 +47,7 @@ caixuf_skills/
 ├── skills/
 │   ├── _entry/skill-router/   # 路由层
 │   ├── design/                # 设计师
-│   ├── engineering/           # 程序员（含调试、架构、实现、子代理分工、改动审查工程核）
+│   ├── engineering/           # 程序员（含调试、架构、实现、子代理分工、改动审查、状态真实性工程核）
 │   ├── feishu/                # 飞书机器人（lark-cli 操作）
 │   ├── growth/                # 运营
 │   └── office/                # 文员
@@ -73,6 +73,7 @@ caixuf_skills/
 | 隔离工作区做最小改动并给出可核对证据 | `change-with-evidence` | 残留文件盘点结论 |
 | 远程连通、CI、工具与跨机器同步故障诊断 | `remote-dev-diagnosis` | 已定位根因后的代码改动 |
 | 盘点残留文件、未跟踪产物与临时目录 | `workspace-hygiene` | 改动点定位与回滚说明 |
+| 状态真实性：假完成降级、迁移表、重试上界、空与离线三态 | `state-truth` | 单个程序失败的根因定位 |
 | 选题清单与内容排期表 | `content-calendar` | 单条文案的字句初稿 |
 | 渠道文案初稿与自检校对 | `copy-review` | 整月选题与发布节奏 |
 | 会议纪要转行动项：负责人、截止、依据 | `minutes-to-actions` | 表格字段与单位规范 |

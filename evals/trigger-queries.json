@@ -712,6 +712,46 @@
       "split": "validation",
       "query": "帮我生成一张星空封面图",
       "note": "near-miss：出图走 visual-brief-to-image"
+    },
+    {
+      "id": "st-p1",
+      "skill": [
+        "state-truth"
+      ],
+      "should_trigger": true,
+      "split": "train",
+      "query": "任务明明还没验收，卡片却报处理完成，状态协议怎么治理",
+      "note": "正式说法：假完成与状态宣称治理"
+    },
+    {
+      "id": "st-p2",
+      "skill": [
+        "state-truth"
+      ],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "成员明明在线却显示空的，重试还停不下来",
+      "note": "口语：在线误报加无界重试"
+    },
+    {
+      "id": "st-n1",
+      "skill": [
+        "state-truth"
+      ],
+      "should_trigger": false,
+      "split": "train",
+      "query": "这个函数报空指针，帮我定位根因",
+      "note": "near-miss：单个程序失败定位，属于 debug"
+    },
+    {
+      "id": "st-n2",
+      "skill": [
+        "state-truth"
+      ],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "把这份状态报告翻译成英文",
+      "note": "near-miss：提到状态，但要的是翻译，不是状态协议治理"
     }
   ]
 }
