@@ -53,6 +53,7 @@ metadata:
 - `references/screenshot-critique.md`：每轮截图批判时读，含批判清单与迭代纪律。
 - `references/open-source-ui-eval.md`：评估开源 UI 组件时读，含选型判据与引入方式。
 - `references/design-md-spec.md`：沉淀设计规范时读，含 DESIGN.md 结构与防漂移办法。
+- `references/spec-based-review.md`：审查定级时读，含问题—依据—改法—涉及文件格式与 Web 版审查清单。
 
 ## Changelog
 
