@@ -1,7 +1,7 @@
 ---
 name: layout-review
 description: "对已有的图片或版面做可读性与版式自检：逐项检查对齐、层级、留白、对比度、字号与图文比例，输出分级问题清单和可直接执行的修改建议。用户说「审一下版式」「这图排得乱不乱」「对比度够不够」「留白和层级有什么问题」「这张海报能不能用」时使用。若用户还没有图、只是想要一张新图，改用 visual-brief-to-image；若用户要检查的是文案字句与事实，改用 copy-review。"
-version: 1.0.0
+version: 1.0.1
 author: caixuf
 license: MIT
 platforms: [linux]
@@ -55,3 +55,4 @@ metadata:
 ## Changelog
 
 - 2026-12-04：初始版本
+- 2026-12-12：新增 skill.yaml 多运行时清单，一份源多运行时

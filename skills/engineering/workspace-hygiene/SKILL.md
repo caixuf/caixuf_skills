@@ -1,7 +1,7 @@
 ---
 name: workspace-hygiene
 description: "盘点并清理工作区：找出残留文件、编译缓存、打包产物、未跟踪文件、临时目录与空目录，也检查 git 未推送提交、额外 worktree 与分叉分支，输出分级清单和逐条处理建议。用户说「清理一下工作区」「这个目录乱不乱」「哪些是垃圾文件」「有哪些没提交的产物」「盘点一下项目」「这个项目都有什么」「有没有没 push 的内容」「worktree 和分支都查一下」时使用。若用户要的是改代码或修 bug 并要改动证据，改用 change-with-evidence。"
-version: 1.0.1
+version: 1.0.2
 author: caixuf
 license: MIT
 platforms: [linux]
@@ -62,3 +62,4 @@ metadata:
 
 - 2026-12-04：初始版本
 - 2026-12-04：补充 git 未推送提交、worktree 与分叉分支盘点。需同时排除远程 tag，避免把已打 tag 的旧历史误报成未推送。
+- 2026-12-12：新增 skill.yaml 多运行时清单，一份源多运行时

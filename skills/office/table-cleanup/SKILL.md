@@ -1,7 +1,7 @@
 ---
 name: table-cleanup
 description: "清洗表格数据：统一字段名与列顺序、归一单位与日期格式、标注空值与异常值，并输出差异报告，默认不改动原始文件。用户说「清洗这张表」「统一一下字段名」「把单位统一」「表里的空值怎么处理」「整理一下表格数据」「这表太乱了」时使用。若原料是会议纪要、要抽行动项，改用 minutes-to-actions；若用户要的是排期表而不是清洗，改用 content-calendar。"
-version: 1.0.0
+version: 1.0.1
 author: caixuf
 license: MIT
 platforms: [linux]
@@ -57,3 +57,4 @@ metadata:
 ## Changelog
 
 - 2026-12-04：初始版本
+- 2026-12-12：新增 skill.yaml 多运行时清单，一份源多运行时

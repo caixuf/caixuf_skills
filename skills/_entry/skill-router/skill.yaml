@@ -1,0 +1,17 @@
+name: skill-router
+version: 1.2.0
+category: _entry
+entry: SKILL.md
+runtimes:
+  hermes:
+    enabled: true
+    tags: [路由, 入口, 分流]
+  claude-code:
+    enabled: true
+    user_invocable: false
+  codex:
+    enabled: true
+    user_invocable: false
+  opencode:
+    enabled: true
+    user_invocable: false

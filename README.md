@@ -9,7 +9,7 @@
 | 层 | 位置 | 作用 | 何时加载 |
 |---|---|---|---|
 | 路由层 | skills/_entry/skill-router/SKILL.md | 唯一的意图分流入口，一个请求只分到一个技能 | 接到任务的第一秒 |
-| 技能资产层 | skills/<分类>/<技能>/SKILL.md | 每个技能一节的定位、触发条件、判定规则、边界 | 命中该技能之后 |
+| 技能资产层 | skills/<分类>/<技能>/SKILL.md 与 skill.yaml | 每个技能一节的定位、触发条件、判定规则、边界，skill.yaml 声明多运行时接线 | 命中该技能之后 |
 | 资源层 | skills/<分类>/<技能>/references/ 与 scripts/ | 清单、判据、模板、确定性脚本 | 执行到那一步才读或才跑 |
 | 角色接线层 | roles/ | 角色职责、边界与技能挂载关系 | 派工与安装时 |
 | 记忆层 | docs/handover/ 与 git 提交 | 跨 Agent 的结论与证据 | 任务结束或被打断时 |
@@ -26,7 +26,9 @@ python3 scripts/eval_trigger.py --runs 3 --split validation
 python3 roles/sync_roles.py --hermes-dir ~/.hermes --frontdesk-profile default   # 角色接线（只出计划）
 ```
 
-validate 是安装与角色同步的前置门禁：目录结构不对、决策树漏技能、详细参考与实际文件对不上、description 超长，都在这一步失败，所以先跑 validate 再安装。
+validate 是安装与角色同步的前置门禁：目录结构不对、决策树漏技能、详细参考与实际文件对不上、description 超长、skill.yaml 与 SKILL.md 对不上，都在这一步失败，所以先跑 validate 再安装。
+
+一份源多运行时：每个技能目录有一份 SKILL.md 正文加一份 skill.yaml 清单。skill.yaml 声明该技能在 hermes、claude-code、codex、opencode 四个运行时上的启用状态与调用方式，正文只维护一份，运行时差异只写进 skill.yaml，不复制正文。
 
 角色同步前先准备本机 override：把 `roles/local.example.json` 复制成 `roles/` 下的 `local.json`（不进版本库），至少填 `team_id`。`roles_spec.json` 里只留 `${HOME}` / `${PROFILE}` 可移植模板，机器身份与偏离默认布局的路径都可以在 `roles/local.json`、环境变量 `SUPERAGENT_ROLES_<FIELD>` 或命令行参数里覆盖，优先级依次升高。
 
@@ -45,7 +47,7 @@ caixuf_skills/
 ├── skills/
 │   ├── _entry/skill-router/   # 路由层
 │   ├── design/                # 设计师
-│   ├── engineering/           # 程序员
+│   ├── engineering/           # 程序员（含调试、架构、实现、子代理分工、改动审查工程核）
 │   ├── feishu/                # 飞书机器人（lark-cli 操作）
 │   ├── growth/                # 运营
 │   └── office/                # 文员
@@ -62,6 +64,11 @@ caixuf_skills/
 | 把自然语言需求转成出图指令并产出图片 | `visual-brief-to-image` | 排版与可读性判定 |
 | 版式与可读性自检：对齐、层级、留白、对比 | `layout-review` | 出图前的尺寸与配色建议 |
 | 界面打磨：色彩系统、截图批判迭代、开源组件评估、设计规范 | `ui-polish-loop` | 单张成品图的版式问题清单 |
+| 程序失败根因未知：复现、单假设、缩小单元、防回归 | `debug` | 环境层连通与调度故障 |
+| 结构性改动前定模块边界与依赖方向 | `architecture` | 边界已定后的落代码 |
+| 需求已知按现有风格最小实现并跑真实检查 | `implement` | 根因定位与证据包交付 |
+| 多部分任务拆子代理并行，父代理保留决策 | `delegate` | 各叶子技能的专业方法 |
+| 只读审查已有改动：正确性、边界、缺失检查 | `change-review` | 动手修复审查发现的问题 |
 | 隔离工作区做最小改动并给出可核对证据 | `change-with-evidence` | 残留文件盘点结论 |
 | 远程连通、CI、工具与跨机器同步故障诊断 | `remote-dev-diagnosis` | 已定位根因后的代码改动 |
 | 盘点残留文件、未跟踪产物与临时目录 | `workspace-hygiene` | 改动点定位与回滚说明 |
@@ -79,6 +86,6 @@ caixuf_skills/
 
 1. 决策树：skills/_entry/skill-router/SKILL.md 里的 router-tree 围栏块。
 2. 边界表：上面这张场景表。
-3. 安装目录：skills/ 下对应的技能目录，以及角色真相源 roles_spec.json 里该技能挂给哪个角色。
+3. 安装目录：skills/ 下对应的技能目录（含 skill.yaml），以及角色真相源 roles_spec.json 里该技能挂给哪个角色；评测集 evals/trigger-queries.json 同步增删正反例。
 
 改完之后依次跑 validate、install-skills、eval_trigger，三步都过了再提交。

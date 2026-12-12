@@ -1,7 +1,7 @@
 ---
 name: minutes-to-actions
 description: "把会议纪要或原始记录转成行动项清单：每条含负责人、截止时间、依据出处、状态与待确认项，原文可追溯。用户说「把纪要转成行动项」「这次会定了什么」「谁要做什么」「整理一下会议记录」「跟进事项有哪些」时使用。若用户给的是结构化表格数据、要统一字段名与单位，改用 table-cleanup；若用户要的是对外发布的纪要正文，改用 copy-review。"
-version: 1.0.0
+version: 1.0.1
 author: caixuf
 license: MIT
 platforms: [linux]
@@ -58,3 +58,4 @@ metadata:
 ## Changelog
 
 - 2026-12-04：初始版本
+- 2026-12-12：新增 skill.yaml 多运行时清单，一份源多运行时

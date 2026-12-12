@@ -1,7 +1,7 @@
 ---
 name: remote-dev-diagnosis
-description: "远程开发环境出问题时先取证再下结论：SSH 连不上、隧道失效、工具找不到、CI 变红、同步失败，逐项实测定位根因并给出修复。用户说「连不上了」「CI 红了」「CI 又红了」「是测试挂了还是没跑起来」「工具没装吧」「隧道是不是过期了」「同步失败」「机器是不是睡了」时使用。若已经定位到具体代码改动，改用 change-with-evidence；若只是盘点工作区残留，改用 workspace-hygiene。"
-version: 1.0.0
+description: "远程开发环境出问题时先取证再下结论：SSH 连不上、隧道失效、工具找不到、CI 变红、同步失败，逐项实测定位根因并给出修复。用户说「连不上了」「CI 红了」「CI 又红了」「是测试挂了还是没跑起来」「工具没装吧」「隧道是不是过期了」「同步失败」「机器是不是睡了」时使用。若失败在程序内部、根因未知要复现验证假设，改用 debug；若已经定位到具体代码改动，改用 change-with-evidence；若只是盘点工作区残留，改用 workspace-hygiene。"
+version: 1.0.1
 author: caixuf
 license: MIT
 platforms: [linux]
@@ -25,6 +25,7 @@ metadata:
 
 分流判据：
 
+- 失败在程序内部、要复现并验证假设，改用 debug。
 - 根因已定位、只剩改代码，改用 change-with-evidence。
 - 只是盘点残留文件，改用 workspace-hygiene。
 
@@ -52,3 +53,4 @@ metadata:
 ## Changelog
 
 - 2026-12-12：初始版本，沉淀远程诊断与记忆同步方法
+- 2026-12-12：与 debug 切分环境层与程序内部失败，分流判据同步；新增 skill.yaml 多运行时清单

@@ -1,7 +1,7 @@
 ---
 name: visual-brief-to-image
 description: "把自然语言需求转成结构化的出图指令，并产出图片（海报、主视觉、配图、封面、社交图），同时给出尺寸、配色、字体、用途的设计说明。用户说「做一张海报」「画个配图」「生成封面」「按这个风格出张图」「这个描述能出图吗」时使用。若用户手上已经有成品图、要检查的是排版与可读性，改用 layout-review；若用户要的是一段能发出去的文字，改用 copy-review。"
-version: 1.0.0
+version: 1.0.1
 author: caixuf
 license: MIT
 platforms: [linux]
@@ -57,3 +57,4 @@ metadata:
 ## Changelog
 
 - 2026-12-04：初始版本
+- 2026-12-12：新增 skill.yaml 多运行时清单，一份源多运行时

@@ -1,7 +1,7 @@
 ---
 name: ui-polish-loop
 description: "把已有界面打磨到精致可用：先定色彩与设计系统，再截图批判迭代，逐轮收密度、层级、空状态与动效，并用对比度与无障碍检查验收。用户说「界面太丑」「色彩好好设计一下」「继续打磨细节」「截图看看效果」「参考某个产品界面」「引入开源 UI 组件」「写一份 DESIGN.md」时使用。若只是审一张成品图的版式问题清单，改用 layout-review；若要落代码改动，改用 change-with-evidence。"
-version: 1.1.0
+version: 1.1.1
 author: caixuf
 license: MIT
 platforms: [linux]
@@ -59,3 +59,4 @@ metadata:
 
 - 2026-12-12：初始版本，沉淀界面打磨、星空色彩与截图批判迭代方法
 - 2026-12-12：吸收 apple-design-skill 规范依据审查方法，新增 Web 版审查清单 references
+- 2026-12-12：新增 skill.yaml 多运行时清单，一份源多运行时

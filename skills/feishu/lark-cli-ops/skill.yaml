@@ -1,0 +1,18 @@
+name: lark-cli-ops
+version: 1.0.5
+category: feishu
+entry: SKILL.md
+runtimes:
+  hermes:
+    enabled: true
+    tags: [飞书, 机器人, lark-cli, 消息, 卡片]
+  claude-code:
+    enabled: true
+    user_invocable: true
+    slash_command: /lark-cli-ops
+  codex:
+    enabled: true
+    user_invocable: true
+  opencode:
+    enabled: true
+    user_invocable: true

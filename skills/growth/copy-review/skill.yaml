@@ -1,0 +1,18 @@
+name: copy-review
+version: 1.0.1
+category: growth
+entry: SKILL.md
+runtimes:
+  hermes:
+    enabled: true
+    tags: [运营, 文案, 校对, 初稿]
+  claude-code:
+    enabled: true
+    user_invocable: true
+    slash_command: /copy-review
+  codex:
+    enabled: true
+    user_invocable: true
+  opencode:
+    enabled: true
+    user_invocable: true

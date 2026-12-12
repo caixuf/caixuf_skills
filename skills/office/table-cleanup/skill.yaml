@@ -1,0 +1,18 @@
+name: table-cleanup
+version: 1.0.1
+category: office
+entry: SKILL.md
+runtimes:
+  hermes:
+    enabled: true
+    tags: [办公, 表格, 清洗, 数据]
+  claude-code:
+    enabled: true
+    user_invocable: true
+    slash_command: /table-cleanup
+  codex:
+    enabled: true
+    user_invocable: true
+  opencode:
+    enabled: true
+    user_invocable: true

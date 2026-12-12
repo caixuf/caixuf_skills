@@ -1,7 +1,7 @@
 ---
 name: content-calendar
 description: "产出选题清单与内容排期表：把内容目标拆成带渠道、日期、负责人、状态、依赖与素材截止的条目，并给出可直接执行的排期结构。用户说「排个内容日历」「下个月发什么」「做选题清单」「排期表」「内容节奏怎么安排」「活动什么时候发」时使用。若用户要的是某一条文案的字句初稿，改用 copy-review；若用户要的是一张配图，改用 visual-brief-to-image。"
-version: 1.0.0
+version: 1.0.1
 author: caixuf
 license: MIT
 platforms: [linux]
@@ -59,3 +59,4 @@ metadata:
 ## Changelog
 
 - 2026-12-04：初始版本
+- 2026-12-12：新增 skill.yaml 多运行时清单，一份源多运行时

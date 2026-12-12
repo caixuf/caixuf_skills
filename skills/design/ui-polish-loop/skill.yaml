@@ -1,0 +1,18 @@
+name: ui-polish-loop
+version: 1.1.1
+category: design
+entry: SKILL.md
+runtimes:
+  hermes:
+    enabled: true
+    tags: [设计, 界面, 色彩, 打磨]
+  claude-code:
+    enabled: true
+    user_invocable: true
+    slash_command: /ui-polish-loop
+  codex:
+    enabled: true
+    user_invocable: true
+  opencode:
+    enabled: true
+    user_invocable: true

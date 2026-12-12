@@ -115,14 +115,14 @@
       "note": "near-miss：出现报错字样，但只是转述，不改代码也不出证据"
     },
     {
-      "id": "cwe-n2",
+      "id": "chr-p2",
       "skill": [
-        "change-with-evidence"
+        "change-review"
       ],
-      "should_trigger": false,
+      "should_trigger": true,
       "split": "validation",
-      "query": "这个PR能不能合",
-      "note": "near-miss：代码协作场景，但不要求改代码与给出证据"
+      "query": "审查这个改动，看看这个 PR 能不能合",
+      "note": "口语：只问能不能合，要的是只读审查判断"
     },
     {
       "id": "wh-p1",
@@ -471,6 +471,206 @@
       "split": "validation",
       "query": "盘点一下工作区有哪些残留文件",
       "note": "near-miss：残留盘点走 workspace-hygiene"
+    },
+    {
+      "id": "cwe-n3",
+      "skill": [
+        "change-with-evidence"
+      ],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "这个函数的注释翻译成英文",
+      "note": "near-miss：提到函数但只要翻译，不改动也不出证据"
+    },
+    {
+      "id": "dbg-p1",
+      "skill": [
+        "debug"
+      ],
+      "should_trigger": true,
+      "split": "train",
+      "query": "这个偶发失败先复现一下，一次只验证一个假设，缩小到最小单元再修",
+      "note": "正式说法：复现、单假设、缩小单元的调试主线"
+    },
+    {
+      "id": "dbg-p2",
+      "skill": [
+        "debug"
+      ],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "结果算错了但不知道为什么，调试一下并补个防回归检查",
+      "note": "口语：根因未知，要调试加防回归"
+    },
+    {
+      "id": "dbg-n1",
+      "skill": [
+        "debug"
+      ],
+      "should_trigger": false,
+      "split": "train",
+      "query": "昨天的故障复盘会几点开",
+      "note": "near-miss：故障话题，但只要会议时间"
+    },
+    {
+      "id": "dbg-n2",
+      "skill": [
+        "debug"
+      ],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "把报错截图发到群里就行",
+      "note": "near-miss：出现报错，但只是转发截图，不定位根因"
+    },
+    {
+      "id": "arch-p1",
+      "skill": [
+        "architecture"
+      ],
+      "should_trigger": true,
+      "split": "train",
+      "query": "这个系统架构怎么分层，模块边界和依赖方向先定一下",
+      "note": "正式说法：分层、模块边界与依赖方向"
+    },
+    {
+      "id": "arch-p2",
+      "skill": [
+        "architecture"
+      ],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "要不要拆模块，引入这个新依赖以后会不会难改",
+      "note": "口语：拆模块与新依赖的逆转代价"
+    },
+    {
+      "id": "arch-n1",
+      "skill": [
+        "architecture"
+      ],
+      "should_trigger": false,
+      "split": "train",
+      "query": "这栋建筑的户型图在哪儿能找到",
+      "note": "near-miss：建筑话题，不定软件模块边界"
+    },
+    {
+      "id": "arch-n2",
+      "skill": [
+        "architecture"
+      ],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "部门名单更新了吗",
+      "note": "near-miss：组织话题，不涉及依赖方向"
+    },
+    {
+      "id": "impl-p1",
+      "skill": [
+        "implement"
+      ],
+      "should_trigger": true,
+      "split": "train",
+      "query": "按现有风格实现这个功能，照着旁边的写法补上并跑真实检查",
+      "note": "正式说法：本地风格最小实现加真实检查"
+    },
+    {
+      "id": "impl-p2",
+      "skill": [
+        "implement"
+      ],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "把这个已知需求落成代码，加个接口，沿用现有命名和错误处理",
+      "note": "口语：需求已知，只剩落代码"
+    },
+    {
+      "id": "impl-n1",
+      "skill": [
+        "implement"
+      ],
+      "should_trigger": false,
+      "split": "train",
+      "query": "产品发布会几点开始",
+      "note": "near-miss：产品话题，不落代码"
+    },
+    {
+      "id": "impl-n2",
+      "skill": [
+        "implement"
+      ],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "这个需求的优先级谁定的",
+      "note": "near-miss：提到需求，但问的是优先级归属"
+    },
+    {
+      "id": "dlg-p1",
+      "skill": [
+        "delegate"
+      ],
+      "should_trigger": true,
+      "split": "train",
+      "query": "把这几件事拆任务派子代理并行推进，你保留决策",
+      "note": "正式说法：拆任务、子代理并行、父代理保留决策"
+    },
+    {
+      "id": "dlg-p2",
+      "skill": [
+        "delegate"
+      ],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "多线一起查，子代理分工一下，最后给我短报告",
+      "note": "口语：多线并行加短报告"
+    },
+    {
+      "id": "dlg-n1",
+      "skill": [
+        "delegate"
+      ],
+      "should_trigger": false,
+      "split": "train",
+      "query": "子公司的代理合同在哪儿",
+      "note": "near-miss：代理话题，但要找合同文件"
+    },
+    {
+      "id": "dlg-n2",
+      "skill": [
+        "delegate"
+      ],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "并行线和交叉线有什么区别",
+      "note": "near-miss：并行字样，但问的是几何概念"
+    },
+    {
+      "id": "chr-p1",
+      "skill": [
+        "change-review"
+      ],
+      "should_trigger": true,
+      "split": "train",
+      "query": "code review 一下这个 diff，按正确性、模块边界和缺失检查挑问题",
+      "note": "正式说法：diff 审查三类检查顺序"
+    },
+    {
+      "id": "chr-n1",
+      "skill": [
+        "change-review"
+      ],
+      "should_trigger": false,
+      "split": "train",
+      "query": "审查员的工牌怎么补办",
+      "note": "near-miss：审查字样，但要办工牌"
+    },
+    {
+      "id": "chr-n2",
+      "skill": [
+        "change-review"
+      ],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "这个快递能不能合单",
+      "note": "near-miss：能不能合字样，但问的是快递合单"
     }
   ]
 }

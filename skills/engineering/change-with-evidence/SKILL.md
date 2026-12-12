@@ -1,7 +1,7 @@
 ---
 name: change-with-evidence
-description: "在隔离工作区里做最小必要改动（代码、配置、脚本），并给出可核对的证据：改的是哪个符号、命令与退出码、影响面、回滚方式。用户说「修这个 bug」「改一下这个函数」「实现这个需求」「重构这块」「为什么报错」「加个字段」时使用。若用户只是想盘点残留文件、未跟踪产物与临时目录而不打算改动，改用 workspace-hygiene。"
-version: 1.0.0
+description: "在隔离工作区里做最小必要改动并交付证据包：改的是哪个符号、影响面、命令与退出码、回滚方式一并给出。用户说「隔离改一下并给我证据」「改完贴命令和退出码」「影响面和回滚方式一起说清」「最小改动就好，改完给我看证据」时使用。若根因未知、还在复现与验证假设，改用 debug；若需求已知、只按现有风格落代码，改用 implement；若只审查已有改动，改用 change-review；若只盘点残留文件，改用 workspace-hygiene。"
+version: 1.1.0
 author: caixuf
 license: MIT
 platforms: [linux]
@@ -26,6 +26,7 @@ metadata:
 
 分流判据：
 
+- 根因未知、还在复现与验证假设，改用 debug；需求已知、只按现有风格落代码，改用 implement；只审查已有改动，改用 change-review。
 - 用户只想盘点残留文件、未跟踪产物、临时目录，不打算改动，改用 workspace-hygiene。
 - 用户要评审版式与可读性，改用 layout-review。
 - 用户说的还是模糊目标（「想让这个页面更好用」）而没有具体行为描述，先问清要什么行为变化，不要凭猜测改代码。
@@ -57,3 +58,4 @@ metadata:
 ## Changelog
 
 - 2026-12-04：初始版本
+- 2026-12-12：与 debug、implement、change-review 切分阶段，分流判据同步；新增 skill.yaml 多运行时清单

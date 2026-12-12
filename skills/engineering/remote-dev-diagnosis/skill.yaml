@@ -1,0 +1,18 @@
+name: remote-dev-diagnosis
+version: 1.0.1
+category: engineering
+entry: SKILL.md
+runtimes:
+  hermes:
+    enabled: true
+    tags: [工程, 远程, 诊断, 证据]
+  claude-code:
+    enabled: true
+    user_invocable: true
+    slash_command: /remote-dev-diagnosis
+  codex:
+    enabled: true
+    user_invocable: true
+  opencode:
+    enabled: true
+    user_invocable: true

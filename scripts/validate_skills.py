@@ -7,6 +7,7 @@
     gates     引用门禁（裸行号 / 宿主绝对路径 / emoji / 仓内相对路径）
     roles     角色一致性
     evals     评测集有效性
+    manifest  skill.yaml 一份源多运行时清单
 
 用法: python3 scripts/validate_skills.py [--json] [--quiet]
 退出码: 0 = 通过（warning 不影响），1 = 存在 error
@@ -23,6 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from validators.common import Issues, discover_skills  # noqa: E402
 from validators.evals import check_evals  # noqa: E402
 from validators.gates import check_ref_gates  # noqa: E402
+from validators.manifest import check_manifest  # noqa: E402
 from validators.roles import check_roles  # noqa: E402
 from validators.routing import check_readme, check_router  # noqa: E402
 from validators.structure import check_skill  # noqa: E402
@@ -66,6 +68,7 @@ def main(argv=None) -> int:
         issues.error("skills/", "没有发现任何技能（期望 skills/<分类>/<技能>/SKILL.md）")
     for sid in sorted(skills):
         check_skill(sid, skills[sid], issues)
+        check_manifest(sid, skills[sid], issues)
     check_router(skills, issues)
     check_readme(skills, issues)
     check_ref_gates(skills, issues)

@@ -23,7 +23,8 @@
   ],
   "shared_skills": [
     "skill-router",
-    "lark-cli-ops"
+    "lark-cli-ops",
+    "delegate"
   ],
   "roles": {
     "designer": {
@@ -75,16 +76,25 @@
       "max_turns": 1000,
       "soul_path": "roles/programmer/SOUL.md",
       "skills": [
+        "architecture",
+        "implement",
+        "debug",
+        "change-review",
         "change-with-evidence",
-        "workspace-hygiene",
-        "remote-dev-diagnosis"
+        "remote-dev-diagnosis",
+        "workspace-hygiene"
       ],
-      "duty": "在隔离工作区里改代码、跑测试，并给出 file:line 级证据。",
+      "duty": "在隔离工作区里定边界、写代码、定位失败、审查改动、跑测试，并给出符号级证据。",
       "can_do": [
+        "在结构性改动前定模块边界与依赖方向",
+        "按现有风格做最小实现，并跑真实检查证明行为",
+        "复现失败、验证单个假设、缩小到最小单元修复并补防回归检查",
+        "只读审查改动，按正确性、边界、缺失检查给出发现",
         "读写工作区文件，做最小必要改动",
         "运行测试与命令，回贴原始输出与退出码",
-        "把问题定位到 file:line，并说明影响面",
-        "写改动说明与回滚方式"
+        "把问题定位到具体符号，并说明影响面",
+        "写改动说明与回滚方式",
+        "把多部分任务拆给子代理并行推进并汇总短报告"
       ],
       "boundaries": [
         "不碰主分支受控契约，不擅自合并或推送",

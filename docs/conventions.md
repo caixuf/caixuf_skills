@@ -7,7 +7,7 @@
 - 技能目录固定为 skills/<分类>/<技能 id>/。技能 id 必须等于目录名，也必须等于 frontmatter 里的 name。
 - 分类目录只有六个：_entry（入口）、design、engineering、growth、office、feishu（飞书机器人操作）。
 - vendor/ 是上游工具技能的只读快照：不参与路由、不被安装、不被角色同步；只做整目录刷新与去 emoji，不在里面改内容。
-- 每个技能目录固定包含 SKILL.md 与 references/；scripts/ 可选，只放确定性脚本。
+- 每个技能目录固定包含 SKILL.md、skill.yaml 与 references/；scripts/ 可选，只放确定性脚本。skill.yaml 见第 11 节。
 - 一个引擎一个技能目录：同族子模式写进 references/mode-*.md，不为每个模式新开并列技能。
 - SKILL.md 是唯一正文入口，references 与 scripts 不能绕过 SKILL.md 被直接引用。
 
@@ -48,7 +48,7 @@ description 是第 1 层：agent 在启动时预载它，只用它判断该不�
 
 - 写用户意图加中文触发词，不写内部机制，不写实现细节，不写文件路径。
 - 近邻技能必须写分流判据：还在问 A 用我，已经知道 B 就改用 C。
-- 九个技能的触发词不能互相打架，每个技能至少给出三到五个真实说法。
+- 各技能的触发词不能互相打架，每个技能至少给出三到五个真实说法；近邻技能靠分流判据切分阶段（定位、定界、实现、审查、交付），不靠堆同义词。
 - 长度超限时优先删机制描述，不删触发词。
 
 ## 5. 一个引擎多模式
@@ -70,7 +70,7 @@ description 是第 1 层：agent 在启动时预载它，只用它判断该不�
 
 1. 决策树：skills/_entry/skill-router/SKILL.md 里的 router-tree 围栏块。
 2. 边界表：README.md 的场景边界表，每个技能恰好一行。
-3. 安装目录：skills/ 下对应的技能目录，以及角色真相源 roles_spec.json 里该技能挂给哪个角色。
+3. 安装目录：skills/ 下对应的技能目录（含 skill.yaml），以及角色真相源 roles_spec.json 里该技能挂给哪个角色。
 
 另外还要同步：脚本的 skills/ 目录扫描（若存在白名单）、以及本仓的评测集里涉及的技能名。
 
@@ -107,3 +107,17 @@ description 是第 1 层：agent 在启动时预载它，只用它判断该不�
 | SKILL.md 超过长度上限 | 触发后一次性灌进太多上下文 | 拆进 references，正文只留定位、判定与步骤 |
 | 详细参考漏列文件 | 双向对齐校验失败 | 加文件就补一行，删文件就删一行 |
 | 交接文件不写未核实项 | 下一个 Agent 把猜测当结论继续做 | 未验证的判断必须单独列出 |
+
+## 11. skill.yaml 与一份源多运行时
+
+每个技能目录固定有一份 skill.yaml，是该技能的运行时清单。SKILL.md 正文只维护一份，运行时差异只声明在 skill.yaml 里，不为每个运行时复制或改写正文。
+
+键集合恰好是下面五项：
+
+name / version / category / entry / runtimes
+
+- name、version 必须与 SKILL.md frontmatter 一致；category 等于所在分类目录名；entry 固定为 SKILL.md。
+- runtimes 恰好声明四个运行时：hermes、claude-code、codex、opencode。每个运行时有 enabled 布尔值，至少一个为 true。
+- hermes 运行时另带 tags，必须与 frontmatter 的 metadata.hermes.tags 一致。
+- claude-code 运行时另带 user_invocable 与 slash_command：可直接调用时 slash_command 等于斜杠加技能 id，不可调用时省略 slash_command。
+- skill.yaml 不写宿主绝对路径，不写正文内容；改 version 时 SKILL.md 与 skill.yaml 同步改，校验会互查。

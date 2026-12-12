@@ -1,7 +1,7 @@
 ---
 name: copy-review
 description: "写渠道文案初稿并按清单自检校对：检查长度、标题、平台格式限制、事实与数据来源、措辞风险，输出可粘贴的初稿加逐条问题标注。用户说「写条文案」「帮我润色这段」「朋友圈发什么」「小红书怎么写」「标题怎么起」「审一下这段文案」时使用。若用户要的是整月选题与排期表，改用 content-calendar；若用户要的是配图而不是文字，改用 visual-brief-to-image。"
-version: 1.0.0
+version: 1.0.1
 author: caixuf
 license: MIT
 platforms: [linux]
@@ -57,3 +57,4 @@ metadata:
 ## Changelog
 
 - 2026-12-04：初始版本
+- 2026-12-12：新增 skill.yaml 多运行时清单，一份源多运行时
