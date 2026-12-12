@@ -671,6 +671,47 @@
       "split": "validation",
       "query": "这个快递能不能合单",
       "note": "near-miss：能不能合字样，但问的是快递合单"
+    },
+    {
+      "id": "vc-p1",
+      "skill": [
+        "visual-craft"
+      ],
+      "should_trigger": true,
+      "split": "train",
+      "query": "界面精致感不够，图标和空状态太丑，动效也生硬",
+      "note": "美术精致感走查"
+    },
+    {
+      "id": "vc-p2",
+      "skill": [
+        "visual-craft",
+        "skill-router"
+      ],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "交付前做一轮美术走查，给质感和层级打个分",
+      "note": "量表评分走查"
+    },
+    {
+      "id": "vc-n1",
+      "skill": [
+        "visual-craft"
+      ],
+      "should_trigger": false,
+      "split": "train",
+      "query": "这个界面色彩系统重做一下，截图迭代打磨",
+      "note": "near-miss：色彩与打磨流程走 ui-polish-loop"
+    },
+    {
+      "id": "vc-n2",
+      "skill": [
+        "visual-craft"
+      ],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "帮我生成一张星空封面图",
+      "note": "near-miss：出图走 visual-brief-to-image"
     }
   ]
 }
