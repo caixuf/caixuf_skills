@@ -61,7 +61,9 @@ caixuf_skills/
 | 任何任务的第一步分流 | `skill-router` | 各叶子技能的触发条件段落 |
 | 把自然语言需求转成出图指令并产出图片 | `visual-brief-to-image` | 排版与可读性判定 |
 | 版式与可读性自检：对齐、层级、留白、对比 | `layout-review` | 出图前的尺寸与配色建议 |
+| 界面打磨：色彩系统、截图批判迭代、开源组件评估、设计规范 | `ui-polish-loop` | 单张成品图的版式问题清单 |
 | 隔离工作区做最小改动并给出可核对证据 | `change-with-evidence` | 残留文件盘点结论 |
+| 远程连通、CI、工具与跨机器同步故障诊断 | `remote-dev-diagnosis` | 已定位根因后的代码改动 |
 | 盘点残留文件、未跟踪产物与临时目录 | `workspace-hygiene` | 改动点定位与回滚说明 |
 | 选题清单与内容排期表 | `content-calendar` | 单条文案的字句初稿 |
 | 渠道文案初稿与自检校对 | `copy-review` | 整月选题与发布节奏 |

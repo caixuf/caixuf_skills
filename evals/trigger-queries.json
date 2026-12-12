@@ -3,7 +3,10 @@
   "queries": [
     {
       "id": "vbi-p1",
-      "skill": ["visual-brief-to-image", "skill-router"],
+      "skill": [
+        "visual-brief-to-image",
+        "skill-router"
+      ],
       "should_trigger": true,
       "split": "train",
       "query": "把这个自然语言描述转成出图指令，生成封面并说明尺寸配色",
@@ -11,7 +14,9 @@
     },
     {
       "id": "vbi-p2",
-      "skill": ["visual-brief-to-image"],
+      "skill": [
+        "visual-brief-to-image"
+      ],
       "should_trigger": true,
       "split": "validation",
       "query": "按这个风格出张社交图，配色淡一点",
@@ -19,7 +24,9 @@
     },
     {
       "id": "vbi-n1",
-      "skill": ["visual-brief-to-image"],
+      "skill": [
+        "visual-brief-to-image"
+      ],
       "should_trigger": false,
       "split": "train",
       "query": "这批海报的印刷报价能出个单吗",
@@ -27,7 +34,9 @@
     },
     {
       "id": "vbi-n2",
-      "skill": ["visual-brief-to-image"],
+      "skill": [
+        "visual-brief-to-image"
+      ],
       "should_trigger": false,
       "split": "validation",
       "query": "公司logo的矢量源文件在哪儿能找到",
@@ -35,7 +44,9 @@
     },
     {
       "id": "lr-p1",
-      "skill": ["layout-review"],
+      "skill": [
+        "layout-review"
+      ],
       "should_trigger": true,
       "split": "train",
       "query": "这个版式的对齐、层级、留白、对比度看着都糊了，列一下问题",
@@ -43,7 +54,10 @@
     },
     {
       "id": "lr-p2",
-      "skill": ["layout-review", "skill-router"],
+      "skill": [
+        "layout-review",
+        "skill-router"
+      ],
       "should_trigger": true,
       "split": "validation",
       "query": "这图排得乱不乱？字号太小看不清",
@@ -51,7 +65,9 @@
     },
     {
       "id": "lr-n1",
-      "skill": ["layout-review"],
+      "skill": [
+        "layout-review"
+      ],
       "should_trigger": false,
       "split": "train",
       "query": "海报印刷报价能出个单吗",
@@ -59,7 +75,9 @@
     },
     {
       "id": "lr-n2",
-      "skill": ["layout-review"],
+      "skill": [
+        "layout-review"
+      ],
       "should_trigger": false,
       "split": "validation",
       "query": "这张图的像素和分辨率是多少",
@@ -67,7 +85,9 @@
     },
     {
       "id": "cwe-p1",
-      "skill": ["change-with-evidence"],
+      "skill": [
+        "change-with-evidence"
+      ],
       "should_trigger": true,
       "split": "train",
       "query": "改一下这个函数，加个重试，跑完把命令和退出码贴给我",
@@ -75,7 +95,10 @@
     },
     {
       "id": "cwe-p2",
-      "skill": ["change-with-evidence", "skill-router"],
+      "skill": [
+        "change-with-evidence",
+        "skill-router"
+      ],
       "should_trigger": true,
       "split": "validation",
       "query": "这个需求要重构一小块，最小改动就好，改完给我看证据",
@@ -83,7 +106,9 @@
     },
     {
       "id": "cwe-n1",
-      "skill": ["change-with-evidence"],
+      "skill": [
+        "change-with-evidence"
+      ],
       "should_trigger": false,
       "split": "train",
       "query": "报错信息丢群里就行",
@@ -91,7 +116,9 @@
     },
     {
       "id": "cwe-n2",
-      "skill": ["change-with-evidence"],
+      "skill": [
+        "change-with-evidence"
+      ],
       "should_trigger": false,
       "split": "validation",
       "query": "这个PR能不能合",
@@ -99,7 +126,9 @@
     },
     {
       "id": "wh-p1",
-      "skill": ["workspace-hygiene"],
+      "skill": [
+        "workspace-hygiene"
+      ],
       "should_trigger": true,
       "split": "train",
       "query": "清理一下工作区，把编译缓存和打包产物都清掉",
@@ -107,7 +136,10 @@
     },
     {
       "id": "wh-p2",
-      "skill": ["workspace-hygiene", "skill-router"],
+      "skill": [
+        "workspace-hygiene",
+        "skill-router"
+      ],
       "should_trigger": true,
       "split": "validation",
       "query": "盘点一下这个项目，看看有哪些残留文件和空目录",
@@ -115,7 +147,9 @@
     },
     {
       "id": "wh-n1",
-      "skill": ["workspace-hygiene"],
+      "skill": [
+        "workspace-hygiene"
+      ],
       "should_trigger": false,
       "split": "train",
       "query": "这个仓库磁盘占了多少，能清理吗",
@@ -123,7 +157,9 @@
     },
     {
       "id": "wh-n2",
-      "skill": ["workspace-hygiene"],
+      "skill": [
+        "workspace-hygiene"
+      ],
       "should_trigger": false,
       "split": "validation",
       "query": "这些截图归档到桌面文件夹",
@@ -131,7 +167,10 @@
     },
     {
       "id": "cc-p1",
-      "skill": ["content-calendar", "skill-router"],
+      "skill": [
+        "content-calendar",
+        "skill-router"
+      ],
       "should_trigger": true,
       "split": "train",
       "query": "下个月要发什么？排个内容日历，带上渠道和素材截止",
@@ -139,7 +178,9 @@
     },
     {
       "id": "cc-p2",
-      "skill": ["content-calendar"],
+      "skill": [
+        "content-calendar"
+      ],
       "should_trigger": true,
       "split": "validation",
       "query": "做一份选题清单，按周排期，标上依赖和素材",
@@ -147,7 +188,9 @@
     },
     {
       "id": "cc-n1",
-      "skill": ["content-calendar"],
+      "skill": [
+        "content-calendar"
+      ],
       "should_trigger": false,
       "split": "train",
       "query": "这篇文章的阅读量怎么涨",
@@ -155,7 +198,9 @@
     },
     {
       "id": "cc-n2",
-      "skill": ["content-calendar"],
+      "skill": [
+        "content-calendar"
+      ],
       "should_trigger": false,
       "split": "validation",
       "query": "去年一共发了多少篇",
@@ -163,7 +208,9 @@
     },
     {
       "id": "cr-p1",
-      "skill": ["copy-review"],
+      "skill": [
+        "copy-review"
+      ],
       "should_trigger": true,
       "split": "train",
       "query": "帮我润色这段文案，标题也想换个更抓人的",
@@ -171,7 +218,10 @@
     },
     {
       "id": "cr-p2",
-      "skill": ["copy-review", "skill-router"],
+      "skill": [
+        "copy-review",
+        "skill-router"
+      ],
       "should_trigger": true,
       "split": "validation",
       "query": "小红书这条文案帮我按清单自检下标题和措辞",
@@ -179,7 +229,9 @@
     },
     {
       "id": "cr-n1",
-      "skill": ["copy-review"],
+      "skill": [
+        "copy-review"
+      ],
       "should_trigger": false,
       "split": "train",
       "query": "这段话翻译成英文",
@@ -187,7 +239,9 @@
     },
     {
       "id": "cr-n2",
-      "skill": ["copy-review"],
+      "skill": [
+        "copy-review"
+      ],
       "should_trigger": false,
       "split": "validation",
       "query": "数一下这段文案有多少字",
@@ -195,7 +249,10 @@
     },
     {
       "id": "mta-p1",
-      "skill": ["minutes-to-actions", "skill-router"],
+      "skill": [
+        "minutes-to-actions",
+        "skill-router"
+      ],
       "should_trigger": true,
       "split": "train",
       "query": "把这次会议纪要转成行动项，标上负责人和截止时间",
@@ -203,7 +260,9 @@
     },
     {
       "id": "mta-p2",
-      "skill": ["minutes-to-actions"],
+      "skill": [
+        "minutes-to-actions"
+      ],
       "should_trigger": true,
       "split": "validation",
       "query": "这次会定了什么，谁要做什么，整理成跟进事项",
@@ -211,7 +270,9 @@
     },
     {
       "id": "mta-n1",
-      "skill": ["minutes-to-actions"],
+      "skill": [
+        "minutes-to-actions"
+      ],
       "should_trigger": false,
       "split": "train",
       "query": "这次会有几个人参加",
@@ -219,7 +280,9 @@
     },
     {
       "id": "mta-n2",
-      "skill": ["minutes-to-actions"],
+      "skill": [
+        "minutes-to-actions"
+      ],
       "should_trigger": false,
       "split": "validation",
       "query": "这个会的结论怎么同步给全员",
@@ -227,7 +290,9 @@
     },
     {
       "id": "tc-p1",
-      "skill": ["table-cleanup"],
+      "skill": [
+        "table-cleanup"
+      ],
       "should_trigger": true,
       "split": "train",
       "query": "清洗这张表，字段名和单位都统一一下，空值标出来",
@@ -235,7 +300,10 @@
     },
     {
       "id": "tc-p2",
-      "skill": ["table-cleanup", "skill-router"],
+      "skill": [
+        "table-cleanup",
+        "skill-router"
+      ],
       "should_trigger": true,
       "split": "validation",
       "query": "这表太乱了，把单位归一，异常值标注一下",
@@ -243,7 +311,9 @@
     },
     {
       "id": "tc-n1",
-      "skill": ["table-cleanup"],
+      "skill": [
+        "table-cleanup"
+      ],
       "should_trigger": false,
       "split": "train",
       "query": "表格转成CSV发我",
@@ -251,7 +321,9 @@
     },
     {
       "id": "tc-n2",
-      "skill": ["table-cleanup"],
+      "skill": [
+        "table-cleanup"
+      ],
       "should_trigger": false,
       "split": "validation",
       "query": "这张表多少行",
@@ -259,7 +331,9 @@
     },
     {
       "id": "lco-p1",
-      "skill": ["lark-cli-ops"],
+      "skill": [
+        "lark-cli-ops"
+      ],
       "should_trigger": true,
       "split": "train",
       "query": "用飞书给张三发条消息，说方案我下午发他",
@@ -267,7 +341,10 @@
     },
     {
       "id": "lco-p2",
-      "skill": ["lark-cli-ops", "skill-router"],
+      "skill": [
+        "lark-cli-ops",
+        "skill-router"
+      ],
       "should_trigger": true,
       "split": "validation",
       "query": "把这个结果做成卡片发到飞书群里",
@@ -275,7 +352,9 @@
     },
     {
       "id": "lco-p3",
-      "skill": ["lark-cli-ops"],
+      "skill": [
+        "lark-cli-ops"
+      ],
       "should_trigger": true,
       "split": "train",
       "query": "看看那个飞书群最近聊了什么，把要点捞出来",
@@ -283,7 +362,9 @@
     },
     {
       "id": "lco-n1",
-      "skill": ["lark-cli-ops"],
+      "skill": [
+        "lark-cli-ops"
+      ],
       "should_trigger": false,
       "split": "train",
       "query": "帮我把飞书通知声音关掉",
@@ -291,7 +372,9 @@
     },
     {
       "id": "lco-n2",
-      "skill": ["lark-cli-ops"],
+      "skill": [
+        "lark-cli-ops"
+      ],
       "should_trigger": false,
       "split": "validation",
       "query": "飞书会员怎么续费",
@@ -299,11 +382,95 @@
     },
     {
       "id": "lco-n3",
-      "skill": ["lark-cli-ops"],
+      "skill": [
+        "lark-cli-ops"
+      ],
       "should_trigger": false,
       "split": "validation",
       "query": "网关服务重启命令是什么",
       "note": "near-miss：要的是本机服务运维命令，不是飞书接口调用"
+    },
+    {
+      "id": "upl-p1",
+      "skill": [
+        "ui-polish-loop"
+      ],
+      "should_trigger": true,
+      "split": "train",
+      "query": "这个界面太丑了，色彩好好设计一下，截图迭代打磨细节",
+      "note": "界面打磨：色彩与截图批判迭代"
+    },
+    {
+      "id": "upl-p2",
+      "skill": [
+        "ui-polish-loop",
+        "skill-router"
+      ],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "参考成熟产品把主界面密度降下来，再沉淀一份设计规范",
+      "note": "口语：组织方式与规范沉淀"
+    },
+    {
+      "id": "upl-n1",
+      "skill": [
+        "ui-polish-loop"
+      ],
+      "should_trigger": false,
+      "split": "train",
+      "query": "这张海报的对齐和留白有问题吗",
+      "note": "near-miss：单图版式自检走 layout-review"
+    },
+    {
+      "id": "upl-n2",
+      "skill": [
+        "ui-polish-loop"
+      ],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "帮我生成一张星空主题的封面图",
+      "note": "near-miss：出图走 visual-brief-to-image"
+    },
+    {
+      "id": "rdd-p1",
+      "skill": [
+        "remote-dev-diagnosis"
+      ],
+      "should_trigger": true,
+      "split": "train",
+      "query": "远程机器连不上了，看看是睡眠还是隧道过期",
+      "note": "连通诊断：先取证区分根因"
+    },
+    {
+      "id": "rdd-p2",
+      "skill": [
+        "remote-dev-diagnosis",
+        "skill-router"
+      ],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "CI 又红了，是测试挂了还是没跑起来",
+      "note": "口语：CI 调度与失败区分"
+    },
+    {
+      "id": "rdd-n1",
+      "skill": [
+        "remote-dev-diagnosis"
+      ],
+      "should_trigger": false,
+      "split": "train",
+      "query": "把这个函数改成异步的并跑测试",
+      "note": "near-miss：已定位的代码改动走 change-with-evidence"
+    },
+    {
+      "id": "rdd-n2",
+      "skill": [
+        "remote-dev-diagnosis"
+      ],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "盘点一下工作区有哪些残留文件",
+      "note": "near-miss：残留盘点走 workspace-hygiene"
     }
   ]
 }

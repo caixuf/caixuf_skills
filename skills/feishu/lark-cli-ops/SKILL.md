@@ -1,7 +1,7 @@
 ---
 name: lark-cli-ops
 description: "用 lark-cli 操作飞书：发消息、回消息、发卡片与更新卡片、查会话与聊天记录、解析联系人 open_id、订阅实时事件、处理飞书授权与权限。用户说「用飞书发消息」「给飞书发条消息」「把卡片发到飞书群里」「看看飞书群聊了什么」「查飞书聊天记录」「这个人 open_id 是多少」「监听飞书消息」「机器人发不出消息」「飞书授权」时使用。只要写稿或纪要正文、不调用飞书接口，改用 copy-review 或 minutes-to-actions；要改本机网关或站点，走标准发布流程。"
-version: 1.0.3
+version: 1.0.4
 author: caixuf
 license: MIT
 platforms: [linux]
@@ -42,7 +42,8 @@ metadata:
 5. 执行并按契约判成功：成功看 ok == true 或退出码 0，不要用 code == 0；错误信封在 stderr。退出码 10 是高风险确认门禁，不是失败。
 6. 过确认门禁：把 action、risk 与关键参数摆给用户，取得显式同意后，把 hint 指定的确认 flag 追加到原始 argv 末尾重试，绝不静默绕过。
 7. 订阅事件：event list 选 key，event schema 读字段，再 event consume；父进程等 stderr 出现就绪标记后再读 stdout，用 --max-events 或 --timeout 收口，不要 kill -9。
-8. 回写：把这次真正用到的命令、判据与坑补回本技能的 references，并在 Changelog 追加一行。
+8. 派单类操作先做参数预检，失败自动重派并即时通知，方法见 `references/dispatch-precheck.md`。
+9. 回写：把这次真正用到的命令、判据与坑补回本技能的 references，并在 Changelog 追加一行。
 
 ## 边界
 
@@ -62,6 +63,7 @@ metadata:
 - `references/contacts-and-events.md`：人名与 open_id 互查、搜索机器人、事件订阅与 jq 写法，做通讯录或事件操作时读。
 - `references/bot1-site-runbook.md`：本机 bot1 现场事实与两条通道的分工，涉及本机机器人或真实会话时读。
 - `references/upstream-index.md`：上游完整手册索引与未收录能力的补齐办法，需要更细的命令参数时读。
+- `references/dispatch-precheck.md`：派单、转派、续跑任务时读，含参数预检、自动重派与失败通知清单。
 - `scripts/lark_cli_probe.py`：动手前跑一次，确认 lark-cli 入口、版本与授权状态；退出码 0 可用、1 缺 CLI、2 未配置或未授权、3 其他错误。
 
 ## Changelog
@@ -70,3 +72,4 @@ metadata:
 - 2026-12-04：补充 bot1 部署完成判定与在线复核入口，明确 lark-cli 未配置不等于网关离线。
 - 2026-12-04：补充出站自检与历史往返证据，标明当前网关的实时入站仍未验证。
 - 2026-12-04：补充卡片交互未启用的版本错位证据与启用前置。
+- 2026-12-12：新增派单参数预检与自动重派参考，源于填错参数被打回的真实案例。

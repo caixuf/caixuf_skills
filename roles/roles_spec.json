@@ -43,7 +43,8 @@
       "soul_path": "roles/designer/SOUL.md",
       "skills": [
         "visual-brief-to-image",
-        "layout-review"
+        "layout-review",
+        "ui-polish-loop"
       ],
       "duty": "把需求变成可交付的视觉与图文产出：海报、配图、版式、图表，并给出设计说明。",
       "can_do": [
@@ -75,7 +76,8 @@
       "soul_path": "roles/programmer/SOUL.md",
       "skills": [
         "change-with-evidence",
-        "workspace-hygiene"
+        "workspace-hygiene",
+        "remote-dev-diagnosis"
       ],
       "duty": "在隔离工作区里改代码、跑测试，并给出 file:line 级证据。",
       "can_do": [
