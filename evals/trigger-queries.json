@@ -992,6 +992,46 @@
       "split": "validation",
       "query": "帮我把这份验收报告翻译成英文",
       "note": "near-miss：提到验收，但要的是翻译，不是真实数据验收"
+    },
+    {
+      "id": "aef-p1",
+      "skill": [
+        "adversarial-experience-flywheel"
+      ],
+      "should_trigger": true,
+      "split": "train",
+      "query": "这版提示词别自批自改，盲测加影子双跑看看是不是真的变好了",
+      "note": "正式说法：禁自批、盲测、影子对照"
+    },
+    {
+      "id": "aef-p2",
+      "skill": [
+        "adversarial-experience-flywheel"
+      ],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "把这次失败经验沉淀成技能吧，先放候选区隔离验证再晋升",
+      "note": "口语：经验飞轮候选隔离"
+    },
+    {
+      "id": "aef-n1",
+      "skill": [
+        "adversarial-experience-flywheel"
+      ],
+      "should_trigger": false,
+      "split": "train",
+      "query": "交付前用真实账号过一遍真实链路",
+      "note": "near-miss：真实数据验收，属于 real-data-acceptance"
+    },
+    {
+      "id": "aef-n2",
+      "skill": [
+        "adversarial-experience-flywheel"
+      ],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "帮我把这篇对抗验证的文章翻译成英文",
+      "note": "near-miss：提到对抗验证，但要的是翻译"
     }
   ]
 }
