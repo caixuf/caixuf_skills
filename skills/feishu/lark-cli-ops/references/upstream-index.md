@@ -21,7 +21,9 @@
 
 ## 未收录的能力
 
-文档、表格、多维表格、日历、审批、会议、云盘、邮件、OKR、考勤、妙搭等 20 个 lark-* 技能没有收录进本仓。需要时两条路：
+2026-12-13 在公司电脑核到上游共 29 个 lark-* 技能（lark-cli 1.0.99）：沟通 im/mail/calendar/task/approval/attendance/okr/contact，文档 doc/wiki/drive/markdown/sheets/base/slides/whiteboard，会议 meeting（minutes/note/vc/vc-agent 为空壳别名），平台 apps/event/openapi-explorer/skill-maker，工作流 standup-report/meeting-summary，底座 shared/auth-helper。其中 auth-helper 只借鉴授权流程，其内嵌凭据与自动复制配置的做法禁用，见 `references/dispatch-real-test.md` 安全红线。
+
+文档、表格、多维表格、日历、审批、会议、云盘、邮件、OKR、考勤、妙搭等未收录技能需要时两条路：
 
 1. 用 `lark-cli <domain> --help` 与 `lark-cli schema <service>.<resource>.<method>` 直接查 CLI。
 2. 按 `vendor/lark-cli/lark-openapi-explorer/SKILL.md` 的流程从官方文档库挖接口，再用 `lark-cli api <METHOD> <path>` 裸调；路径必须来自文档，不要猜。
