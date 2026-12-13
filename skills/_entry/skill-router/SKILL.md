@@ -1,7 +1,7 @@
 ---
 name: skill-router
 description: "统一入口：面对设计、工程、增长、办公、飞书五类的任何任务请求，先用它判断该走哪条叶子技能。用户说「做张海报」「界面太丑打磨一下」「调试一下」「架构怎么分层」「实现这个功能」「拆任务派子代理」「审查这个改动」「改一下代码」「远程连不上了」「清理下工作区」「下个月发什么」「写条文案」「把纪要整理成行动项」「这张表太乱」「给飞书发条消息」，或者只说了目标没指定做法时使用。若已经确定要做哪件具体的事，直接进入对应叶子技能，不再经过本入口。"
-version: 1.3.0
+version: 1.4.0
 author: caixuf
 license: MIT
 platforms: [linux]
@@ -10,7 +10,7 @@ metadata:
     tags: [路由, 入口, 分流]
 ---
 
-# skill-router — 唯一路由入口，把用户意图分到十八条叶子技能
+# skill-router — 唯一路由入口，把用户意图分到二十三条叶子技能
 
 ## 技能定位
 
@@ -43,6 +43,8 @@ metadata:
 ├─ 已经有图或版面，要查对齐、层级、留白、对比 → layout-review（设计师）
 ├─ 界面粗糙要打磨：色彩、密度、截图迭代、开源组件、设计规范 → ui-polish-loop（设计师）
 ├─ 精致感与美术：图标、空状态、动效、质感、量表走查 → visual-craft（设计师）
+├─ 界面转场不连续：页面导航、卡片展开、列表重排、共享元素过渡 → frontend-continuity-motion（设计师）
+├─ 前端视觉规范：设计 token、配色字体、组件状态、UI 评审清单 → frontend-design-quality（设计师）
 ├─ 程序失败根因未知，要复现、验证假设、缩小单元 → debug（程序员）
 ├─ 结构性改动前定模块边界、依赖方向、难逆转选型 → architecture（程序员）
 ├─ 需求已知，按现有风格把功能落成代码 → implement（程序员）
@@ -52,6 +54,9 @@ metadata:
 ├─ 远程连不上、CI 变红、工具找不到、跨机器同步 → remote-dev-diagnosis（程序员）
 ├─ 要盘点残留文件、未跟踪产物、临时目录 → workspace-hygiene（程序员）
 ├─ 状态说谎：假完成、状态矛盾、非法迁移、无界重试、在线误报 → state-truth（程序员）
+├─ AI 协作上下文边界：何时拆子 agent、上下文预算、派活验收 → agent-context-boundary-principle（程序员）
+├─ 复用优先：写前查重、二处即抽象、单一真相源、子系统抽库 → reuse-first-principle（程序员）
+├─ C++ 并发与 DDS：伪共享、内存序、零拷贝、环形缓冲 → cpp-concurrency-dds-principles（程序员）
 ├─ 要选题清单、内容排期表、发布节奏 → content-calendar（运营）
 ├─ 要写渠道文案初稿，或要校对一段文案 → copy-review（运营）
 ├─ 要把会议纪要变成负责人、截止、依据 → minutes-to-actions（文员）
@@ -68,7 +73,7 @@ metadata:
 
 ## 边界
 
-- 我不做专业执行。出图、版式自检、界面打磨、调试、架构、实现、子代理分工、改动审查、带证据改动、远程诊断、工作区盘点、选题排期、文案校对、纪要转行动项、表格清洗、飞书操作，全部由十八条叶子技能负责。
+- 我不做专业执行。出图、版式自检、界面打磨、调试、架构、实现、子代理分工、改动审查、带证据改动、远程诊断、工作区盘点、选题排期、文案校对、纪要转行动项、表格清洗、飞书操作，全部由二十三条叶子技能负责。
 - 我不做跨技能的产物汇总与编排。复合任务只负责切分，切完每段各自走自己的技能，汇总由调用方在仓库之外决定。
 - 我不定义角色职责。设计师、程序员、运营、文员的职责与边界以仓库里的角色真相源 roles_spec.json 为准；决策树里只标中文角色名，用途是交接时说明归属。
 - 我不写记忆。跨 Agent 记忆按 AGENTS.md 的分层落到 docs/handover 或 git 提交，本技能不代替那两个落点。
@@ -86,3 +91,4 @@ metadata:
 - 2026-12-12：新增 ui-polish-loop 与 remote-dev-diagnosis 两条叶子技能，决策树同步
 - 2026-12-12：新增 debug、architecture、implement、delegate、change-review 五条工程核叶子技能，决策树同步；全仓技能新增 skill.yaml 多运行时清单
 - 2026-12-12：新增 state-truth 状态真实性叶子技能，决策树同步，升 1.3.0
+- 2026-12-13：同步五条通用叶子技能（frontend-continuity-motion、frontend-design-quality、agent-context-boundary-principle、reuse-first-principle、cpp-concurrency-dds-principles），决策树同步，升 1.4.0

@@ -65,6 +65,8 @@ caixuf_skills/
 | 版式与可读性自检：对齐、层级、留白、对比 | `layout-review` | 出图前的尺寸与配色建议 |
 | 界面打磨：色彩系统、截图批判迭代、开源组件评估、设计规范 | `ui-polish-loop` | 单张成品图的版式问题清单 |
 | 美术精致感：图标、空状态、动效、质感、量表走查 | `visual-craft` | 色彩系统与整体打磨流程 |
+| 界面连续过渡：导航、卡片展开、列表重排、共享元素与 FLIP | `frontend-continuity-motion` | 静态视觉规范与配色字体 |
+| 前端视觉规范：设计 token、组件状态、UI 评审与浏览器验收 | `frontend-design-quality` | 单个转场动效的实现细节 |
 | 程序失败根因未知：复现、单假设、缩小单元、防回归 | `debug` | 环境层连通与调度故障 |
 | 结构性改动前定模块边界与依赖方向 | `architecture` | 边界已定后的落代码 |
 | 需求已知按现有风格最小实现并跑真实检查 | `implement` | 根因定位与证据包交付 |
@@ -74,6 +76,9 @@ caixuf_skills/
 | 远程连通、CI、工具与跨机器同步故障诊断 | `remote-dev-diagnosis` | 已定位根因后的代码改动 |
 | 盘点残留文件、未跟踪产物与临时目录 | `workspace-hygiene` | 改动点定位与回滚说明 |
 | 状态真实性：假完成降级、迁移表、重试上界、空与离线三态 | `state-truth` | 单个程序失败的根因定位 |
+| AI 协作上下文边界：拆子 agent 时机、上下文预算、派活验收 | `agent-context-boundary-principle` | 具体任务的拆分执行与汇总 |
+| 复用优先：写前查重、二处即抽象、单一真相源、抽库切分 | `reuse-first-principle` | 模块边界与依赖方向的架构选型 |
+| C++ 并发与 DDS：伪共享、内存序、零拷贝、环形缓冲 | `cpp-concurrency-dds-principles` | 通用程序失败根因定位 |
 | 选题清单与内容排期表 | `content-calendar` | 单条文案的字句初稿 |
 | 渠道文案初稿与自检校对 | `copy-review` | 整月选题与发布节奏 |
 | 会议纪要转行动项：负责人、截止、依据 | `minutes-to-actions` | 表格字段与单位规范 |

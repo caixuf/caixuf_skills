@@ -752,6 +752,206 @@
       "split": "validation",
       "query": "把这份状态报告翻译成英文",
       "note": "near-miss：提到状态，但要的是翻译，不是状态协议治理"
+    },
+    {
+      "id": "fcm-p1",
+      "skill": [
+        "frontend-continuity-motion"
+      ],
+      "should_trigger": true,
+      "split": "train",
+      "query": "页面切换太生硬，卡片展开和列表重排想要连续过渡",
+      "note": "转场连续性改造"
+    },
+    {
+      "id": "fcm-p2",
+      "skill": [
+        "frontend-continuity-motion"
+      ],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "页面切换太生硬，卡片展开和列表重排想要连续过渡，给个清单",
+      "note": "转场连续性改造（清单说法）"
+    },
+    {
+      "id": "fcm-n1",
+      "skill": [
+        "frontend-continuity-motion"
+      ],
+      "should_trigger": false,
+      "split": "train",
+      "query": "给这个动画加个配音和字幕",
+      "note": "near-miss：要的是视频后期，不是界面转场"
+    },
+    {
+      "id": "fcm-n2",
+      "skill": [
+        "frontend-continuity-motion"
+      ],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "给这个动画加个配音和字幕，尽快",
+      "note": "near-miss：要的是视频后期，不是界面转场"
+    },
+    {
+      "id": "fdq-p1",
+      "skill": [
+        "frontend-design-quality"
+      ],
+      "should_trigger": true,
+      "split": "train",
+      "query": "帮我定一套前端设计规范，配色字体间距和组件状态都规范化",
+      "note": "视觉规范建立"
+    },
+    {
+      "id": "fdq-p2",
+      "skill": [
+        "frontend-design-quality"
+      ],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "帮我定一套前端设计规范，配色字体间距和组件状态都规范化，给个清单",
+      "note": "视觉规范建立（清单说法）"
+    },
+    {
+      "id": "fdq-n1",
+      "skill": [
+        "frontend-design-quality"
+      ],
+      "should_trigger": false,
+      "split": "train",
+      "query": "这张海报的印刷尺寸是多少",
+      "note": "near-miss：要的是印刷规格，不是前端规范"
+    },
+    {
+      "id": "fdq-n2",
+      "skill": [
+        "frontend-design-quality"
+      ],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "这张海报的印刷尺寸是多少，尽快",
+      "note": "near-miss：要的是印刷规格，不是前端规范"
+    },
+    {
+      "id": "acb-p1",
+      "skill": [
+        "agent-context-boundary-principle"
+      ],
+      "should_trigger": true,
+      "split": "train",
+      "query": "这个大任务该不该拆子 agent，上下文怎么切才不爆",
+      "note": "上下文边界设计"
+    },
+    {
+      "id": "acb-p2",
+      "skill": [
+        "agent-context-boundary-principle"
+      ],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "这个大任务该不该拆子 agent，上下文怎么切才不爆，给个清单",
+      "note": "上下文边界设计（清单说法）"
+    },
+    {
+      "id": "acb-n1",
+      "skill": [
+        "agent-context-boundary-principle"
+      ],
+      "should_trigger": false,
+      "split": "train",
+      "query": "帮我把这段文字压缩成摘要",
+      "note": "near-miss：要的是文本摘要，不是协作边界"
+    },
+    {
+      "id": "acb-n2",
+      "skill": [
+        "agent-context-boundary-principle"
+      ],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "帮我把这段文字压缩成摘要，尽快",
+      "note": "near-miss：要的是文本摘要，不是协作边界"
+    },
+    {
+      "id": "rfp-p1",
+      "skill": [
+        "reuse-first-principle"
+      ],
+      "should_trigger": true,
+      "split": "train",
+      "query": "写新函数前先查重，看看有没有现成实现可以复用",
+      "note": "复用优先查重"
+    },
+    {
+      "id": "rfp-p2",
+      "skill": [
+        "reuse-first-principle"
+      ],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "写新函数前先查重，看看有没有现成实现可以复用，给个清单",
+      "note": "复用优先查重（清单说法）"
+    },
+    {
+      "id": "rfp-n1",
+      "skill": [
+        "reuse-first-principle"
+      ],
+      "should_trigger": false,
+      "split": "train",
+      "query": "把这段代码格式化一下",
+      "note": "near-miss：要的是格式化，不是复用判定"
+    },
+    {
+      "id": "rfp-n2",
+      "skill": [
+        "reuse-first-principle"
+      ],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "把这段代码格式化一下，尽快",
+      "note": "near-miss：要的是格式化，不是复用判定"
+    },
+    {
+      "id": "ccd-p1",
+      "skill": [
+        "cpp-concurrency-dds-principles"
+      ],
+      "should_trigger": true,
+      "split": "train",
+      "query": "C++ 多线程伪共享和内存序怎么处理，DDS 零拷贝怎么做",
+      "note": "并发与 DDS 原则"
+    },
+    {
+      "id": "ccd-p2",
+      "skill": [
+        "cpp-concurrency-dds-principles"
+      ],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "C++ 多线程伪共享和内存序怎么处理，DDS 零拷贝怎么做，给个清单",
+      "note": "并发与 DDS 原则（清单说法）"
+    },
+    {
+      "id": "ccd-n1",
+      "skill": [
+        "cpp-concurrency-dds-principles"
+      ],
+      "should_trigger": false,
+      "split": "train",
+      "query": "帮我写个 Python 爬虫抓网页",
+      "note": "near-miss：要的是爬虫实现，不是 C++ 并发"
+    },
+    {
+      "id": "ccd-n2",
+      "skill": [
+        "cpp-concurrency-dds-principles"
+      ],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "帮我写个 Python 爬虫抓网页，尽快",
+      "note": "near-miss：要的是爬虫实现，不是 C++ 并发"
     }
   ]
 }

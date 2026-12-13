@@ -1,0 +1,55 @@
+# 连续动效 token 建议值
+# 先复用产品现有 token；下表用于没有现成规范时的兜底，不要另起一套视觉语言。
+
+duration:
+  mobile:
+    full_screen_expand: 600ms      # 450-700ms
+    drawer: 420ms                  # 350-500ms
+    selected_pill: 420ms           # 400-450ms
+    list_stagger: 35ms             # 20-50ms
+    fade_out: 120ms
+    fade_in: 160ms
+  desktop:
+    full_screen_expand: 400ms      # 移动端约 2/3
+    drawer: 280ms
+    selected_pill: 280ms
+    list_stagger: 25ms
+    fade_out: 100ms
+    fade_in: 140ms
+  reduced_motion:
+    crossfade: 150ms
+    movement: 0ms
+    scale: none
+
+easing:
+  expand: cubic-bezier(.32, .72, 0, 1)   # 快起慢收
+  collapse: cubic-bezier(.32, .72, 0, 1)
+  in_place: ease-in-out
+  exit: cubic-bezier(.4, 0, 1, 1)
+  enter: cubic-bezier(0, 0, .2, 1)
+
+scale:
+  underlying_page: 0.94
+  dragging_card: 0.82
+  pressed_control: 0.98
+
+overlay:
+  scrim_opacity: 0.30
+
+pill:
+  height_compression: 0.85       # 途中高度压缩约 15%
+
+stagger:
+  menu_items: 25ms
+  list_items_min: 20ms
+  list_items_max: 50ms
+
+radius:
+  # 使用产品圆角曲线；嵌套元素保持同心圆角与等距内边距
+  nested_padding_matches_radius: true
+
+z_index:
+  moving_element: 60
+  scrim: 40
+  panel: 50
+  settled_restore: true
