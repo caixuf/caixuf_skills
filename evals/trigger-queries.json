@@ -952,6 +952,46 @@
       "split": "validation",
       "query": "帮我写个 Python 爬虫抓网页，尽快",
       "note": "near-miss：要的是爬虫实现，不是 C++ 并发"
+    },
+    {
+      "id": "rda-p1",
+      "skill": [
+        "real-data-acceptance"
+      ],
+      "should_trigger": true,
+      "split": "train",
+      "query": "CI 全绿了但我不放心，交付前用真实数据库和真实账号狠狠实测一遍",
+      "note": "正式说法：模拟绿与真实证明分开，交付前真实链路验收"
+    },
+    {
+      "id": "rda-p2",
+      "skill": [
+        "real-data-acceptance"
+      ],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "测试都过了，真机上新建的东西却只走完一半，这功能到底通没通",
+      "note": "口语：半闭环质疑，要真实路径取证"
+    },
+    {
+      "id": "rda-n1",
+      "skill": [
+        "real-data-acceptance"
+      ],
+      "should_trigger": false,
+      "split": "train",
+      "query": "这个函数报空指针，帮我定位根因",
+      "note": "near-miss：单个程序失败定位，属于 debug"
+    },
+    {
+      "id": "rda-n2",
+      "skill": [
+        "real-data-acceptance"
+      ],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "帮我把这份验收报告翻译成英文",
+      "note": "near-miss：提到验收，但要的是翻译，不是真实数据验收"
     }
   ]
 }

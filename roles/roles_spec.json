@@ -87,6 +87,7 @@
         "remote-dev-diagnosis",
         "workspace-hygiene",
         "state-truth",
+        "real-data-acceptance",
         "agent-context-boundary-principle",
         "reuse-first-principle",
         "cpp-concurrency-dds-principles"
@@ -102,7 +103,8 @@
         "把问题定位到具体符号，并说明影响面",
         "写改动说明与回滚方式",
         "把多部分任务拆给子代理并行推进并汇总短报告",
-        "治理状态真实性：完成层级与验收门、合法迁移表、重试与写锁上界、空与离线三态、静默失败探针"
+        "治理状态真实性：完成层级与验收门、合法迁移表、重试与写锁上界、空与离线三态、静默失败探针",
+        "交付前真实数据验收：模拟绿与真实证明分开报告，验收清单逐条过真实入口、真实状态与可见界面"
       ],
       "boundaries": [
         "不碰主分支受控契约，不擅自合并或推送",

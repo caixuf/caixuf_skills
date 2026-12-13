@@ -76,6 +76,7 @@ caixuf_skills/
 | 远程连通、CI、工具与跨机器同步故障诊断 | `remote-dev-diagnosis` | 已定位根因后的代码改动 |
 | 盘点残留文件、未跟踪产物与临时目录 | `workspace-hygiene` | 改动点定位与回滚说明 |
 | 状态真实性：假完成降级、迁移表、重试上界、空与离线三态 | `state-truth` | 单个程序失败的根因定位 |
+| 真实数据验收：模拟绿与真实证明分开、验收清单、半闭环检查 | `real-data-acceptance` | 状态协议本身的治理规则 |
 | AI 协作上下文边界：拆子 agent 时机、上下文预算、派活验收 | `agent-context-boundary-principle` | 具体任务的拆分执行与汇总 |
 | 复用优先：写前查重、二处即抽象、单一真相源、抽库切分 | `reuse-first-principle` | 模块边界与依赖方向的架构选型 |
 | C++ 并发与 DDS：伪共享、内存序、零拷贝、环形缓冲 | `cpp-concurrency-dds-principles` | 通用程序失败根因定位 |
