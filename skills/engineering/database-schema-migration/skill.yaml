@@ -1,0 +1,18 @@
+name: database-schema-migration
+version: 1.0.0
+category: engineering
+entry: SKILL.md
+runtimes:
+  hermes:
+    enabled: true
+    tags: [工程, 数据库, 迁移, 索引]
+  claude-code:
+    enabled: true
+    user_invocable: true
+    slash_command: /database-schema-migration
+  codex:
+    enabled: true
+    user_invocable: true
+  opencode:
+    enabled: true
+    user_invocable: true

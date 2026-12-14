@@ -1,7 +1,7 @@
 ---
 name: skill-router
 description: "统一入口：面对设计、工程、增长、办公、飞书五类的任何任务请求，先用它判断该走哪条叶子技能。用户说「做张海报」「界面太丑打磨一下」「调试一下」「架构怎么分层」「实现这个功能」「拆任务派子代理」「审查这个改动」「改一下代码」「远程连不上了」「清理下工作区」「下个月发什么」「写条文案」「把纪要整理成行动项」「这张表太乱」「给飞书发条消息」，或者只说了目标没指定做法时使用。若已经确定要做哪件具体的事，直接进入对应叶子技能，不再经过本入口。"
-version: 1.7.0
+version: 1.8.0
 author: caixuf
 license: MIT
 platforms: [linux]
@@ -10,7 +10,7 @@ metadata:
     tags: [路由, 入口, 分流]
 ---
 
-# skill-router — 唯一路由入口，把用户意图分到二十七条叶子技能
+# skill-router — 唯一路由入口，把用户意图分到三十一条叶子技能
 
 ## 技能定位
 
@@ -46,10 +46,14 @@ metadata:
 ├─ 界面转场不连续：页面导航、卡片展开、列表重排、共享元素过渡 → frontend-continuity-motion（设计师）
 ├─ 前端视觉规范：设计 token、配色字体、组件状态、UI 评审清单 → frontend-design-quality（设计师）
 ├─ 程序失败根因未知，要系统化复现、单假设、仪器化追踪、缩小单元 → debug（程序员）
+├─ 需求未清先拷问成规格：目标、非目标、验收标准、垂直切片 → spec-driven-development（程序员）
 ├─ 结构性改动前定模块边界、依赖方向、难逆转选型 → architecture（程序员）
+├─ 设计或修改接口契约：字段、错误码、幂等、版本兼容 → api-and-interface-design（程序员）
 ├─ 需求已知，按现有风格把功能落成代码 → implement（程序员）
 ├─ 多部分任务拆子代理并行推进，父代理保留决策 → delegate（共享）
-├─ 只读审查已有改动，判断能不能合 → change-review（程序员）
+├─ 只读五轴审查已有改动，判断能不能合 → change-review（程序员）
+├─ 只读安全审计：越权、注入、密钥、供应链与自动化注入面 → security-hardening-audit（程序员）
+├─ 设计存储结构与安全迁移：约束、索引、扩缩容、回填回滚 → database-schema-migration（程序员）
 ├─ 隔离工作区做改动并交付影响面、退出码与回滚证据 → change-with-evidence（程序员）
 ├─ 远程连不上、CI 变红、工具找不到、跨机器同步 → remote-dev-diagnosis（程序员）
 ├─ 要盘点残留文件、未跟踪产物、临时目录 → workspace-hygiene（程序员）
@@ -77,7 +81,7 @@ metadata:
 
 ## 边界
 
-- 我不做专业执行。出图、版式自检、界面打磨、调试、架构、实现、子代理分工、改动审查、带证据改动、远程诊断、工作区盘点、选题排期、文案校对、纪要转行动项、表格清洗、飞书操作，全部由二十七条叶子技能负责。
+- 我不做专业执行。出图、版式自检、界面打磨、调试、架构、实现、子代理分工、改动审查、带证据改动、远程诊断、工作区盘点、选题排期、文案校对、纪要转行动项、表格清洗、飞书操作，全部由三十一条叶子技能负责。
 - 我不做跨技能的产物汇总与编排。复合任务只负责切分，切完每段各自走自己的技能，汇总由调用方在仓库之外决定。
 - 我不定义角色职责。设计师、程序员、运营、文员的职责与边界以仓库里的角色真相源 roles_spec.json 为准；决策树里只标中文角色名，用途是交接时说明归属。
 - 我不写记忆。跨 Agent 记忆按 AGENTS.md 的分层落到 docs/handover 或 git 提交，本技能不代替那两个落点。
@@ -99,3 +103,4 @@ metadata:
 - 2026-12-13：新增 real-data-acceptance 真实数据验收叶子技能，决策树同步，升 1.5.0
 - 2026-12-14：新增 adversarial-experience-flywheel 对抗验证与经验飞轮叶子技能，决策树同步，升 1.6.0
 - 2026-12-14：新增 fullstack-acceptance-testing 与 verification-before-completion 两条叶子技能，debug 升系统化调试，决策树同步，升 1.7.0
+- 2026-12-14：新增 spec-driven-development、api-and-interface-design、security-hardening-audit、database-schema-migration 四条契约质量叶子技能，change-review 升五轴审查，决策树同步，升 1.8.0

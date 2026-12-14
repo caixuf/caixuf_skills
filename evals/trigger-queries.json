@@ -1112,6 +1112,166 @@
       "split": "validation",
       "query": "把这份完成报告翻译成英文",
       "note": "near-miss：提到完成，但要的是翻译"
+    },
+    {
+      "id": "sdd-p1",
+      "skill": [
+        "spec-driven-development"
+      ],
+      "should_trigger": true,
+      "split": "train",
+      "query": "先别写代码，帮我把这个功能需求拷问清楚，写成规格和验收标准",
+      "note": "正式说法：规格先行"
+    },
+    {
+      "id": "sdd-p2",
+      "skill": [
+        "spec-driven-development"
+      ],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "这个需求太大了，拆成能一步步交付验收的小步，目标和不做什么先定",
+      "note": "口语：垂直切片与非目标"
+    },
+    {
+      "id": "sdd-n1",
+      "skill": [
+        "spec-driven-development"
+      ],
+      "should_trigger": false,
+      "split": "train",
+      "query": "把这份需求规格文档翻译成英文",
+      "note": "near-miss：提到规格，但要的是翻译"
+    },
+    {
+      "id": "sdd-n2",
+      "skill": [
+        "spec-driven-development"
+      ],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "这份规格说明的排版太乱了，整理一下版面",
+      "note": "near-miss：提到规格，但要的是版面整理"
+    },
+    {
+      "id": "api-p1",
+      "skill": [
+        "api-and-interface-design"
+      ],
+      "should_trigger": true,
+      "split": "train",
+      "query": "设计一下这个列表接口的契约，字段、分页、错误码和幂等都定清",
+      "note": "正式说法：接口契约设计"
+    },
+    {
+      "id": "api-p2",
+      "skill": [
+        "api-and-interface-design"
+      ],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "前后端字段老对不上，加个字段又怕旧客户端崩，接口约定怎么定",
+      "note": "口语：字段漂移与兼容"
+    },
+    {
+      "id": "api-n1",
+      "skill": [
+        "api-and-interface-design"
+      ],
+      "should_trigger": false,
+      "split": "train",
+      "query": "把这份接口契约文档翻译成英文",
+      "note": "near-miss：提到接口契约，但要的是翻译"
+    },
+    {
+      "id": "api-n2",
+      "skill": [
+        "api-and-interface-design"
+      ],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "帮我把接口文档排版得好看一点",
+      "note": "near-miss：文档版式，属于 design 类技能"
+    },
+    {
+      "id": "sec-p1",
+      "skill": [
+        "security-hardening-audit"
+      ],
+      "should_trigger": true,
+      "split": "train",
+      "query": "上线前做一次安全审计，查越权、注入和密钥泄漏",
+      "note": "正式说法：只读安全审计"
+    },
+    {
+      "id": "sec-p2",
+      "skill": [
+        "security-hardening-audit"
+      ],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "新引的这个依赖和外部技能安不安全，会不会把密钥带出去",
+      "note": "口语：供应链审查"
+    },
+    {
+      "id": "sec-n1",
+      "skill": [
+        "security-hardening-audit"
+      ],
+      "should_trigger": false,
+      "split": "train",
+      "query": "审查一下这个 diff 能不能合，挑挑问题",
+      "note": "near-miss：diff 审查，属于 change-review"
+    },
+    {
+      "id": "sec-n2",
+      "skill": [
+        "security-hardening-audit"
+      ],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "把这篇安全审计的文章总结成三句话",
+      "note": "near-miss：提到安全审计，但要的是摘要"
+    },
+    {
+      "id": "dbm-p1",
+      "skill": [
+        "database-schema-migration"
+      ],
+      "should_trigger": true,
+      "split": "train",
+      "query": "设计一下这张表的结构和索引，老数据回填怎么迁不锁表",
+      "note": "正式说法：结构与迁移"
+    },
+    {
+      "id": "dbm-p2",
+      "skill": [
+        "database-schema-migration"
+      ],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "线上表要加字段改类型，怕迁移一半失败回不去，步骤怎么排",
+      "note": "口语：扩缩容与回滚"
+    },
+    {
+      "id": "dbm-n1",
+      "skill": [
+        "database-schema-migration"
+      ],
+      "should_trigger": false,
+      "split": "train",
+      "query": "把这份数据库迁移报告翻译成英文",
+      "note": "near-miss：提到迁移，但要的是翻译"
+    },
+    {
+      "id": "dbm-n2",
+      "skill": [
+        "database-schema-migration"
+      ],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "数据库迁移要花多少钱，预算表在哪",
+      "note": "near-miss：提到迁移，但问的是预算"
     }
   ]
 }

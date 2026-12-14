@@ -68,10 +68,14 @@ caixuf_skills/
 | 界面连续过渡：导航、卡片展开、列表重排、共享元素与 FLIP | `frontend-continuity-motion` | 静态视觉规范与配色字体 |
 | 前端视觉规范：设计 token、组件状态、UI 评审与浏览器验收 | `frontend-design-quality` | 单个转场动效的实现细节 |
 | 程序失败根因未知：系统化复现、单假设、仪器化、缩小单元、防回归 | `debug` | 环境层连通与调度故障 |
+| 需求拷问成规格：目标、非目标、验收标准、垂直切片 | `spec-driven-development` | 模块边界选型与落代码实现 |
 | 结构性改动前定模块边界与依赖方向 | `architecture` | 边界已定后的落代码 |
+| 接口契约设计：字段、错误码、幂等、版本兼容 | `api-and-interface-design` | 已实现接口的真机测试与存储结构 |
 | 需求已知按现有风格最小实现并跑真实检查 | `implement` | 根因定位与证据包交付 |
 | 多部分任务拆子代理并行，父代理保留决策 | `delegate` | 各叶子技能的专业方法 |
-| 只读审查已有改动：正确性、边界、缺失检查 | `change-review` | 动手修复审查发现的问题 |
+| 只读五轴审查已有改动：正确性、可读性、架构、安全、性能 | `change-review` | 动手修复审查发现的问题 |
+| 只读安全审计：访问控制、注入、密钥、供应链 | `security-hardening-audit` | 某次改动的 diff 审查与动手加固 |
+| 存储结构与安全迁移：约束、索引、扩缩容、回填回滚 | `database-schema-migration` | 接口字段契约与需求口径 |
 | 隔离工作区做最小改动并给出可核对证据 | `change-with-evidence` | 残留文件盘点结论 |
 | 远程连通、CI、工具与跨机器同步故障诊断 | `remote-dev-diagnosis` | 已定位根因后的代码改动 |
 | 盘点残留文件、未跟踪产物与临时目录 | `workspace-hygiene` | 改动点定位与回滚说明 |

@@ -1,0 +1,18 @@
+name: spec-driven-development
+version: 1.0.0
+category: engineering
+entry: SKILL.md
+runtimes:
+  hermes:
+    enabled: true
+    tags: [工程, 规格, 需求, 验收标准]
+  claude-code:
+    enabled: true
+    user_invocable: true
+    slash_command: /spec-driven-development
+  codex:
+    enabled: true
+    user_invocable: true
+  opencode:
+    enabled: true
+    user_invocable: true
