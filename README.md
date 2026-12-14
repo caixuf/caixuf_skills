@@ -67,7 +67,7 @@ caixuf_skills/
 | 美术精致感：图标、空状态、动效、质感、量表走查 | `visual-craft` | 色彩系统与整体打磨流程 |
 | 界面连续过渡：导航、卡片展开、列表重排、共享元素与 FLIP | `frontend-continuity-motion` | 静态视觉规范与配色字体 |
 | 前端视觉规范：设计 token、组件状态、UI 评审与浏览器验收 | `frontend-design-quality` | 单个转场动效的实现细节 |
-| 程序失败根因未知：复现、单假设、缩小单元、防回归 | `debug` | 环境层连通与调度故障 |
+| 程序失败根因未知：系统化复现、单假设、仪器化、缩小单元、防回归 | `debug` | 环境层连通与调度故障 |
 | 结构性改动前定模块边界与依赖方向 | `architecture` | 边界已定后的落代码 |
 | 需求已知按现有风格最小实现并跑真实检查 | `implement` | 根因定位与证据包交付 |
 | 多部分任务拆子代理并行，父代理保留决策 | `delegate` | 各叶子技能的专业方法 |
@@ -77,6 +77,8 @@ caixuf_skills/
 | 盘点残留文件、未跟踪产物与临时目录 | `workspace-hygiene` | 改动点定位与回滚说明 |
 | 状态真实性：假完成降级、迁移表、重试上界、空与离线三态 | `state-truth` | 单个程序失败的根因定位 |
 | 真实数据验收：模拟绿与真实证明分开、验收清单、半闭环检查 | `real-data-acceptance` | 状态协议本身的治理规则 |
+| 前后端严谨测试：探索式 QA、状态持久化矩阵、契约、渲染洁净度、跨面一致 | `fullstack-acceptance-testing` | 真实数据闭环证明与单个根因定位 |
+| 报完成前证据门禁：新鲜验证、完整输出、措辞降级、阶段不冒充完成 | `verification-before-completion` | 实际跑真实链路取证 |
 | 对抗验证与经验飞轮：盲测、影子、故障注入、候选隔离禁自批 | `adversarial-experience-flywheel` | 交付前真实链路证明 |
 | AI 协作上下文边界：拆子 agent 时机、上下文预算、派活验收 | `agent-context-boundary-principle` | 具体任务的拆分执行与汇总 |
 | 复用优先：写前查重、二处即抽象、单一真相源、抽库切分 | `reuse-first-principle` | 模块边界与依赖方向的架构选型 |

@@ -1032,6 +1032,86 @@
       "split": "validation",
       "query": "帮我把这篇对抗验证的文章翻译成英文",
       "note": "near-miss：提到对抗验证，但要的是翻译"
+    },
+    {
+      "id": "fat-p1",
+      "skill": [
+        "fullstack-acceptance-testing"
+      ],
+      "should_trigger": true,
+      "split": "train",
+      "query": "交付前前后端一起严谨测一遍，真浏览器逛每个控件，切去登录页回来别重置",
+      "note": "正式说法：探索式 QA 加状态持久化矩阵"
+    },
+    {
+      "id": "fat-p2",
+      "skill": [
+        "fullstack-acceptance-testing"
+      ],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "卡片里同一句话复读两遍还露英文 key，两个界面状态还对不上，系统测一下",
+      "note": "口语：渲染洁净度与跨面一致性"
+    },
+    {
+      "id": "fat-n1",
+      "skill": [
+        "fullstack-acceptance-testing"
+      ],
+      "should_trigger": false,
+      "split": "train",
+      "query": "把这份全栈测试报告翻译成英文",
+      "note": "near-miss：提到全栈测试，但要的是翻译"
+    },
+    {
+      "id": "fat-n2",
+      "skill": [
+        "fullstack-acceptance-testing"
+      ],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "这个界面配色太阴间了，打磨一下质感",
+      "note": "near-miss：视觉打磨，属于 design 类技能"
+    },
+    {
+      "id": "vbc-p1",
+      "skill": [
+        "verification-before-completion"
+      ],
+      "should_trigger": true,
+      "split": "train",
+      "query": "先验证再汇报，没跑新鲜检查不许说修好了，证据贴出来",
+      "note": "正式说法：完成前证据门禁"
+    },
+    {
+      "id": "vbc-p2",
+      "skill": [
+        "verification-before-completion"
+      ],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "子代理说完成了，CI 也绿了，这就能报交付吗",
+      "note": "口语：转述与 CI 绿不等于完成"
+    },
+    {
+      "id": "vbc-n1",
+      "skill": [
+        "verification-before-completion"
+      ],
+      "should_trigger": false,
+      "split": "train",
+      "query": "完成率报表几点能导出",
+      "note": "near-miss：提到完成，但问的是报表导出时间"
+    },
+    {
+      "id": "vbc-n2",
+      "skill": [
+        "verification-before-completion"
+      ],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "把这份完成报告翻译成英文",
+      "note": "near-miss：提到完成，但要的是翻译"
     }
   ]
 }
