@@ -1,7 +1,7 @@
 ---
 name: skill-router
 description: "统一入口：面对设计、工程、增长、办公、飞书五类的任何任务请求，先用它判断该走哪条叶子技能。用户说「做张海报」「界面太丑打磨一下」「调试一下」「架构怎么分层」「实现这个功能」「拆任务派子代理」「审查这个改动」「改一下代码」「远程连不上了」「清理下工作区」「下个月发什么」「写条文案」「把纪要整理成行动项」「这张表太乱」「给飞书发条消息」，或者只说了目标没指定做法时使用。若已经确定要做哪件具体的事，直接进入对应叶子技能，不再经过本入口。"
-version: 1.8.0
+version: 1.9.0
 author: caixuf
 license: MIT
 platforms: [linux]
@@ -10,7 +10,7 @@ metadata:
     tags: [路由, 入口, 分流]
 ---
 
-# skill-router — 唯一路由入口，把用户意图分到三十一条叶子技能
+# skill-router — 唯一路由入口，把用户意图分到三十二条叶子技能
 
 ## 技能定位
 
@@ -65,6 +65,7 @@ metadata:
 ├─ AI 协作上下文边界：何时拆子 agent、上下文预算、派活验收 → agent-context-boundary-principle（程序员）
 ├─ 复用优先：写前查重、二处即抽象、单一真相源、子系统抽库 → reuse-first-principle（程序员）
 ├─ C++ 并发与 DDS：伪共享、内存序、零拷贝、环形缓冲 → cpp-concurrency-dds-principles（程序员）
+├─ 多环境发布切版：内测准生产生产逐台确认切版对齐、回滚与健康门禁 → multi-env-release-cutover（程序员）
 ├─ 要选题清单、内容排期表、发布节奏 → content-calendar（运营）
 ├─ 要写渠道文案初稿，或要校对一段文案 → copy-review（运营）
 ├─ 要把会议纪要变成负责人、截止、依据 → minutes-to-actions（文员）
@@ -81,7 +82,7 @@ metadata:
 
 ## 边界
 
-- 我不做专业执行。出图、版式自检、界面打磨、调试、架构、实现、子代理分工、改动审查、带证据改动、远程诊断、工作区盘点、选题排期、文案校对、纪要转行动项、表格清洗、飞书操作，全部由三十一条叶子技能负责。
+- 我不做专业执行。出图、版式自检、界面打磨、调试、架构、实现、子代理分工、改动审查、带证据改动、远程诊断、工作区盘点、选题排期、文案校对、纪要转行动项、表格清洗、飞书操作，全部由三十二条叶子技能负责。
 - 我不做跨技能的产物汇总与编排。复合任务只负责切分，切完每段各自走自己的技能，汇总由调用方在仓库之外决定。
 - 我不定义角色职责。设计师、程序员、运营、文员的职责与边界以仓库里的角色真相源 roles_spec.json 为准；决策树里只标中文角色名，用途是交接时说明归属。
 - 我不写记忆。跨 Agent 记忆按 AGENTS.md 的分层落到 docs/handover 或 git 提交，本技能不代替那两个落点。
@@ -104,3 +105,4 @@ metadata:
 - 2026-12-14：新增 adversarial-experience-flywheel 对抗验证与经验飞轮叶子技能，决策树同步，升 1.6.0
 - 2026-12-14：新增 fullstack-acceptance-testing 与 verification-before-completion 两条叶子技能，debug 升系统化调试，决策树同步，升 1.7.0
 - 2026-12-14：新增 spec-driven-development、api-and-interface-design、security-hardening-audit、database-schema-migration 四条契约质量叶子技能，change-review 升五轴审查，决策树同步，升 1.8.0
+- 2026-12-14：新增 multi-env-release-cutover 多环境发布切版叶子技能，决策树同步，升 1.9.0

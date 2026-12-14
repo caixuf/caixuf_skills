@@ -87,6 +87,7 @@ caixuf_skills/
 | AI 协作上下文边界：拆子 agent 时机、上下文预算、派活验收 | `agent-context-boundary-principle` | 具体任务的拆分执行与汇总 |
 | 复用优先：写前查重、二处即抽象、单一真相源、抽库切分 | `reuse-first-principle` | 模块边界与依赖方向的架构选型 |
 | C++ 并发与 DDS：伪共享、内存序、零拷贝、环形缓冲 | `cpp-concurrency-dds-principles` | 通用程序失败根因定位 |
+| 多环境发布切版：逐台确认、渠道唯一、回滚先备、切后健康门禁与对账 | `multi-env-release-cutover` | 远程连通故障定位与真实链路验收 |
 | 选题清单与内容排期表 | `content-calendar` | 单条文案的字句初稿 |
 | 渠道文案初稿与自检校对 | `copy-review` | 整月选题与发布节奏 |
 | 会议纪要转行动项：负责人、截止、依据 | `minutes-to-actions` | 表格字段与单位规范 |

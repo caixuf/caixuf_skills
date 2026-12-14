@@ -1272,6 +1272,46 @@
       "split": "validation",
       "query": "数据库迁移要花多少钱，预算表在哪",
       "note": "near-miss：提到迁移，但问的是预算"
+    },
+    {
+      "id": "cut-p1",
+      "skill": [
+        "multi-env-release-cutover"
+      ],
+      "should_trigger": true,
+      "split": "train",
+      "query": "内测过了，把新版推到生产，切版前要检查什么",
+      "note": "正式说法：生产切版检查"
+    },
+    {
+      "id": "cut-p2",
+      "skill": [
+        "multi-env-release-cutover"
+      ],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "三台机器版本不一致，想对齐到同一版，切完怎么确认真生效",
+      "note": "口语：多机对齐与切后确认"
+    },
+    {
+      "id": "cut-n1",
+      "skill": [
+        "multi-env-release-cutover"
+      ],
+      "should_trigger": false,
+      "split": "train",
+      "query": "远程那台机器连不上了，帮我看看是睡了还是网络卡",
+      "note": "near-miss：连通故障定位，属于 remote-dev-diagnosis"
+    },
+    {
+      "id": "cut-n2",
+      "skill": [
+        "multi-env-release-cutover"
+      ],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "把这份发布说明翻译成英文发出去",
+      "note": "near-miss：提到发布，但要的是翻译"
     }
   ]
 }
