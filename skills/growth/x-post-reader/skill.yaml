@@ -1,0 +1,18 @@
+name: x-post-reader
+version: 1.0.0
+category: growth
+entry: SKILL.md
+runtimes:
+  hermes:
+    enabled: true
+    tags: [运营, X, 帖子阅读, 素材]
+  claude-code:
+    enabled: true
+    user_invocable: true
+    slash_command: /x-post-reader
+  codex:
+    enabled: true
+    user_invocable: true
+  opencode:
+    enabled: true
+    user_invocable: true

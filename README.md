@@ -90,6 +90,7 @@ caixuf_skills/
 | 多环境发布切版：逐台确认、渠道唯一、回滚先备、切后健康门禁与对账 | `multi-env-release-cutover` | 远程连通故障定位与真实链路验收 |
 | 选题清单与内容排期表 | `content-calendar` | 单条文案的字句初稿 |
 | 渠道文案初稿与自检校对 | `copy-review` | 整月选题与发布节奏 |
+| 免登录读公开 X/Twitter 帖子原文：镜像接口兜底阶梯，只读无凭据 | `x-post-reader` | 文案初稿与选题排期 |
 | 会议纪要转行动项：负责人、截止、依据 | `minutes-to-actions` | 表格字段与单位规范 |
 | 表格清洗：字段名、单位、空值标注 | `table-cleanup` | 纪要原文摘录与依据标注 |
 | 用 lark-cli 操作飞书：发消息与卡片、查会话、解析联系人、订阅事件 | `lark-cli-ops` | 渠道文案初稿与纪要正文 |

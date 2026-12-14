@@ -1312,6 +1312,47 @@
       "split": "validation",
       "query": "把这份发布说明翻译成英文发出去",
       "note": "near-miss：提到发布，但要的是翻译"
+    },
+    {
+      "id": "xpr-p1",
+      "skill": [
+        "x-post-reader",
+        "skill-router"
+      ],
+      "should_trigger": true,
+      "split": "train",
+      "query": "这条 X 帖子讲了什么，吸收一下 https://x.com/someone/status/1234567890",
+      "note": "正式说法：给 X 链接要求读原文吸收"
+    },
+    {
+      "id": "xpr-p2",
+      "skill": [
+        "x-post-reader"
+      ],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "推特这条抓不到，你看看原文",
+      "note": "口语：被登录墙挡住，要求读 X 原文"
+    },
+    {
+      "id": "xpr-n1",
+      "skill": [
+        "x-post-reader"
+      ],
+      "should_trigger": false,
+      "split": "train",
+      "query": "帮我写一条发 X 的文案，宣传新版本",
+      "note": "near-miss：提到 X，但要的是写文案初稿，属于 copy-review"
+    },
+    {
+      "id": "xpr-n2",
+      "skill": [
+        "x-post-reader"
+      ],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "下个月小红书和 X 的选题排期表做一下",
+      "note": "near-miss：提到 X，但要的是选题排期，属于 content-calendar"
     }
   ]
 }
