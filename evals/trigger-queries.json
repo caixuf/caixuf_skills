@@ -1353,6 +1353,129 @@
       "split": "validation",
       "query": "下个月小红书和 X 的选题排期表做一下",
       "note": "near-miss：提到 X，但要的是选题排期，属于 content-calendar"
+    },
+    {
+      "id": "dcp-p1",
+      "skill": [
+        "desktop-client-portability",
+        "skill-router"
+      ],
+      "should_trigger": true,
+      "split": "train",
+      "query": "把这个 Web 工作台做成 Windows 桌面客户端，要托盘和单实例",
+      "note": "正式说法：Web 转桌面客户端，点名系统集成需求"
+    },
+    {
+      "id": "dcp-p2",
+      "skill": [
+        "desktop-client-portability"
+      ],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "能不能打包成本地跑的，不连服务器",
+      "note": "口语：问本地模式，不提壳与 sidecar 术语"
+    },
+    {
+      "id": "dcp-n1",
+      "skill": [
+        "desktop-client-portability"
+      ],
+      "should_trigger": false,
+      "split": "train",
+      "query": "桌面壁纸换一张风景图，图标也排整齐",
+      "note": "near-miss: 桌面字样但是换壁纸排图标, 不是做客户端"
+    },
+    {
+      "id": "dcp-n2",
+      "skill": [
+        "desktop-client-portability"
+      ],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "这台电脑的内存条想升级，看看兼容性",
+      "note": "near-miss: 本地硬件升级, 不是本地运行模式"
+    },
+    {
+      "id": "amr-p1",
+      "skill": [
+        "agent-memory-recall-eval",
+        "skill-router"
+      ],
+      "should_trigger": true,
+      "split": "train",
+      "query": "记忆召回老把旧的当新的，测一下命中率和误注入",
+      "note": "正式说法：点名召回质量与量化指标"
+    },
+    {
+      "id": "amr-p2",
+      "skill": [
+        "agent-memory-recall-eval"
+      ],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "它老记不住事，记忆系统现在能打几分",
+      "note": "口语：记不住加要评分，走诚实评分卡"
+    },
+    {
+      "id": "amr-n1",
+      "skill": [
+        "agent-memory-recall-eval"
+      ],
+      "should_trigger": false,
+      "split": "train",
+      "query": "内存占用太高了，看看哪个进程吃的",
+      "note": "near-miss: 进程内存占用, 不是 Agent 记忆召回"
+    },
+    {
+      "id": "amr-n2",
+      "skill": [
+        "agent-memory-recall-eval"
+      ],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "帮我把这份会议记录存进知识库归档",
+      "note": "near-miss: 文档归档存储, 不是召回质量评测"
+    },
+    {
+      "id": "saa-p1",
+      "skill": [
+        "social-account-automation-guardrails",
+        "skill-router"
+      ],
+      "should_trigger": true,
+      "split": "train",
+      "query": "把小红书账号接上 MCP 自动发帖，部署在哪台机器好",
+      "note": "正式说法：账号自动化接入加部署选址"
+    },
+    {
+      "id": "saa-p2",
+      "skill": [
+        "social-account-automation-guardrails"
+      ],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "扫码登录老被风控，拿不到二维码怎么办",
+      "note": "口语：风控信号，先查出口与环境"
+    },
+    {
+      "id": "saa-n1",
+      "skill": [
+        "social-account-automation-guardrails"
+      ],
+      "should_trigger": false,
+      "split": "train",
+      "query": "小红书上刷到那家店的地址在哪",
+      "note": "near-miss: 平台上找店地址, 不是账号自动化"
+    },
+    {
+      "id": "saa-n2",
+      "skill": [
+        "social-account-automation-guardrails"
+      ],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "这个账号的粉丝数最近涨了多少",
+      "note": "near-miss: 查账号数据, 不接入自动化不发布"
     }
   ]
 }
