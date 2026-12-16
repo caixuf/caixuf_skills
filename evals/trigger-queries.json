@@ -1517,6 +1517,47 @@
       "split": "validation",
       "query": "这个界面太丑了，截图迭代打磨细节",
       "note": "near-miss：打磨本身走 ui-polish-loop"
+    },
+    {
+      "id": "lro-p1",
+      "skill": [
+        "legacy-repo-optimization"
+      ],
+      "should_trigger": true,
+      "split": "train",
+      "query": "深度评审这个老仓库，优化它的前后端，分批做到九分",
+      "note": "存量仓分批优化：盘点、定批、目标分"
+    },
+    {
+      "id": "lro-p2",
+      "skill": [
+        "legacy-repo-optimization",
+        "skill-router"
+      ],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "这个仓太烂了系统整治一下，别重写，一批一批把质量提上去",
+      "note": "口语：存量整治不重写"
+    },
+    {
+      "id": "lro-n1",
+      "skill": [
+        "legacy-repo-optimization"
+      ],
+      "should_trigger": false,
+      "split": "train",
+      "query": "看一下这个 diff 能不能合",
+      "note": "near-miss：单次 diff 审查走 change-review"
+    },
+    {
+      "id": "lro-n2",
+      "skill": [
+        "legacy-repo-optimization"
+      ],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "这个接口偶尔报空指针，帮我定位根因",
+      "note": "near-miss：单点根因走 debug"
     }
   ]
 }

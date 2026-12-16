@@ -1,7 +1,7 @@
 ---
 name: skill-router
 description: "统一入口：面对设计、工程、增长、办公、飞书五类的任何任务请求，先用它判断该走哪条叶子技能。用户说「做张海报」「界面太丑打磨一下」「调试一下」「架构怎么分层」「实现这个功能」「拆任务派子代理」「审查这个改动」「改一下代码」「远程连不上了」「清理下工作区」「下个月发什么」「写条文案」「把纪要整理成行动项」「这张表太乱」「给飞书发条消息」「做个桌面客户端」「记忆召回不准」「接小红书运营」，或者只说了目标没指定做法时使用。若已经确定要做哪件具体的事，直接进入对应叶子技能，不再经过本入口。"
-version: 1.12.0
+version: 1.13.0
 author: caixuf
 license: MIT
 platforms: [linux]
@@ -10,7 +10,7 @@ metadata:
     tags: [路由, 入口, 分流]
 ---
 
-# skill-router — 唯一路由入口，把用户意图分到三十七条叶子技能
+# skill-router — 唯一路由入口，把用户意图分到三十八条叶子技能
 
 ## 技能定位
 
@@ -53,6 +53,7 @@ metadata:
 ├─ 多部分任务拆子代理并行推进，父代理保留决策 → delegate（共享）
 ├─ 只读五轴审查已有改动，判断能不能合 → change-review（程序员）
 ├─ 成批产出完工评审：三席独立专家打分、必须改勾销、复评另派 → three-expert-review（共享）
+├─ 大型存量仓分批优化：量化盘点、隔离分支逐批提交、门禁分存量与新增 → legacy-repo-optimization（程序员）
 ├─ 只读安全审计：越权、注入、密钥、供应链与自动化注入面 → security-hardening-audit（程序员）
 ├─ 设计存储结构与安全迁移：约束、索引、扩缩容、回填回滚 → database-schema-migration（程序员）
 ├─ 隔离工作区做改动并交付影响面、退出码与回滚证据 → change-with-evidence（程序员）
@@ -114,3 +115,4 @@ metadata:
 - 2026-12-15：新增 x-post-reader 免登录读 X 帖子叶子技能，决策树同步，升 1.10.0
 - 2026-12-15：新增 desktop-client-portability、agent-memory-recall-eval、social-account-automation-guardrails 三条叶子技能，决策树同步，升 1.11.0
 - 2026-12-16：新增 three-expert-review 三专家评审门禁叶子技能，决策树同步，升 1.12.0
+- 2026-12-16：新增 legacy-repo-optimization 存量仓分批优化叶子技能，决策树同步，升 1.13.0
