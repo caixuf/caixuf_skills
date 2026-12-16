@@ -24,7 +24,8 @@
   "shared_skills": [
     "skill-router",
     "lark-cli-ops",
-    "delegate"
+    "delegate",
+    "three-expert-review"
   ],
   "roles": {
     "designer": {

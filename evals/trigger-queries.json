@@ -1476,6 +1476,47 @@
       "split": "validation",
       "query": "这个账号的粉丝数最近涨了多少",
       "note": "near-miss: 查账号数据, 不接入自动化不发布"
+    },
+    {
+      "id": "ter-p1",
+      "skill": [
+        "three-expert-review"
+      ],
+      "should_trigger": true,
+      "split": "train",
+      "query": "每个组件都要三个专家评审，视觉交互工程各打分，挑完毛病再交付",
+      "note": "三专家评审门禁：三席独立打分与必须改勾销"
+    },
+    {
+      "id": "ter-p2",
+      "skill": [
+        "three-expert-review",
+        "skill-router"
+      ],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "别自评自夸了，找几个审阅者独立审一下这批产出",
+      "note": "口语：独立审阅者与自评作废"
+    },
+    {
+      "id": "ter-n1",
+      "skill": [
+        "three-expert-review"
+      ],
+      "should_trigger": false,
+      "split": "train",
+      "query": "看一下这个 diff 能不能合，五轴审查一下",
+      "note": "near-miss：单人 diff 审查走 change-review"
+    },
+    {
+      "id": "ter-n2",
+      "skill": [
+        "three-expert-review"
+      ],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "这个界面太丑了，截图迭代打磨细节",
+      "note": "near-miss：打磨本身走 ui-polish-loop"
     }
   ]
 }

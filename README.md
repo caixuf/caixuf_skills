@@ -74,6 +74,7 @@ caixuf_skills/
 | 需求已知按现有风格最小实现并跑真实检查 | `implement` | 根因定位与证据包交付 |
 | 多部分任务拆子代理并行，父代理保留决策 | `delegate` | 各叶子技能的专业方法 |
 | 只读五轴审查已有改动：正确性、可读性、架构、安全、性能 | `change-review` | 动手修复审查发现的问题 |
+| 三专家评审门禁：三席独立打分、必须改勾销、复评另派、自评作废 | `three-expert-review` | 单人 diff 审查与界面打磨本身 |
 | 只读安全审计：访问控制、注入、密钥、供应链 | `security-hardening-audit` | 某次改动的 diff 审查与动手加固 |
 | 存储结构与安全迁移：约束、索引、扩缩容、回填回滚 | `database-schema-migration` | 接口字段契约与需求口径 |
 | 隔离工作区做最小改动并给出可核对证据 | `change-with-evidence` | 残留文件盘点结论 |

@@ -1,0 +1,18 @@
+name: three-expert-review
+version: 1.0.0
+category: engineering
+entry: SKILL.md
+runtimes:
+  hermes:
+    enabled: true
+    tags: [工程, 评审门禁, 独立审阅, 诚实评分]
+  claude-code:
+    enabled: true
+    user_invocable: true
+    slash_command: /three-expert-review
+  codex:
+    enabled: true
+    user_invocable: true
+  opencode:
+    enabled: true
+    user_invocable: true
