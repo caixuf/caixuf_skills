@@ -76,6 +76,9 @@ caixuf_skills/
 | 只读五轴审查已有改动：正确性、可读性、架构、安全、性能 | `change-review` | 动手修复审查发现的问题 |
 | 三专家评审门禁：三席独立打分、必须改勾销、复评另派、自评作废 | `three-expert-review` | 单人 diff 审查与界面打磨本身 |
 | 大型存量仓分批优化：量化盘点、隔离分支、门禁归因、硬阻塞停点 | `legacy-repo-optimization` | 三席打分规则本身与单点根因定位 |
+| 运行中插话：排队与注入两种语义、回执三态、未消费浮出重放 | `busy-steer-interjection` | 待答问题吞新消息的状态协议与普通接口契约 |
+| 网页抓取路由：五层阶梯、登录态 profile、浏览器工具沙箱接缝 | `web-fetch-routing` | 社交账号发布护栏与单条帖子免登录读取 |
+| 技术写作：README 门面顺序、文档导航归档、死链孤儿门禁 | `technical-writing` | 渠道文案初稿与纪要行动项 |
 | 只读安全审计：访问控制、注入、密钥、供应链 | `security-hardening-audit` | 某次改动的 diff 审查与动手加固 |
 | 存储结构与安全迁移：约束、索引、扩缩容、回填回滚 | `database-schema-migration` | 接口字段契约与需求口径 |
 | 隔离工作区做最小改动并给出可核对证据 | `change-with-evidence` | 残留文件盘点结论 |

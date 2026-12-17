@@ -1,0 +1,18 @@
+name: busy-steer-interjection
+version: 1.0.0
+category: engineering
+entry: SKILL.md
+runtimes:
+  hermes:
+    enabled: true
+    tags: [工程, Agent交互, 插话, 状态协议]
+  claude-code:
+    enabled: true
+    user_invocable: true
+    slash_command: /busy-steer-interjection
+  codex:
+    enabled: true
+    user_invocable: true
+  opencode:
+    enabled: true
+    user_invocable: true

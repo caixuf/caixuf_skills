@@ -1558,6 +1558,129 @@
       "split": "validation",
       "query": "这个接口偶尔报空指针，帮我定位根因",
       "note": "near-miss：单点根因走 debug"
+    },
+    {
+      "id": "bsi-p1",
+      "skill": [
+        "busy-steer-interjection"
+      ],
+      "should_trigger": true,
+      "split": "train",
+      "query": "这个 agent 不支持插话，发了消息必须等回复才能继续发，帮我把运行中补充消息做出来",
+      "note": "插话通道：排队与注入语义"
+    },
+    {
+      "id": "bsi-p2",
+      "skill": [
+        "busy-steer-interjection",
+        "skill-router"
+      ],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "回复生成到一半我想纠正一句，能不能直接塞进当前这一轮",
+      "note": "口语：注入当前回合"
+    },
+    {
+      "id": "bsi-n1",
+      "skill": [
+        "busy-steer-interjection"
+      ],
+      "should_trigger": false,
+      "split": "train",
+      "query": "它问我选哪个方案，我发了个新问题，它把新问题当成答案了",
+      "note": "near-miss：待答吞消息走 state-truth"
+    },
+    {
+      "id": "bsi-n2",
+      "skill": [
+        "busy-steer-interjection"
+      ],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "发送按钮在生成时灰得太难看了，调一下样式",
+      "note": "near-miss：纯视觉走 ui-polish-loop"
+    },
+    {
+      "id": "wfr-p1",
+      "skill": [
+        "web-fetch-routing"
+      ],
+      "should_trigger": true,
+      "split": "train",
+      "query": "给 agent 接个浏览器工具，要能保持登录态，选型和安全边界帮我定一下",
+      "note": "抓取选型加接缝安全"
+    },
+    {
+      "id": "wfr-p2",
+      "skill": [
+        "web-fetch-routing",
+        "skill-router"
+      ],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "这个网页抓下来是空壳，反爬还老拦我们，该换什么抓法",
+      "note": "口语：空壳加反爬分层路由"
+    },
+    {
+      "id": "wfr-n1",
+      "skill": [
+        "web-fetch-routing"
+      ],
+      "should_trigger": false,
+      "split": "train",
+      "query": "帮我把这条 X 帖子原文读出来总结一下",
+      "note": "near-miss：单条帖子走 x-post-reader"
+    },
+    {
+      "id": "wfr-n2",
+      "skill": [
+        "web-fetch-routing"
+      ],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "远程机器连不上了，是不是睡了",
+      "note": "near-miss：远程连通走 remote-dev-diagnosis"
+    },
+    {
+      "id": "tw-p1",
+      "skill": [
+        "technical-writing"
+      ],
+      "should_trigger": true,
+      "split": "train",
+      "query": "这个项目的 README 写得看不懂，帮我重写成像样的门面，文档也一起治理",
+      "note": "README 门面加文档体系"
+    },
+    {
+      "id": "tw-p2",
+      "skill": [
+        "technical-writing",
+        "skill-router"
+      ],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "文档几十篇新旧混在一起找不到，死链一堆，怎么治",
+      "note": "口语：导航归档与门禁"
+    },
+    {
+      "id": "tw-n1",
+      "skill": [
+        "technical-writing"
+      ],
+      "should_trigger": false,
+      "split": "train",
+      "query": "帮我写一条新品发布的社交文案初稿",
+      "note": "near-miss：渠道文案走 copy-review"
+    },
+    {
+      "id": "tw-n2",
+      "skill": [
+        "technical-writing"
+      ],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "把这次会议纪要整理成行动项",
+      "note": "near-miss：纪要走 minutes-to-actions"
     }
   ]
 }
