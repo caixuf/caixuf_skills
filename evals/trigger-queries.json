@@ -1681,6 +1681,88 @@
       "split": "validation",
       "query": "把这次会议纪要整理成行动项",
       "note": "near-miss：纪要走 minutes-to-actions"
+    },
+    {
+      "id": "fca-p1",
+      "skill": [
+        "fail-closed-contract-audit"
+      ],
+      "should_trigger": true,
+      "split": "train",
+      "query": "监控里的数据明明过期了还显示正常，帮我查有没有假成功",
+      "note": "过期冒充新鲜"
+    },
+    {
+      "id": "fca-p2",
+      "skill": [
+        "fail-closed-contract-audit",
+        "skill-router"
+      ],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "坏帧被吞了没人知道，降级了下游也看不出来，这条通路帮我审计一下",
+      "note": "口语：静默拒绝加降级不盖章"
+    },
+    {
+      "id": "fca-n1",
+      "skill": [
+        "fail-closed-contract-audit"
+      ],
+      "should_trigger": false,
+      "split": "train",
+      "query": "把这份数据质量报告翻译成英文",
+      "note": "near-miss：翻译走文员，不触发契约审计"
+    },
+    {
+      "id": "fca-n2",
+      "skill": [
+        "fail-closed-contract-audit"
+      ],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "这个传感器的采购报价能出个单吗",
+      "note": "near-miss：采购报价不触发契约审计"
+    },
+    {
+      "id": "mwc-p1",
+      "skill": [
+        "merge-wave-ci-batching"
+      ],
+      "should_trigger": true,
+      "split": "train",
+      "query": "为什么一改就跑 CI，全部改好再跑不行吗，并行线怎么合并",
+      "note": "CI 攒批加合并波"
+    },
+    {
+      "id": "mwc-p2",
+      "skill": [
+        "merge-wave-ci-batching",
+        "skill-router"
+      ],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "先把剩余批次都合进去，红点登记后最后统一修，别逐个挡合并",
+      "note": "口语：先合后修红点账"
+    },
+    {
+      "id": "mwc-n1",
+      "skill": [
+        "merge-wave-ci-batching"
+      ],
+      "should_trigger": false,
+      "split": "train",
+      "query": "表格里合并单元格的快捷键是什么",
+      "note": "near-miss：合并单元格不触发合并波"
+    },
+    {
+      "id": "mwc-n2",
+      "skill": [
+        "merge-wave-ci-batching"
+      ],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "这条流水线的产能报表几点能导出",
+      "note": "near-miss：产能报表不触发 CI 攒批"
     }
   ]
 }
