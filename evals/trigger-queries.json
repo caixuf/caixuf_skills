@@ -1763,6 +1763,47 @@
       "split": "validation",
       "query": "这条流水线的产能报表几点能导出",
       "note": "near-miss：产能报表不触发 CI 攒批"
+    },
+    {
+      "id": "ufta-p1",
+      "skill": [
+        "user-face-tool-audit"
+      ],
+      "should_trigger": true,
+      "split": "train",
+      "query": "不只是截图工具，所有工具都检查下，看看有没有假成功和守卫误伤",
+      "note": "全工具盘点真调用，用户面审计"
+    },
+    {
+      "id": "ufta-p2",
+      "skill": [
+        "user-face-tool-audit",
+        "skill-router"
+      ],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "主引擎怎么又降级了，截图截的是登录页还报成功",
+      "note": "口语：静默降级加假成功同现"
+    },
+    {
+      "id": "ufta-n1",
+      "skill": [
+        "user-face-tool-audit"
+      ],
+      "should_trigger": false,
+      "split": "train",
+      "query": "这批工具的采购报价能出个单吗",
+      "note": "near-miss：提到工具，但要的是采购报价"
+    },
+    {
+      "id": "ufta-n2",
+      "skill": [
+        "user-face-tool-audit"
+      ],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "帮我把这个工具的说明书翻译一下",
+      "note": "near-miss：翻译文档，不做真调用审计"
     }
   ]
 }

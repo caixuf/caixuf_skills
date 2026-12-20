@@ -1,0 +1,18 @@
+name: user-face-tool-audit
+version: 1.0.0
+category: engineering
+entry: SKILL.md
+runtimes:
+  hermes:
+    enabled: true
+    tags: [工程, 工具审计, 假成功, 降级治理]
+  claude-code:
+    enabled: true
+    user_invocable: true
+    slash_command: /user-face-tool-audit
+  codex:
+    enabled: true
+    user_invocable: true
+  opencode:
+    enabled: true
+    user_invocable: true
