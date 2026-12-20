@@ -1,7 +1,7 @@
 ---
 name: skill-router
 description: "统一入口：面对设计、工程、增长、办公、飞书五类的任何任务请求，先用它判断该走哪条叶子技能。用户说「做张海报」「界面太丑打磨一下」「调试一下」「架构怎么分层」「实现这个功能」「拆任务派子代理」「审查这个改动」「改一下代码」「远程连不上了」「清理下工作区」「下个月发什么」「写条文案」「把纪要整理成行动项」「这张表太乱」「给飞书发条消息」「做个桌面客户端」「记忆召回不准」「接小红书运营」，或者只说了目标没指定做法时使用。若已经确定要做哪件具体的事，直接进入对应叶子技能，不再经过本入口。"
-version: 1.15.0
+version: 1.16.0
 author: caixuf
 license: MIT
 platforms: [linux]
@@ -123,3 +123,4 @@ metadata:
 - 2026-12-16：新增 legacy-repo-optimization 存量仓分批优化叶子技能，决策树同步，升 1.13.0
 - 2026-12-17：新增 busy-steer-interjection、web-fetch-routing、technical-writing 三条叶子技能，决策树同步，升 1.14.0
 - 2026-12-18：新增 fail-closed-contract-audit、merge-wave-ci-batching 两条叶子技能，决策树同步，升 1.15.0
+- 2026-12-20：六条叶子技能升版沉淀大型前端打磨经验，升 1.16.0
