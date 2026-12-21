@@ -1,7 +1,7 @@
 ---
 name: frontend-design-quality
 description: "为商业产品建立或审查前端视觉规范：行业风格、配色、字体、间距、圆角、组件、状态与浏览器验收。整合 UI UX Pro Max、Taste、Impeccable、shadcn/ui、Tailwind、Radix、Lucide、Motion、Storybook、Playwright 等工具；先定 token 再排页面，最后用真实浏览器截图验收。用户提到审美、设计规范、UI 评审、组件库、配色字体、页面精修时使用。"
-version: 1.1.0
+version: 1.2.0
 author: caixuf
 license: MIT
 platforms: [linux, macos, windows]
@@ -154,6 +154,21 @@ metadata:
 - 禁止假数据、假头像、假图表；用真实或明确标注的示例数据。
 - 禁止未经询问新增第三方依赖或修改路由架构。
 
+## 获奖站参照法（灵感库）
+
+吸收改写自 @iskunzhenbai 2026-12-21 X 帖（https://x.com/iskunzhenbai/status/2134825716969845099）：做落地页/官网/展示页前，先看获奖作品拆版式动效，不靠模板记忆生成。
+
+参照源（公开站，只浏览不整装）：
+- CSS Design Awards（cssdesignawards.com）：全球获奖站，版式/动效/字体对标。
+- One Page Love（onepagelove.com）：单页网站灵感库。
+
+方法：
+1. 挑 2-3 个与本简报题材、任务接近的参照，记录它凭什么获奖：栅格节奏、字号对比、动效编排、一个记忆点。
+2. 只提炼原则（间距比例、层级陡峭度、动效时长曲线），不抄素材、文案、代码与站点身份。
+3. 每条借来的原则重新落回本产品题材；只能靠模仿成立的直接丢弃。
+4. 范围限定：只用于说服/体验型页面。操作型界面（工作台/后台）仍守克制与密度原则，获奖站的舞台感不得覆盖既有身份，最多借微交互手感。
+
+
 ## 详细参考
 
 - `references/tooling-catalog.md` — 17 个设计/组件/动效/验收工具与适用场景。
@@ -165,3 +180,4 @@ metadata:
 - 2026-12-02: 初始版本。整合 UI UX Pro Max、Taste、Impeccable、Emil Kowalski、Penpot、shadcn/ui、Tailwind、Radix、Lucide、Motion、Magic UI、Floating UI、Sonner、dnd-kit、Recharts、Storybook、Playwright 的工具矩阵与商业级设计评审流程。
 - 2026-12-13：自业务技能库同步通用版，业务案例与标识已脱敏泛化。
 - 2026-12-16：1.1.0，新增「设计缺陷判据」评审清单，吸收改写自 @xiaoduoya_ 当日 X 帖（链接见正文），与核心原则去重合并。
+- 2026-12-21：1.2.0，新增获奖站参照法（CSS Design Awards / One Page Love 灵感库，提炼原则不抄素材，限定说服/体验型页面），吸收改写自 @iskunzhenbai 当日 X 帖。
