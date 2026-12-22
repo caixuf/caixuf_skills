@@ -108,7 +108,8 @@
         "technical-writing",
         "fail-closed-contract-audit",
         "merge-wave-ci-batching",
-        "user-face-tool-audit"
+        "user-face-tool-audit",
+        "procedural-scene-modeling"
       ],
       "duty": "在隔离工作区里定边界、写代码、定位失败、审查改动、跑测试，并给出符号级证据。",
       "can_do": [

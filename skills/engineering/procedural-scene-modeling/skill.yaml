@@ -1,0 +1,18 @@
+name: procedural-scene-modeling
+version: 1.0.0
+category: engineering
+entry: SKILL.md
+runtimes:
+  hermes:
+    enabled: true
+    tags: [工程, 场景建模, 数字孪生, 仿真]
+  claude-code:
+    enabled: true
+    user_invocable: true
+    slash_command: /procedural-scene-modeling
+  codex:
+    enabled: true
+    user_invocable: true
+  opencode:
+    enabled: true
+    user_invocable: true

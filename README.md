@@ -81,6 +81,7 @@ caixuf_skills/
 | 技术写作：README 门面顺序、文档导航归档、死链孤儿门禁 | `technical-writing` | 渠道文案初稿与纪要行动项 |
 | 数据面假成功审计：新鲜度、静默拒绝、发布顺序、索引对账、降级盖章 | `fail-closed-contract-audit` | 任务状态说谎与安全越权审计 |
 | 用户面工具审计：全工具真调用、假成功对账、守卫误伤率、降级零容忍 | `user-face-tool-audit` | 数据面假成功与任务状态说谎 |
+| 程序化场景建模：拓扑先于细节、真实规范尺寸单一真相源、标线轨迹对账、不压线量化验收 | `procedural-scene-modeling` | 界面组件打磨与图标质感美术 |
 | 合并波与 CI 攒批：设计先行并行、攒批合入、红点登记统一修复 | `merge-wave-ci-batching` | 单条红根因定位与多环境切版 |
 | 只读安全审计：访问控制、注入、密钥、供应链 | `security-hardening-audit` | 某次改动的 diff 审查与动手加固 |
 | 存储结构与安全迁移：约束、索引、扩缩容、回填回滚 | `database-schema-migration` | 接口字段契约与需求口径 |

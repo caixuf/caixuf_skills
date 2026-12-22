@@ -1804,6 +1804,47 @@
       "split": "validation",
       "query": "帮我把这个工具的说明书翻译一下",
       "note": "near-miss：翻译文档，不做真调用审计"
+    },
+    {
+      "id": "psm-p1",
+      "skill": [
+        "procedural-scene-modeling"
+      ],
+      "should_trigger": true,
+      "split": "train",
+      "query": "这个高架建模很垃圾，细节能做好就是放在一起不行，找真实施工图来做",
+      "note": "拓扑与比例问题，程序化场景建模"
+    },
+    {
+      "id": "psm-p2",
+      "skill": [
+        "procedural-scene-modeling",
+        "skill-router"
+      ],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "匝道汇入不丝滑，而且压线了，场景看着像玩具",
+      "note": "口语：线形加标线压线同现"
+    },
+    {
+      "id": "psm-n1",
+      "skill": [
+        "procedural-scene-modeling"
+      ],
+      "should_trigger": false,
+      "split": "train",
+      "query": "这个界面的面板太塑料了，打磨一下配色和密度",
+      "note": "near-miss：界面打磨走 ui-polish-loop，不触发场景建模"
+    },
+    {
+      "id": "psm-n2",
+      "skill": [
+        "procedural-scene-modeling"
+      ],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "帮我把这张高架照片修一下图发朋友圈",
+      "note": "near-miss：修图出图，不做场景建模"
     }
   ]
 }
