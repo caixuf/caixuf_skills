@@ -1845,6 +1845,47 @@
       "split": "validation",
       "query": "帮我把这张高架照片修一下图发朋友圈",
       "note": "near-miss：修图出图，不做场景建模"
+    },
+    {
+      "id": "imgi-p1",
+      "skill": [
+        "image-iteration"
+      ],
+      "should_trigger": true,
+      "split": "train",
+      "query": "同一个人换一套衣服再换个场景，别换脸，一次改一个变量出图",
+      "note": "同一形象多轮迭代，锚点锁定单变量"
+    },
+    {
+      "id": "imgi-p2",
+      "skill": [
+        "image-iteration",
+        "skill-router"
+      ],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "生图老是漂移，这张定版了换背景验一下还是不是她",
+      "note": "口语：漂移加定版换场景验证"
+    },
+    {
+      "id": "imgi-n1",
+      "skill": [
+        "image-iteration"
+      ],
+      "should_trigger": false,
+      "split": "train",
+      "query": "帮我做一张活动海报，要有标题和日期",
+      "note": "near-miss：单张海报走 visual-brief-to-image，不做形象迭代"
+    },
+    {
+      "id": "imgi-n2",
+      "skill": [
+        "image-iteration"
+      ],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "这张图的排版对齐看看有没有问题",
+      "note": "near-miss：成品图排版走 layout-review"
     }
   ]
 }

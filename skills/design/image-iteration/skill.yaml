@@ -1,0 +1,18 @@
+name: image-iteration
+version: 1.0.0
+category: design
+entry: SKILL.md
+runtimes:
+  hermes:
+    enabled: true
+    tags: [设计, 生图, 形象一致性, 迭代]
+  claude-code:
+    enabled: true
+    user_invocable: true
+    slash_command: /image-iteration
+  codex:
+    enabled: true
+    user_invocable: true
+  opencode:
+    enabled: true
+    user_invocable: true
