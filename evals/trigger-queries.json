@@ -1,1932 +1,1974 @@
 {
-  "schema": "caixuf_skills/trigger-queries/v1",
-  "queries": [
-    {
-      "id": "vbi-p1",
-      "skill": [
-        "visual-brief-to-image",
-        "skill-router"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "把这个自然语言描述转成出图指令，生成封面并说明尺寸配色",
-      "note": "正式说法：需求转出图指令，要结构化产出（尺寸/配色/用途）"
-    },
-    {
-      "id": "vbi-p2",
-      "skill": [
-        "visual-brief-to-image"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "按这个风格出张社交图，配色淡一点",
-      "note": "口语且只给半句：只说风格和用途，不提尺寸"
-    },
-    {
-      "id": "vbi-n1",
-      "skill": [
-        "visual-brief-to-image"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "这批海报的印刷报价能出个单吗",
-      "note": "near-miss：提到海报，但要的是印刷报价与下单，属于采购不是出图"
-    },
-    {
-      "id": "vbi-n2",
-      "skill": [
-        "visual-brief-to-image"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "公司logo的矢量源文件在哪儿能找到",
-      "note": "near-miss：设计素材场景，但要找现成文件，不是生成图片"
-    },
-    {
-      "id": "lr-p1",
-      "skill": [
-        "layout-review"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "这个版式的对齐、层级、留白、对比度看着都糊了，列一下问题",
-      "note": "正式说法：点名版式四个维度，要分级问题清单与修改建议"
-    },
-    {
-      "id": "lr-p2",
-      "skill": [
-        "layout-review",
-        "skill-router"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "这图排得乱不乱？字号太小看不清",
-      "note": "口语疑问句：只问能不能用，不给具体维度"
-    },
-    {
-      "id": "lr-n1",
-      "skill": [
-        "layout-review"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "海报印刷报价能出个单吗",
-      "note": "near-miss：同样是海报场景，问的是报价不是版式可读性"
-    },
-    {
-      "id": "lr-n2",
-      "skill": [
-        "layout-review"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "这张图的像素和分辨率是多少",
-      "note": "near-miss：问图片参数，不做对齐层级留白判断"
-    },
-    {
-      "id": "cwe-p1",
-      "skill": [
-        "change-with-evidence"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "改一下这个函数，加个重试，跑完把命令和退出码贴给我",
-      "note": "正式说法：既要改动，也要可核对的命令与退出码证据"
-    },
-    {
-      "id": "cwe-p2",
-      "skill": [
-        "change-with-evidence",
-        "skill-router"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "这个需求要重构一小块，最小改动就好，改完给我看证据",
-      "note": "口语：提需求和重构，强调最小必要改动与证据"
-    },
-    {
-      "id": "cwe-n1",
-      "skill": [
-        "change-with-evidence"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "报错信息丢群里就行",
-      "note": "near-miss：出现报错字样，但只是转述，不改代码也不出证据"
-    },
-    {
-      "id": "chr-p2",
-      "skill": [
-        "change-review"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "审查这个改动，看看这个 PR 能不能合",
-      "note": "口语：只问能不能合，要的是只读审查判断"
-    },
-    {
-      "id": "wh-p1",
-      "skill": [
-        "workspace-hygiene"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "清理一下工作区，把编译缓存和打包产物都清掉",
-      "note": "正式说法：点名编译缓存与打包产物，要清理工作区"
-    },
-    {
-      "id": "wh-p2",
-      "skill": [
-        "workspace-hygiene",
-        "skill-router"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "盘点一下这个项目，看看有哪些残留文件和空目录",
-      "note": "口语盘点：要残留清单与分级建议，不改代码"
-    },
-    {
-      "id": "wh-n1",
-      "skill": [
-        "workspace-hygiene"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "这个仓库磁盘占了多少，能清理吗",
-      "note": "near-miss：提到清理，实则是磁盘容量问题，不盘点残留"
-    },
-    {
-      "id": "wh-n2",
-      "skill": [
-        "workspace-hygiene"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "这些截图归档到桌面文件夹",
-      "note": "near-miss：文件整理，但不是工作区残留与未跟踪产物盘点"
-    },
-    {
-      "id": "cc-p1",
-      "skill": [
-        "content-calendar",
-        "skill-router"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "下个月要发什么？排个内容日历，带上渠道和素材截止",
-      "note": "正式说法：要排期表，含渠道、依赖与素材截止"
-    },
-    {
-      "id": "cc-p2",
-      "skill": [
-        "content-calendar"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "做一份选题清单，按周排期，标上依赖和素材",
-      "note": "口语：只要选题清单加排期，不要单条文案"
-    },
-    {
-      "id": "cc-n1",
-      "skill": [
-        "content-calendar"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "这篇文章的阅读量怎么涨",
-      "note": "near-miss：内容话题，但不是新一期选题与排期"
-    },
-    {
-      "id": "cc-n2",
-      "skill": [
-        "content-calendar"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "去年一共发了多少篇",
-      "note": "near-miss：统计历史发布量，不需要产出新排期表"
-    },
-    {
-      "id": "cr-p1",
-      "skill": [
-        "copy-review"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "帮我润色这段文案，标题也想换个更抓人的",
-      "note": "正式说法：给现成文案做润色与标题优化"
-    },
-    {
-      "id": "cr-p2",
-      "skill": [
-        "copy-review",
-        "skill-router"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "小红书这条文案帮我按清单自检下标题和措辞",
-      "note": "口语：点名渠道，按自检清单校对措辞风险"
-    },
-    {
-      "id": "cr-n1",
-      "skill": [
-        "copy-review"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "这段话翻译成英文",
-      "note": "near-miss：给了一段文字，但需求是翻译，不是写渠道文案"
-    },
-    {
-      "id": "cr-n2",
-      "skill": [
-        "copy-review"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "数一下这段文案有多少字",
-      "note": "near-miss：提到文案但只算字数，不写也不校"
-    },
-    {
-      "id": "mta-p1",
-      "skill": [
-        "minutes-to-actions",
-        "skill-router"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "把这次会议纪要转成行动项，标上负责人和截止时间",
-      "note": "正式说法：纪要转行动项，要负责人与截止依据"
-    },
-    {
-      "id": "mta-p2",
-      "skill": [
-        "minutes-to-actions"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "这次会定了什么，谁要做什么，整理成跟进事项",
-      "note": "口语：没提纪要，要的是行动项与跟进事项"
-    },
-    {
-      "id": "mta-n1",
-      "skill": [
-        "minutes-to-actions"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "这次会有几个人参加",
-      "note": "near-miss：会议话题，但只要参会人数，不抽行动项"
-    },
-    {
-      "id": "mta-n2",
-      "skill": [
-        "minutes-to-actions"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "这个会的结论怎么同步给全员",
-      "note": "near-miss：要会议结论的同步，不是可追溯的行动项清单"
-    },
-    {
-      "id": "tc-p1",
-      "skill": [
-        "table-cleanup"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "清洗这张表，字段名和单位都统一一下，空值标出来",
-      "note": "正式说法：字段名、单位、空值三件套的清洗"
-    },
-    {
-      "id": "tc-p2",
-      "skill": [
-        "table-cleanup",
-        "skill-router"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "这表太乱了，把单位归一，异常值标注一下",
-      "note": "口语：抱怨表格乱，要归一单位与异常值标注"
-    },
-    {
-      "id": "tc-n1",
-      "skill": [
-        "table-cleanup"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "表格转成CSV发我",
-      "note": "near-miss：提到表格但只要格式转换，不清洗字段与口径"
-    },
-    {
-      "id": "tc-n2",
-      "skill": [
-        "table-cleanup"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "这张表多少行",
-      "note": "near-miss：只问行数，不涉及字段名、单位与空值"
-    },
-    {
-      "id": "lco-p1",
-      "skill": [
-        "lark-cli-ops"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "用飞书给张三发条消息，说方案我下午发他",
-      "note": "正式说法：点名飞书发消息，需要先解析人再发"
-    },
-    {
-      "id": "lco-p2",
-      "skill": [
-        "lark-cli-ops",
-        "skill-router"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "把这个结果做成卡片发到飞书群里",
-      "note": "口语：只说要发卡片到群，没说用哪条命令"
-    },
-    {
-      "id": "lco-p3",
-      "skill": [
-        "lark-cli-ops"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "看看那个飞书群最近聊了什么，把要点捞出来",
-      "note": "查会话记录：只读操作，仍属飞书接口调用"
-    },
-    {
-      "id": "lco-n1",
-      "skill": [
-        "lark-cli-ops"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "帮我把飞书通知声音关掉",
-      "note": "near-miss：飞书域，但要的是客户端设置，不调用 lark-cli"
-    },
-    {
-      "id": "lco-n2",
-      "skill": [
-        "lark-cli-ops"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "飞书会员怎么续费",
-      "note": "near-miss：飞书域，但要的是账号与计费，不调用 lark-cli"
-    },
-    {
-      "id": "lco-n3",
-      "skill": [
-        "lark-cli-ops"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "网关服务重启命令是什么",
-      "note": "near-miss：要的是本机服务运维命令，不是飞书接口调用"
-    },
-    {
-      "id": "upl-p1",
-      "skill": [
-        "ui-polish-loop"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "这个界面太丑了，色彩好好设计一下，截图迭代打磨细节",
-      "note": "界面打磨：色彩与截图批判迭代"
-    },
-    {
-      "id": "upl-p2",
-      "skill": [
-        "ui-polish-loop",
-        "skill-router"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "参考成熟产品把主界面密度降下来，再沉淀一份设计规范",
-      "note": "口语：组织方式与规范沉淀"
-    },
-    {
-      "id": "upl-n1",
-      "skill": [
-        "ui-polish-loop"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "这张海报的对齐和留白有问题吗",
-      "note": "near-miss：单图版式自检走 layout-review"
-    },
-    {
-      "id": "upl-n2",
-      "skill": [
-        "ui-polish-loop"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "帮我生成一张星空主题的封面图",
-      "note": "near-miss：出图走 visual-brief-to-image"
-    },
-    {
-      "id": "rdd-p1",
-      "skill": [
-        "remote-dev-diagnosis"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "远程机器连不上了，看看是睡眠还是隧道过期",
-      "note": "连通诊断：先取证区分根因"
-    },
-    {
-      "id": "rdd-p2",
-      "skill": [
-        "remote-dev-diagnosis",
-        "skill-router"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "CI 又红了，是测试挂了还是没跑起来",
-      "note": "口语：CI 调度与失败区分"
-    },
-    {
-      "id": "rdd-n1",
-      "skill": [
-        "remote-dev-diagnosis"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "把这个函数改成异步的并跑测试",
-      "note": "near-miss：已定位的代码改动走 change-with-evidence"
-    },
-    {
-      "id": "rdd-n2",
-      "skill": [
-        "remote-dev-diagnosis"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "盘点一下工作区有哪些残留文件",
-      "note": "near-miss：残留盘点走 workspace-hygiene"
-    },
-    {
-      "id": "cwe-n3",
-      "skill": [
-        "change-with-evidence"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "这个函数的注释翻译成英文",
-      "note": "near-miss：提到函数但只要翻译，不改动也不出证据"
-    },
-    {
-      "id": "dbg-p1",
-      "skill": [
-        "debug"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "这个偶发失败先复现一下，一次只验证一个假设，缩小到最小单元再修",
-      "note": "正式说法：复现、单假设、缩小单元的调试主线"
-    },
-    {
-      "id": "dbg-p2",
-      "skill": [
-        "debug"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "结果算错了但不知道为什么，调试一下并补个防回归检查",
-      "note": "口语：根因未知，要调试加防回归"
-    },
-    {
-      "id": "dbg-n1",
-      "skill": [
-        "debug"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "昨天的故障复盘会几点开",
-      "note": "near-miss：故障话题，但只要会议时间"
-    },
-    {
-      "id": "dbg-n2",
-      "skill": [
-        "debug"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "把报错截图发到群里就行",
-      "note": "near-miss：出现报错，但只是转发截图，不定位根因"
-    },
-    {
-      "id": "arch-p1",
-      "skill": [
-        "architecture"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "这个系统架构怎么分层，模块边界和依赖方向先定一下",
-      "note": "正式说法：分层、模块边界与依赖方向"
-    },
-    {
-      "id": "arch-p2",
-      "skill": [
-        "architecture"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "要不要拆模块，引入这个新依赖以后会不会难改",
-      "note": "口语：拆模块与新依赖的逆转代价"
-    },
-    {
-      "id": "arch-n1",
-      "skill": [
-        "architecture"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "这栋建筑的户型图在哪儿能找到",
-      "note": "near-miss：建筑话题，不定软件模块边界"
-    },
-    {
-      "id": "arch-n2",
-      "skill": [
-        "architecture"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "部门名单更新了吗",
-      "note": "near-miss：组织话题，不涉及依赖方向"
-    },
-    {
-      "id": "impl-p1",
-      "skill": [
-        "implement"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "按现有风格实现这个功能，照着旁边的写法补上并跑真实检查",
-      "note": "正式说法：本地风格最小实现加真实检查"
-    },
-    {
-      "id": "impl-p2",
-      "skill": [
-        "implement"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "把这个已知需求落成代码，加个接口，沿用现有命名和错误处理",
-      "note": "口语：需求已知，只剩落代码"
-    },
-    {
-      "id": "impl-n1",
-      "skill": [
-        "implement"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "产品发布会几点开始",
-      "note": "near-miss：产品话题，不落代码"
-    },
-    {
-      "id": "impl-n2",
-      "skill": [
-        "implement"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "这个需求的优先级谁定的",
-      "note": "near-miss：提到需求，但问的是优先级归属"
-    },
-    {
-      "id": "dlg-p1",
-      "skill": [
-        "delegate"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "把这几件事拆任务派子代理并行推进，你保留决策",
-      "note": "正式说法：拆任务、子代理并行、父代理保留决策"
-    },
-    {
-      "id": "dlg-p2",
-      "skill": [
-        "delegate"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "多线一起查，子代理分工一下，最后给我短报告",
-      "note": "口语：多线并行加短报告"
-    },
-    {
-      "id": "dlg-n1",
-      "skill": [
-        "delegate"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "子公司的代理合同在哪儿",
-      "note": "near-miss：代理话题，但要找合同文件"
-    },
-    {
-      "id": "dlg-n2",
-      "skill": [
-        "delegate"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "并行线和交叉线有什么区别",
-      "note": "near-miss：并行字样，但问的是几何概念"
-    },
-    {
-      "id": "chr-p1",
-      "skill": [
-        "change-review"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "code review 一下这个 diff，按正确性、模块边界和缺失检查挑问题",
-      "note": "正式说法：diff 审查三类检查顺序"
-    },
-    {
-      "id": "chr-n1",
-      "skill": [
-        "change-review"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "审查员的工牌怎么补办",
-      "note": "near-miss：审查字样，但要办工牌"
-    },
-    {
-      "id": "chr-n2",
-      "skill": [
-        "change-review"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "这个快递能不能合单",
-      "note": "near-miss：能不能合字样，但问的是快递合单"
-    },
-    {
-      "id": "vc-p1",
-      "skill": [
-        "visual-craft"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "界面精致感不够，图标和空状态太丑，动效也生硬",
-      "note": "美术精致感走查"
-    },
-    {
-      "id": "vc-p2",
-      "skill": [
-        "visual-craft",
-        "skill-router"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "交付前做一轮美术走查，给质感和层级打个分",
-      "note": "量表评分走查"
-    },
-    {
-      "id": "vc-n1",
-      "skill": [
-        "visual-craft"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "这个界面色彩系统重做一下，截图迭代打磨",
-      "note": "near-miss：色彩与打磨流程走 ui-polish-loop"
-    },
-    {
-      "id": "vc-n2",
-      "skill": [
-        "visual-craft"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "帮我生成一张星空封面图",
-      "note": "near-miss：出图走 visual-brief-to-image"
-    },
-    {
-      "id": "st-p1",
-      "skill": [
-        "state-truth"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "任务明明还没验收，卡片却报处理完成，状态协议怎么治理",
-      "note": "正式说法：假完成与状态宣称治理"
-    },
-    {
-      "id": "st-p2",
-      "skill": [
-        "state-truth"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "成员明明在线却显示空的，重试还停不下来",
-      "note": "口语：在线误报加无界重试"
-    },
-    {
-      "id": "st-n1",
-      "skill": [
-        "state-truth"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "这个函数报空指针，帮我定位根因",
-      "note": "near-miss：单个程序失败定位，属于 debug"
-    },
-    {
-      "id": "st-n2",
-      "skill": [
-        "state-truth"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "把这份状态报告翻译成英文",
-      "note": "near-miss：提到状态，但要的是翻译，不是状态协议治理"
-    },
-    {
-      "id": "fcm-p1",
-      "skill": [
-        "frontend-continuity-motion"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "页面切换太生硬，卡片展开和列表重排想要连续过渡",
-      "note": "转场连续性改造"
-    },
-    {
-      "id": "fcm-p2",
-      "skill": [
-        "frontend-continuity-motion"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "页面切换太生硬，卡片展开和列表重排想要连续过渡，给个清单",
-      "note": "转场连续性改造（清单说法）"
-    },
-    {
-      "id": "fcm-n1",
-      "skill": [
-        "frontend-continuity-motion"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "给这个动画加个配音和字幕",
-      "note": "near-miss：要的是视频后期，不是界面转场"
-    },
-    {
-      "id": "fcm-n2",
-      "skill": [
-        "frontend-continuity-motion"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "给这个动画加个配音和字幕，尽快",
-      "note": "near-miss：要的是视频后期，不是界面转场"
-    },
-    {
-      "id": "fdq-p1",
-      "skill": [
-        "frontend-design-quality"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "帮我定一套前端设计规范，配色字体间距和组件状态都规范化",
-      "note": "视觉规范建立"
-    },
-    {
-      "id": "fdq-p2",
-      "skill": [
-        "frontend-design-quality"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "帮我定一套前端设计规范，配色字体间距和组件状态都规范化，给个清单",
-      "note": "视觉规范建立（清单说法）"
-    },
-    {
-      "id": "fdq-n1",
-      "skill": [
-        "frontend-design-quality"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "这张海报的印刷尺寸是多少",
-      "note": "near-miss：要的是印刷规格，不是前端规范"
-    },
-    {
-      "id": "fdq-n2",
-      "skill": [
-        "frontend-design-quality"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "这张海报的印刷尺寸是多少，尽快",
-      "note": "near-miss：要的是印刷规格，不是前端规范"
-    },
-    {
-      "id": "acb-p1",
-      "skill": [
-        "agent-context-boundary-principle"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "这个大任务该不该拆子 agent，上下文怎么切才不爆",
-      "note": "上下文边界设计"
-    },
-    {
-      "id": "acb-p2",
-      "skill": [
-        "agent-context-boundary-principle"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "这个大任务该不该拆子 agent，上下文怎么切才不爆，给个清单",
-      "note": "上下文边界设计（清单说法）"
-    },
-    {
-      "id": "acb-n1",
-      "skill": [
-        "agent-context-boundary-principle"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "帮我把这段文字压缩成摘要",
-      "note": "near-miss：要的是文本摘要，不是协作边界"
-    },
-    {
-      "id": "acb-n2",
-      "skill": [
-        "agent-context-boundary-principle"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "帮我把这段文字压缩成摘要，尽快",
-      "note": "near-miss：要的是文本摘要，不是协作边界"
-    },
-    {
-      "id": "rfp-p1",
-      "skill": [
-        "reuse-first-principle"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "写新函数前先查重，看看有没有现成实现可以复用",
-      "note": "复用优先查重"
-    },
-    {
-      "id": "rfp-p2",
-      "skill": [
-        "reuse-first-principle"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "写新函数前先查重，看看有没有现成实现可以复用，给个清单",
-      "note": "复用优先查重（清单说法）"
-    },
-    {
-      "id": "rfp-n1",
-      "skill": [
-        "reuse-first-principle"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "把这段代码格式化一下",
-      "note": "near-miss：要的是格式化，不是复用判定"
-    },
-    {
-      "id": "rfp-n2",
-      "skill": [
-        "reuse-first-principle"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "把这段代码格式化一下，尽快",
-      "note": "near-miss：要的是格式化，不是复用判定"
-    },
-    {
-      "id": "ccd-p1",
-      "skill": [
-        "cpp-concurrency-dds-principles"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "C++ 多线程伪共享和内存序怎么处理，DDS 零拷贝怎么做",
-      "note": "并发与 DDS 原则"
-    },
-    {
-      "id": "ccd-p2",
-      "skill": [
-        "cpp-concurrency-dds-principles"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "C++ 多线程伪共享和内存序怎么处理，DDS 零拷贝怎么做，给个清单",
-      "note": "并发与 DDS 原则（清单说法）"
-    },
-    {
-      "id": "ccd-n1",
-      "skill": [
-        "cpp-concurrency-dds-principles"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "帮我写个 Python 爬虫抓网页",
-      "note": "near-miss：要的是爬虫实现，不是 C++ 并发"
-    },
-    {
-      "id": "ccd-n2",
-      "skill": [
-        "cpp-concurrency-dds-principles"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "帮我写个 Python 爬虫抓网页，尽快",
-      "note": "near-miss：要的是爬虫实现，不是 C++ 并发"
-    },
-    {
-      "id": "rda-p1",
-      "skill": [
-        "real-data-acceptance"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "CI 全绿了但我不放心，交付前用真实数据库和真实账号狠狠实测一遍",
-      "note": "正式说法：模拟绿与真实证明分开，交付前真实链路验收"
-    },
-    {
-      "id": "rda-p2",
-      "skill": [
-        "real-data-acceptance"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "测试都过了，真机上新建的东西却只走完一半，这功能到底通没通",
-      "note": "口语：半闭环质疑，要真实路径取证"
-    },
-    {
-      "id": "rda-n1",
-      "skill": [
-        "real-data-acceptance"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "这个函数报空指针，帮我定位根因",
-      "note": "near-miss：单个程序失败定位，属于 debug"
-    },
-    {
-      "id": "rda-n2",
-      "skill": [
-        "real-data-acceptance"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "帮我把这份验收报告翻译成英文",
-      "note": "near-miss：提到验收，但要的是翻译，不是真实数据验收"
-    },
-    {
-      "id": "aef-p1",
-      "skill": [
-        "adversarial-experience-flywheel"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "这版提示词别自批自改，盲测加影子双跑看看是不是真的变好了",
-      "note": "正式说法：禁自批、盲测、影子对照"
-    },
-    {
-      "id": "aef-p2",
-      "skill": [
-        "adversarial-experience-flywheel"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "把这次失败经验沉淀成技能吧，先放候选区隔离验证再晋升",
-      "note": "口语：经验飞轮候选隔离"
-    },
-    {
-      "id": "aef-n1",
-      "skill": [
-        "adversarial-experience-flywheel"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "交付前用真实账号过一遍真实链路",
-      "note": "near-miss：真实数据验收，属于 real-data-acceptance"
-    },
-    {
-      "id": "aef-n2",
-      "skill": [
-        "adversarial-experience-flywheel"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "帮我把这篇对抗验证的文章翻译成英文",
-      "note": "near-miss：提到对抗验证，但要的是翻译"
-    },
-    {
-      "id": "fat-p1",
-      "skill": [
-        "fullstack-acceptance-testing"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "交付前前后端一起严谨测一遍，真浏览器逛每个控件，切去登录页回来别重置",
-      "note": "正式说法：探索式 QA 加状态持久化矩阵"
-    },
-    {
-      "id": "fat-p2",
-      "skill": [
-        "fullstack-acceptance-testing"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "卡片里同一句话复读两遍还露英文 key，两个界面状态还对不上，系统测一下",
-      "note": "口语：渲染洁净度与跨面一致性"
-    },
-    {
-      "id": "fat-n1",
-      "skill": [
-        "fullstack-acceptance-testing"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "把这份全栈测试报告翻译成英文",
-      "note": "near-miss：提到全栈测试，但要的是翻译"
-    },
-    {
-      "id": "fat-n2",
-      "skill": [
-        "fullstack-acceptance-testing"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "这个界面配色太阴间了，打磨一下质感",
-      "note": "near-miss：视觉打磨，属于 design 类技能"
-    },
-    {
-      "id": "vbc-p1",
-      "skill": [
-        "verification-before-completion"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "先验证再汇报，没跑新鲜检查不许说修好了，证据贴出来",
-      "note": "正式说法：完成前证据门禁"
-    },
-    {
-      "id": "vbc-p2",
-      "skill": [
-        "verification-before-completion"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "子代理说完成了，CI 也绿了，这就能报交付吗",
-      "note": "口语：转述与 CI 绿不等于完成"
-    },
-    {
-      "id": "vbc-n1",
-      "skill": [
-        "verification-before-completion"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "完成率报表几点能导出",
-      "note": "near-miss：提到完成，但问的是报表导出时间"
-    },
-    {
-      "id": "vbc-n2",
-      "skill": [
-        "verification-before-completion"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "把这份完成报告翻译成英文",
-      "note": "near-miss：提到完成，但要的是翻译"
-    },
-    {
-      "id": "sdd-p1",
-      "skill": [
-        "spec-driven-development"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "先别写代码，帮我把这个功能需求拷问清楚，写成规格和验收标准",
-      "note": "正式说法：规格先行"
-    },
-    {
-      "id": "sdd-p2",
-      "skill": [
-        "spec-driven-development"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "这个需求太大了，拆成能一步步交付验收的小步，目标和不做什么先定",
-      "note": "口语：垂直切片与非目标"
-    },
-    {
-      "id": "sdd-n1",
-      "skill": [
-        "spec-driven-development"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "把这份需求规格文档翻译成英文",
-      "note": "near-miss：提到规格，但要的是翻译"
-    },
-    {
-      "id": "sdd-n2",
-      "skill": [
-        "spec-driven-development"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "这份规格说明的排版太乱了，整理一下版面",
-      "note": "near-miss：提到规格，但要的是版面整理"
-    },
-    {
-      "id": "api-p1",
-      "skill": [
-        "api-and-interface-design"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "设计一下这个列表接口的契约，字段、分页、错误码和幂等都定清",
-      "note": "正式说法：接口契约设计"
-    },
-    {
-      "id": "api-p2",
-      "skill": [
-        "api-and-interface-design"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "前后端字段老对不上，加个字段又怕旧客户端崩，接口约定怎么定",
-      "note": "口语：字段漂移与兼容"
-    },
-    {
-      "id": "api-n1",
-      "skill": [
-        "api-and-interface-design"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "把这份接口契约文档翻译成英文",
-      "note": "near-miss：提到接口契约，但要的是翻译"
-    },
-    {
-      "id": "api-n2",
-      "skill": [
-        "api-and-interface-design"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "帮我把接口文档排版得好看一点",
-      "note": "near-miss：文档版式，属于 design 类技能"
-    },
-    {
-      "id": "sec-p1",
-      "skill": [
-        "security-hardening-audit"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "上线前做一次安全审计，查越权、注入和密钥泄漏",
-      "note": "正式说法：只读安全审计"
-    },
-    {
-      "id": "sec-p2",
-      "skill": [
-        "security-hardening-audit"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "新引的这个依赖和外部技能安不安全，会不会把密钥带出去",
-      "note": "口语：供应链审查"
-    },
-    {
-      "id": "sec-n1",
-      "skill": [
-        "security-hardening-audit"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "审查一下这个 diff 能不能合，挑挑问题",
-      "note": "near-miss：diff 审查，属于 change-review"
-    },
-    {
-      "id": "sec-n2",
-      "skill": [
-        "security-hardening-audit"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "把这篇安全审计的文章总结成三句话",
-      "note": "near-miss：提到安全审计，但要的是摘要"
-    },
-    {
-      "id": "dbm-p1",
-      "skill": [
-        "database-schema-migration"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "设计一下这张表的结构和索引，老数据回填怎么迁不锁表",
-      "note": "正式说法：结构与迁移"
-    },
-    {
-      "id": "dbm-p2",
-      "skill": [
-        "database-schema-migration"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "线上表要加字段改类型，怕迁移一半失败回不去，步骤怎么排",
-      "note": "口语：扩缩容与回滚"
-    },
-    {
-      "id": "dbm-n1",
-      "skill": [
-        "database-schema-migration"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "把这份数据库迁移报告翻译成英文",
-      "note": "near-miss：提到迁移，但要的是翻译"
-    },
-    {
-      "id": "dbm-n2",
-      "skill": [
-        "database-schema-migration"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "数据库迁移要花多少钱，预算表在哪",
-      "note": "near-miss：提到迁移，但问的是预算"
-    },
-    {
-      "id": "cut-p1",
-      "skill": [
-        "multi-env-release-cutover"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "内测过了，把新版推到生产，切版前要检查什么",
-      "note": "正式说法：生产切版检查"
-    },
-    {
-      "id": "cut-p2",
-      "skill": [
-        "multi-env-release-cutover"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "三台机器版本不一致，想对齐到同一版，切完怎么确认真生效",
-      "note": "口语：多机对齐与切后确认"
-    },
-    {
-      "id": "cut-n1",
-      "skill": [
-        "multi-env-release-cutover"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "远程那台机器连不上了，帮我看看是睡了还是网络卡",
-      "note": "near-miss：连通故障定位，属于 remote-dev-diagnosis"
-    },
-    {
-      "id": "cut-n2",
-      "skill": [
-        "multi-env-release-cutover"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "把这份发布说明翻译成英文发出去",
-      "note": "near-miss：提到发布，但要的是翻译"
-    },
-    {
-      "id": "xpr-p1",
-      "skill": [
-        "x-post-reader",
-        "skill-router"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "这条 X 帖子讲了什么，吸收一下 https://x.com/someone/status/1234567890",
-      "note": "正式说法：给 X 链接要求读原文吸收"
-    },
-    {
-      "id": "xpr-p2",
-      "skill": [
-        "x-post-reader"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "推特这条抓不到，你看看原文",
-      "note": "口语：被登录墙挡住，要求读 X 原文"
-    },
-    {
-      "id": "xpr-n1",
-      "skill": [
-        "x-post-reader"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "帮我写一条发 X 的文案，宣传新版本",
-      "note": "near-miss：提到 X，但要的是写文案初稿，属于 copy-review"
-    },
-    {
-      "id": "xpr-n2",
-      "skill": [
-        "x-post-reader"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "下个月小红书和 X 的选题排期表做一下",
-      "note": "near-miss：提到 X，但要的是选题排期，属于 content-calendar"
-    },
-    {
-      "id": "dcp-p1",
-      "skill": [
-        "desktop-client-portability",
-        "skill-router"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "把这个 Web 工作台做成 Windows 桌面客户端，要托盘和单实例",
-      "note": "正式说法：Web 转桌面客户端，点名系统集成需求"
-    },
-    {
-      "id": "dcp-p2",
-      "skill": [
-        "desktop-client-portability"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "能不能打包成本地跑的，不连服务器",
-      "note": "口语：问本地模式，不提壳与 sidecar 术语"
-    },
-    {
-      "id": "dcp-n1",
-      "skill": [
-        "desktop-client-portability"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "桌面壁纸换一张风景图，图标也排整齐",
-      "note": "near-miss: 桌面字样但是换壁纸排图标, 不是做客户端"
-    },
-    {
-      "id": "dcp-n2",
-      "skill": [
-        "desktop-client-portability"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "这台电脑的内存条想升级，看看兼容性",
-      "note": "near-miss: 本地硬件升级, 不是本地运行模式"
-    },
-    {
-      "id": "amr-p1",
-      "skill": [
-        "agent-memory-recall-eval",
-        "skill-router"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "记忆召回老把旧的当新的，测一下命中率和误注入",
-      "note": "正式说法：点名召回质量与量化指标"
-    },
-    {
-      "id": "amr-p2",
-      "skill": [
-        "agent-memory-recall-eval"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "它老记不住事，记忆系统现在能打几分",
-      "note": "口语：记不住加要评分，走诚实评分卡"
-    },
-    {
-      "id": "amr-n1",
-      "skill": [
-        "agent-memory-recall-eval"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "内存占用太高了，看看哪个进程吃的",
-      "note": "near-miss: 进程内存占用, 不是 Agent 记忆召回"
-    },
-    {
-      "id": "amr-n2",
-      "skill": [
-        "agent-memory-recall-eval"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "帮我把这份会议记录存进知识库归档",
-      "note": "near-miss: 文档归档存储, 不是召回质量评测"
-    },
-    {
-      "id": "saa-p1",
-      "skill": [
-        "social-account-automation-guardrails",
-        "skill-router"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "把小红书账号接上 MCP 自动发帖，部署在哪台机器好",
-      "note": "正式说法：账号自动化接入加部署选址"
-    },
-    {
-      "id": "saa-p2",
-      "skill": [
-        "social-account-automation-guardrails"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "扫码登录老被风控，拿不到二维码怎么办",
-      "note": "口语：风控信号，先查出口与环境"
-    },
-    {
-      "id": "saa-n1",
-      "skill": [
-        "social-account-automation-guardrails"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "小红书上刷到那家店的地址在哪",
-      "note": "near-miss: 平台上找店地址, 不是账号自动化"
-    },
-    {
-      "id": "saa-n2",
-      "skill": [
-        "social-account-automation-guardrails"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "这个账号的粉丝数最近涨了多少",
-      "note": "near-miss: 查账号数据, 不接入自动化不发布"
-    },
-    {
-      "id": "ter-p1",
-      "skill": [
-        "three-expert-review"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "每个组件都要三个专家评审，视觉交互工程各打分，挑完毛病再交付",
-      "note": "三专家评审门禁：三席独立打分与必须改勾销"
-    },
-    {
-      "id": "ter-p2",
-      "skill": [
-        "three-expert-review",
-        "skill-router"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "别自评自夸了，找几个审阅者独立审一下这批产出",
-      "note": "口语：独立审阅者与自评作废"
-    },
-    {
-      "id": "ter-n1",
-      "skill": [
-        "three-expert-review"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "看一下这个 diff 能不能合，五轴审查一下",
-      "note": "near-miss：单人 diff 审查走 change-review"
-    },
-    {
-      "id": "ter-n2",
-      "skill": [
-        "three-expert-review"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "这个界面太丑了，截图迭代打磨细节",
-      "note": "near-miss：打磨本身走 ui-polish-loop"
-    },
-    {
-      "id": "lro-p1",
-      "skill": [
-        "legacy-repo-optimization"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "深度评审这个老仓库，优化它的前后端，分批做到九分",
-      "note": "存量仓分批优化：盘点、定批、目标分"
-    },
-    {
-      "id": "lro-p2",
-      "skill": [
-        "legacy-repo-optimization",
-        "skill-router"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "这个仓太烂了系统整治一下，别重写，一批一批把质量提上去",
-      "note": "口语：存量整治不重写"
-    },
-    {
-      "id": "lro-n1",
-      "skill": [
-        "legacy-repo-optimization"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "看一下这个 diff 能不能合",
-      "note": "near-miss：单次 diff 审查走 change-review"
-    },
-    {
-      "id": "lro-n2",
-      "skill": [
-        "legacy-repo-optimization"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "这个接口偶尔报空指针，帮我定位根因",
-      "note": "near-miss：单点根因走 debug"
-    },
-    {
-      "id": "bsi-p1",
-      "skill": [
-        "busy-steer-interjection"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "这个 agent 不支持插话，发了消息必须等回复才能继续发，帮我把运行中补充消息做出来",
-      "note": "插话通道：排队与注入语义"
-    },
-    {
-      "id": "bsi-p2",
-      "skill": [
-        "busy-steer-interjection",
-        "skill-router"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "回复生成到一半我想纠正一句，能不能直接塞进当前这一轮",
-      "note": "口语：注入当前回合"
-    },
-    {
-      "id": "bsi-n1",
-      "skill": [
-        "busy-steer-interjection"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "它问我选哪个方案，我发了个新问题，它把新问题当成答案了",
-      "note": "near-miss：待答吞消息走 state-truth"
-    },
-    {
-      "id": "bsi-n2",
-      "skill": [
-        "busy-steer-interjection"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "发送按钮在生成时灰得太难看了，调一下样式",
-      "note": "near-miss：纯视觉走 ui-polish-loop"
-    },
-    {
-      "id": "wfr-p1",
-      "skill": [
-        "web-fetch-routing"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "给 agent 接个浏览器工具，要能保持登录态，选型和安全边界帮我定一下",
-      "note": "抓取选型加接缝安全"
-    },
-    {
-      "id": "wfr-p2",
-      "skill": [
-        "web-fetch-routing",
-        "skill-router"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "这个网页抓下来是空壳，反爬还老拦我们，该换什么抓法",
-      "note": "口语：空壳加反爬分层路由"
-    },
-    {
-      "id": "wfr-n1",
-      "skill": [
-        "web-fetch-routing"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "帮我把这条 X 帖子原文读出来总结一下",
-      "note": "near-miss：单条帖子走 x-post-reader"
-    },
-    {
-      "id": "wfr-n2",
-      "skill": [
-        "web-fetch-routing"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "远程机器连不上了，是不是睡了",
-      "note": "near-miss：远程连通走 remote-dev-diagnosis"
-    },
-    {
-      "id": "tw-p1",
-      "skill": [
-        "technical-writing"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "这个项目的 README 写得看不懂，帮我重写成像样的门面，文档也一起治理",
-      "note": "README 门面加文档体系"
-    },
-    {
-      "id": "tw-p2",
-      "skill": [
-        "technical-writing",
-        "skill-router"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "文档几十篇新旧混在一起找不到，死链一堆，怎么治",
-      "note": "口语：导航归档与门禁"
-    },
-    {
-      "id": "tw-n1",
-      "skill": [
-        "technical-writing"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "帮我写一条新品发布的社交文案初稿",
-      "note": "near-miss：渠道文案走 copy-review"
-    },
-    {
-      "id": "tw-n2",
-      "skill": [
-        "technical-writing"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "把这次会议纪要整理成行动项",
-      "note": "near-miss：纪要走 minutes-to-actions"
-    },
-    {
-      "id": "fca-p1",
-      "skill": [
-        "fail-closed-contract-audit"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "监控里的数据明明过期了还显示正常，帮我查有没有假成功",
-      "note": "过期冒充新鲜"
-    },
-    {
-      "id": "fca-p2",
-      "skill": [
-        "fail-closed-contract-audit",
-        "skill-router"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "坏帧被吞了没人知道，降级了下游也看不出来，这条通路帮我审计一下",
-      "note": "口语：静默拒绝加降级不盖章"
-    },
-    {
-      "id": "fca-n1",
-      "skill": [
-        "fail-closed-contract-audit"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "把这份数据质量报告翻译成英文",
-      "note": "near-miss：翻译走文员，不触发契约审计"
-    },
-    {
-      "id": "fca-n2",
-      "skill": [
-        "fail-closed-contract-audit"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "这个传感器的采购报价能出个单吗",
-      "note": "near-miss：采购报价不触发契约审计"
-    },
-    {
-      "id": "mwc-p1",
-      "skill": [
-        "merge-wave-ci-batching"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "为什么一改就跑 CI，全部改好再跑不行吗，并行线怎么合并",
-      "note": "CI 攒批加合并波"
-    },
-    {
-      "id": "mwc-p2",
-      "skill": [
-        "merge-wave-ci-batching",
-        "skill-router"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "先把剩余批次都合进去，红点登记后最后统一修，别逐个挡合并",
-      "note": "口语：先合后修红点账"
-    },
-    {
-      "id": "mwc-n1",
-      "skill": [
-        "merge-wave-ci-batching"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "表格里合并单元格的快捷键是什么",
-      "note": "near-miss：合并单元格不触发合并波"
-    },
-    {
-      "id": "mwc-n2",
-      "skill": [
-        "merge-wave-ci-batching"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "这条流水线的产能报表几点能导出",
-      "note": "near-miss：产能报表不触发 CI 攒批"
-    },
-    {
-      "id": "ufta-p1",
-      "skill": [
-        "user-face-tool-audit"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "不只是截图工具，所有工具都检查下，看看有没有假成功和守卫误伤",
-      "note": "全工具盘点真调用，用户面审计"
-    },
-    {
-      "id": "ufta-p2",
-      "skill": [
-        "user-face-tool-audit",
-        "skill-router"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "主引擎怎么又降级了，截图截的是登录页还报成功",
-      "note": "口语：静默降级加假成功同现"
-    },
-    {
-      "id": "ufta-n1",
-      "skill": [
-        "user-face-tool-audit"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "这批工具的采购报价能出个单吗",
-      "note": "near-miss：提到工具，但要的是采购报价"
-    },
-    {
-      "id": "ufta-n2",
-      "skill": [
-        "user-face-tool-audit"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "帮我把这个工具的说明书翻译一下",
-      "note": "near-miss：翻译文档，不做真调用审计"
-    },
-    {
-      "id": "psm-p1",
-      "skill": [
-        "procedural-scene-modeling"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "这个高架建模很垃圾，细节能做好就是放在一起不行，找真实施工图来做",
-      "note": "拓扑与比例问题，程序化场景建模"
-    },
-    {
-      "id": "psm-p2",
-      "skill": [
-        "procedural-scene-modeling",
-        "skill-router"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "匝道汇入不丝滑，而且压线了，场景看着像玩具",
-      "note": "口语：线形加标线压线同现"
-    },
-    {
-      "id": "psm-n1",
-      "skill": [
-        "procedural-scene-modeling"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "这个界面的面板太塑料了，打磨一下配色和密度",
-      "note": "near-miss：界面打磨走 ui-polish-loop，不触发场景建模"
-    },
-    {
-      "id": "psm-n2",
-      "skill": [
-        "procedural-scene-modeling"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "帮我把这张高架照片修一下图发朋友圈",
-      "note": "near-miss：修图出图，不做场景建模"
-    },
-    {
-      "id": "imgi-p1",
-      "skill": [
-        "image-iteration"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "同一个人换一套衣服再换个场景，别换脸，一次改一个变量出图",
-      "note": "同一形象多轮迭代，锚点锁定单变量"
-    },
-    {
-      "id": "imgi-p2",
-      "skill": [
-        "image-iteration",
-        "skill-router"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "生图老是漂移，这张定版了换背景验一下还是不是她",
-      "note": "口语：漂移加定版换场景验证"
-    },
-    {
-      "id": "imgi-n1",
-      "skill": [
-        "image-iteration"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "帮我做一张活动海报，要有标题和日期",
-      "note": "near-miss：单张海报走 visual-brief-to-image，不做形象迭代"
-    },
-    {
-      "id": "imgi-n2",
-      "skill": [
-        "image-iteration"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "这张图的排版对齐看看有没有问题",
-      "note": "near-miss：成品图排版走 layout-review"
-    },
-    {
-      "id": "viz-p1",
-      "skill": [
-        "visualize-explainer"
-      ],
-      "should_trigger": true,
-      "split": "train",
-      "query": "把 TCP 三次握手做成能一步一步走、还能调时延看变化的演示",
-      "note": "协议机制交互讲解，步进加调参"
-    },
-    {
-      "id": "viz-p2",
-      "skill": [
-        "visualize-explainer",
-        "skill-router"
-      ],
-      "should_trigger": true,
-      "split": "validation",
-      "query": "LRU 缓存淘汰我没懂，做个页面让我自己改容量看谁被踢出去",
-      "note": "口语：算法机制自己调参数验证"
-    },
-    {
-      "id": "viz-n1",
-      "skill": [
-        "visualize-explainer"
-      ],
-      "should_trigger": false,
-      "split": "train",
-      "query": "帮我做一张活动海报，要有标题和日期",
-      "note": "near-miss：静态海报走 visual-brief-to-image，不做交互演示"
-    },
-    {
-      "id": "viz-n2",
-      "skill": [
-        "visualize-explainer"
-      ],
-      "should_trigger": false,
-      "split": "validation",
-      "query": "这个界面配色太塑料了，打磨一下",
-      "note": "near-miss：界面打磨走 ui-polish-loop"
-    }
-  ]
+ "schema": "caixuf_skills/trigger-queries/v1",
+ "queries": [
+  {
+   "id": "vbi-p1",
+   "skill": [
+    "visual-brief-to-image",
+    "skill-router"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "把这个自然语言描述转成出图指令，生成封面并说明尺寸配色",
+   "note": "正式说法：需求转出图指令，要结构化产出（尺寸/配色/用途）"
+  },
+  {
+   "id": "vbi-p2",
+   "skill": [
+    "visual-brief-to-image"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "按这个风格出张社交图，配色淡一点",
+   "note": "口语且只给半句：只说风格和用途，不提尺寸"
+  },
+  {
+   "id": "vbi-n1",
+   "skill": [
+    "visual-brief-to-image"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "这批海报的印刷报价能出个单吗",
+   "note": "near-miss：提到海报，但要的是印刷报价与下单，属于采购不是出图"
+  },
+  {
+   "id": "vbi-n2",
+   "skill": [
+    "visual-brief-to-image"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "公司logo的矢量源文件在哪儿能找到",
+   "note": "near-miss：设计素材场景，但要找现成文件，不是生成图片"
+  },
+  {
+   "id": "lr-p1",
+   "skill": [
+    "layout-review"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "这个版式的对齐、层级、留白、对比度看着都糊了，列一下问题",
+   "note": "正式说法：点名版式四个维度，要分级问题清单与修改建议"
+  },
+  {
+   "id": "lr-p2",
+   "skill": [
+    "layout-review",
+    "skill-router"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "这图排得乱不乱？字号太小看不清",
+   "note": "口语疑问句：只问能不能用，不给具体维度"
+  },
+  {
+   "id": "lr-n1",
+   "skill": [
+    "layout-review"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "海报印刷报价能出个单吗",
+   "note": "near-miss：同样是海报场景，问的是报价不是版式可读性"
+  },
+  {
+   "id": "lr-n2",
+   "skill": [
+    "layout-review"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "这张图的像素和分辨率是多少",
+   "note": "near-miss：问图片参数，不做对齐层级留白判断"
+  },
+  {
+   "id": "cwe-p1",
+   "skill": [
+    "change-with-evidence"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "改一下这个函数，加个重试，跑完把命令和退出码贴给我",
+   "note": "正式说法：既要改动，也要可核对的命令与退出码证据"
+  },
+  {
+   "id": "cwe-p2",
+   "skill": [
+    "change-with-evidence",
+    "skill-router"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "这个需求要重构一小块，最小改动就好，改完给我看证据",
+   "note": "口语：提需求和重构，强调最小必要改动与证据"
+  },
+  {
+   "id": "cwe-n1",
+   "skill": [
+    "change-with-evidence"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "报错信息丢群里就行",
+   "note": "near-miss：出现报错字样，但只是转述，不改代码也不出证据"
+  },
+  {
+   "id": "chr-p2",
+   "skill": [
+    "change-review"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "审查这个改动，看看这个 PR 能不能合",
+   "note": "口语：只问能不能合，要的是只读审查判断"
+  },
+  {
+   "id": "wh-p1",
+   "skill": [
+    "workspace-hygiene"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "清理一下工作区，把编译缓存和打包产物都清掉",
+   "note": "正式说法：点名编译缓存与打包产物，要清理工作区"
+  },
+  {
+   "id": "wh-p2",
+   "skill": [
+    "workspace-hygiene",
+    "skill-router"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "盘点一下这个项目，看看有哪些残留文件和空目录",
+   "note": "口语盘点：要残留清单与分级建议，不改代码"
+  },
+  {
+   "id": "wh-n1",
+   "skill": [
+    "workspace-hygiene"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "这个仓库磁盘占了多少，能清理吗",
+   "note": "near-miss：提到清理，实则是磁盘容量问题，不盘点残留"
+  },
+  {
+   "id": "wh-n2",
+   "skill": [
+    "workspace-hygiene"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "这些截图归档到桌面文件夹",
+   "note": "near-miss：文件整理，但不是工作区残留与未跟踪产物盘点"
+  },
+  {
+   "id": "cc-p1",
+   "skill": [
+    "content-calendar",
+    "skill-router"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "下个月要发什么？排个内容日历，带上渠道和素材截止",
+   "note": "正式说法：要排期表，含渠道、依赖与素材截止"
+  },
+  {
+   "id": "cc-p2",
+   "skill": [
+    "content-calendar"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "做一份选题清单，按周排期，标上依赖和素材",
+   "note": "口语：只要选题清单加排期，不要单条文案"
+  },
+  {
+   "id": "cc-n1",
+   "skill": [
+    "content-calendar"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "这篇文章的阅读量怎么涨",
+   "note": "near-miss：内容话题，但不是新一期选题与排期"
+  },
+  {
+   "id": "cc-n2",
+   "skill": [
+    "content-calendar"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "去年一共发了多少篇",
+   "note": "near-miss：统计历史发布量，不需要产出新排期表"
+  },
+  {
+   "id": "cr-p1",
+   "skill": [
+    "copy-review"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "帮我润色这段文案，标题也想换个更抓人的",
+   "note": "正式说法：给现成文案做润色与标题优化"
+  },
+  {
+   "id": "cr-p2",
+   "skill": [
+    "copy-review",
+    "skill-router"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "小红书这条文案帮我按清单自检下标题和措辞",
+   "note": "口语：点名渠道，按自检清单校对措辞风险"
+  },
+  {
+   "id": "cr-n1",
+   "skill": [
+    "copy-review"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "这段话翻译成英文",
+   "note": "near-miss：给了一段文字，但需求是翻译，不是写渠道文案"
+  },
+  {
+   "id": "cr-n2",
+   "skill": [
+    "copy-review"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "数一下这段文案有多少字",
+   "note": "near-miss：提到文案但只算字数，不写也不校"
+  },
+  {
+   "id": "mta-p1",
+   "skill": [
+    "minutes-to-actions",
+    "skill-router"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "把这次会议纪要转成行动项，标上负责人和截止时间",
+   "note": "正式说法：纪要转行动项，要负责人与截止依据"
+  },
+  {
+   "id": "mta-p2",
+   "skill": [
+    "minutes-to-actions"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "这次会定了什么，谁要做什么，整理成跟进事项",
+   "note": "口语：没提纪要，要的是行动项与跟进事项"
+  },
+  {
+   "id": "mta-n1",
+   "skill": [
+    "minutes-to-actions"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "这次会有几个人参加",
+   "note": "near-miss：会议话题，但只要参会人数，不抽行动项"
+  },
+  {
+   "id": "mta-n2",
+   "skill": [
+    "minutes-to-actions"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "这个会的结论怎么同步给全员",
+   "note": "near-miss：要会议结论的同步，不是可追溯的行动项清单"
+  },
+  {
+   "id": "tc-p1",
+   "skill": [
+    "table-cleanup"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "清洗这张表，字段名和单位都统一一下，空值标出来",
+   "note": "正式说法：字段名、单位、空值三件套的清洗"
+  },
+  {
+   "id": "tc-p2",
+   "skill": [
+    "table-cleanup",
+    "skill-router"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "这表太乱了，把单位归一，异常值标注一下",
+   "note": "口语：抱怨表格乱，要归一单位与异常值标注"
+  },
+  {
+   "id": "tc-n1",
+   "skill": [
+    "table-cleanup"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "表格转成CSV发我",
+   "note": "near-miss：提到表格但只要格式转换，不清洗字段与口径"
+  },
+  {
+   "id": "tc-n2",
+   "skill": [
+    "table-cleanup"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "这张表多少行",
+   "note": "near-miss：只问行数，不涉及字段名、单位与空值"
+  },
+  {
+   "id": "lco-p1",
+   "skill": [
+    "lark-cli-ops"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "用飞书给张三发条消息，说方案我下午发他",
+   "note": "正式说法：点名飞书发消息，需要先解析人再发"
+  },
+  {
+   "id": "lco-p2",
+   "skill": [
+    "lark-cli-ops",
+    "skill-router"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "把这个结果做成卡片发到飞书群里",
+   "note": "口语：只说要发卡片到群，没说用哪条命令"
+  },
+  {
+   "id": "lco-p3",
+   "skill": [
+    "lark-cli-ops"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "看看那个飞书群最近聊了什么，把要点捞出来",
+   "note": "查会话记录：只读操作，仍属飞书接口调用"
+  },
+  {
+   "id": "lco-n1",
+   "skill": [
+    "lark-cli-ops"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "帮我把飞书通知声音关掉",
+   "note": "near-miss：飞书域，但要的是客户端设置，不调用 lark-cli"
+  },
+  {
+   "id": "lco-n2",
+   "skill": [
+    "lark-cli-ops"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "飞书会员怎么续费",
+   "note": "near-miss：飞书域，但要的是账号与计费，不调用 lark-cli"
+  },
+  {
+   "id": "lco-n3",
+   "skill": [
+    "lark-cli-ops"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "网关服务重启命令是什么",
+   "note": "near-miss：要的是本机服务运维命令，不是飞书接口调用"
+  },
+  {
+   "id": "upl-p1",
+   "skill": [
+    "ui-polish-loop"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "这个界面太丑了，色彩好好设计一下，截图迭代打磨细节",
+   "note": "界面打磨：色彩与截图批判迭代"
+  },
+  {
+   "id": "upl-p2",
+   "skill": [
+    "ui-polish-loop",
+    "skill-router"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "参考成熟产品把主界面密度降下来，再沉淀一份设计规范",
+   "note": "口语：组织方式与规范沉淀"
+  },
+  {
+   "id": "upl-n1",
+   "skill": [
+    "ui-polish-loop"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "这张海报的对齐和留白有问题吗",
+   "note": "near-miss：单图版式自检走 layout-review"
+  },
+  {
+   "id": "upl-n2",
+   "skill": [
+    "ui-polish-loop"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "帮我生成一张星空主题的封面图",
+   "note": "near-miss：出图走 visual-brief-to-image"
+  },
+  {
+   "id": "rdd-p1",
+   "skill": [
+    "remote-dev-diagnosis"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "远程机器连不上了，看看是睡眠还是隧道过期",
+   "note": "连通诊断：先取证区分根因"
+  },
+  {
+   "id": "rdd-p2",
+   "skill": [
+    "remote-dev-diagnosis",
+    "skill-router"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "CI 又红了，是测试挂了还是没跑起来",
+   "note": "口语：CI 调度与失败区分"
+  },
+  {
+   "id": "rdd-n1",
+   "skill": [
+    "remote-dev-diagnosis"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "把这个函数改成异步的并跑测试",
+   "note": "near-miss：已定位的代码改动走 change-with-evidence"
+  },
+  {
+   "id": "rdd-n2",
+   "skill": [
+    "remote-dev-diagnosis"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "盘点一下工作区有哪些残留文件",
+   "note": "near-miss：残留盘点走 workspace-hygiene"
+  },
+  {
+   "id": "cwe-n3",
+   "skill": [
+    "change-with-evidence"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "这个函数的注释翻译成英文",
+   "note": "near-miss：提到函数但只要翻译，不改动也不出证据"
+  },
+  {
+   "id": "dbg-p1",
+   "skill": [
+    "debug"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "这个偶发失败先复现一下，一次只验证一个假设，缩小到最小单元再修",
+   "note": "正式说法：复现、单假设、缩小单元的调试主线"
+  },
+  {
+   "id": "dbg-p2",
+   "skill": [
+    "debug"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "结果算错了但不知道为什么，调试一下并补个防回归检查",
+   "note": "口语：根因未知，要调试加防回归"
+  },
+  {
+   "id": "dbg-n1",
+   "skill": [
+    "debug"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "昨天的故障复盘会几点开",
+   "note": "near-miss：故障话题，但只要会议时间"
+  },
+  {
+   "id": "dbg-n2",
+   "skill": [
+    "debug"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "把报错截图发到群里就行",
+   "note": "near-miss：出现报错，但只是转发截图，不定位根因"
+  },
+  {
+   "id": "arch-p1",
+   "skill": [
+    "architecture"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "这个系统架构怎么分层，模块边界和依赖方向先定一下",
+   "note": "正式说法：分层、模块边界与依赖方向"
+  },
+  {
+   "id": "arch-p2",
+   "skill": [
+    "architecture"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "要不要拆模块，引入这个新依赖以后会不会难改",
+   "note": "口语：拆模块与新依赖的逆转代价"
+  },
+  {
+   "id": "arch-n1",
+   "skill": [
+    "architecture"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "这栋建筑的户型图在哪儿能找到",
+   "note": "near-miss：建筑话题，不定软件模块边界"
+  },
+  {
+   "id": "arch-n2",
+   "skill": [
+    "architecture"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "部门名单更新了吗",
+   "note": "near-miss：组织话题，不涉及依赖方向"
+  },
+  {
+   "id": "impl-p1",
+   "skill": [
+    "implement"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "按现有风格实现这个功能，照着旁边的写法补上并跑真实检查",
+   "note": "正式说法：本地风格最小实现加真实检查"
+  },
+  {
+   "id": "impl-p2",
+   "skill": [
+    "implement"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "把这个已知需求落成代码，加个接口，沿用现有命名和错误处理",
+   "note": "口语：需求已知，只剩落代码"
+  },
+  {
+   "id": "impl-n1",
+   "skill": [
+    "implement"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "产品发布会几点开始",
+   "note": "near-miss：产品话题，不落代码"
+  },
+  {
+   "id": "impl-n2",
+   "skill": [
+    "implement"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "这个需求的优先级谁定的",
+   "note": "near-miss：提到需求，但问的是优先级归属"
+  },
+  {
+   "id": "dlg-p1",
+   "skill": [
+    "delegate"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "把这几件事拆任务派子代理并行推进，你保留决策",
+   "note": "正式说法：拆任务、子代理并行、父代理保留决策"
+  },
+  {
+   "id": "dlg-p2",
+   "skill": [
+    "delegate"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "多线一起查，子代理分工一下，最后给我短报告",
+   "note": "口语：多线并行加短报告"
+  },
+  {
+   "id": "dlg-n1",
+   "skill": [
+    "delegate"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "子公司的代理合同在哪儿",
+   "note": "near-miss：代理话题，但要找合同文件"
+  },
+  {
+   "id": "dlg-n2",
+   "skill": [
+    "delegate"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "并行线和交叉线有什么区别",
+   "note": "near-miss：并行字样，但问的是几何概念"
+  },
+  {
+   "id": "chr-p1",
+   "skill": [
+    "change-review"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "code review 一下这个 diff，按正确性、模块边界和缺失检查挑问题",
+   "note": "正式说法：diff 审查三类检查顺序"
+  },
+  {
+   "id": "chr-n1",
+   "skill": [
+    "change-review"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "审查员的工牌怎么补办",
+   "note": "near-miss：审查字样，但要办工牌"
+  },
+  {
+   "id": "chr-n2",
+   "skill": [
+    "change-review"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "这个快递能不能合单",
+   "note": "near-miss：能不能合字样，但问的是快递合单"
+  },
+  {
+   "id": "vc-p1",
+   "skill": [
+    "visual-craft"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "界面精致感不够，图标和空状态太丑，动效也生硬",
+   "note": "美术精致感走查"
+  },
+  {
+   "id": "vc-p2",
+   "skill": [
+    "visual-craft",
+    "skill-router"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "交付前做一轮美术走查，给质感和层级打个分",
+   "note": "量表评分走查"
+  },
+  {
+   "id": "vc-n1",
+   "skill": [
+    "visual-craft"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "这个界面色彩系统重做一下，截图迭代打磨",
+   "note": "near-miss：色彩与打磨流程走 ui-polish-loop"
+  },
+  {
+   "id": "vc-n2",
+   "skill": [
+    "visual-craft"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "帮我生成一张星空封面图",
+   "note": "near-miss：出图走 visual-brief-to-image"
+  },
+  {
+   "id": "st-p1",
+   "skill": [
+    "state-truth"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "任务明明还没验收，卡片却报处理完成，状态协议怎么治理",
+   "note": "正式说法：假完成与状态宣称治理"
+  },
+  {
+   "id": "st-p2",
+   "skill": [
+    "state-truth"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "成员明明在线却显示空的，重试还停不下来",
+   "note": "口语：在线误报加无界重试"
+  },
+  {
+   "id": "st-n1",
+   "skill": [
+    "state-truth"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "这个函数报空指针，帮我定位根因",
+   "note": "near-miss：单个程序失败定位，属于 debug"
+  },
+  {
+   "id": "st-n2",
+   "skill": [
+    "state-truth"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "把这份状态报告翻译成英文",
+   "note": "near-miss：提到状态，但要的是翻译，不是状态协议治理"
+  },
+  {
+   "id": "fcm-p1",
+   "skill": [
+    "frontend-continuity-motion"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "页面切换太生硬，卡片展开和列表重排想要连续过渡",
+   "note": "转场连续性改造"
+  },
+  {
+   "id": "fcm-p2",
+   "skill": [
+    "frontend-continuity-motion"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "页面切换太生硬，卡片展开和列表重排想要连续过渡，给个清单",
+   "note": "转场连续性改造（清单说法）"
+  },
+  {
+   "id": "fcm-n1",
+   "skill": [
+    "frontend-continuity-motion"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "给这个动画加个配音和字幕",
+   "note": "near-miss：要的是视频后期，不是界面转场"
+  },
+  {
+   "id": "fcm-n2",
+   "skill": [
+    "frontend-continuity-motion"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "给这个动画加个配音和字幕，尽快",
+   "note": "near-miss：要的是视频后期，不是界面转场"
+  },
+  {
+   "id": "fdq-p1",
+   "skill": [
+    "frontend-design-quality"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "帮我定一套前端设计规范，配色字体间距和组件状态都规范化",
+   "note": "视觉规范建立"
+  },
+  {
+   "id": "fdq-p2",
+   "skill": [
+    "frontend-design-quality"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "帮我定一套前端设计规范，配色字体间距和组件状态都规范化，给个清单",
+   "note": "视觉规范建立（清单说法）"
+  },
+  {
+   "id": "fdq-n1",
+   "skill": [
+    "frontend-design-quality"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "这张海报的印刷尺寸是多少",
+   "note": "near-miss：要的是印刷规格，不是前端规范"
+  },
+  {
+   "id": "fdq-n2",
+   "skill": [
+    "frontend-design-quality"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "这张海报的印刷尺寸是多少，尽快",
+   "note": "near-miss：要的是印刷规格，不是前端规范"
+  },
+  {
+   "id": "acb-p1",
+   "skill": [
+    "agent-context-boundary-principle"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "这个大任务该不该拆子 agent，上下文怎么切才不爆",
+   "note": "上下文边界设计"
+  },
+  {
+   "id": "acb-p2",
+   "skill": [
+    "agent-context-boundary-principle"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "这个大任务该不该拆子 agent，上下文怎么切才不爆，给个清单",
+   "note": "上下文边界设计（清单说法）"
+  },
+  {
+   "id": "acb-n1",
+   "skill": [
+    "agent-context-boundary-principle"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "帮我把这段文字压缩成摘要",
+   "note": "near-miss：要的是文本摘要，不是协作边界"
+  },
+  {
+   "id": "acb-n2",
+   "skill": [
+    "agent-context-boundary-principle"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "帮我把这段文字压缩成摘要，尽快",
+   "note": "near-miss：要的是文本摘要，不是协作边界"
+  },
+  {
+   "id": "rfp-p1",
+   "skill": [
+    "reuse-first-principle"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "写新函数前先查重，看看有没有现成实现可以复用",
+   "note": "复用优先查重"
+  },
+  {
+   "id": "rfp-p2",
+   "skill": [
+    "reuse-first-principle"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "写新函数前先查重，看看有没有现成实现可以复用，给个清单",
+   "note": "复用优先查重（清单说法）"
+  },
+  {
+   "id": "rfp-n1",
+   "skill": [
+    "reuse-first-principle"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "把这段代码格式化一下",
+   "note": "near-miss：要的是格式化，不是复用判定"
+  },
+  {
+   "id": "rfp-n2",
+   "skill": [
+    "reuse-first-principle"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "把这段代码格式化一下，尽快",
+   "note": "near-miss：要的是格式化，不是复用判定"
+  },
+  {
+   "id": "ccd-p1",
+   "skill": [
+    "cpp-concurrency-dds-principles"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "C++ 多线程伪共享和内存序怎么处理，DDS 零拷贝怎么做",
+   "note": "并发与 DDS 原则"
+  },
+  {
+   "id": "ccd-p2",
+   "skill": [
+    "cpp-concurrency-dds-principles"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "C++ 多线程伪共享和内存序怎么处理，DDS 零拷贝怎么做，给个清单",
+   "note": "并发与 DDS 原则（清单说法）"
+  },
+  {
+   "id": "ccd-n1",
+   "skill": [
+    "cpp-concurrency-dds-principles"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "帮我写个 Python 爬虫抓网页",
+   "note": "near-miss：要的是爬虫实现，不是 C++ 并发"
+  },
+  {
+   "id": "ccd-n2",
+   "skill": [
+    "cpp-concurrency-dds-principles"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "帮我写个 Python 爬虫抓网页，尽快",
+   "note": "near-miss：要的是爬虫实现，不是 C++ 并发"
+  },
+  {
+   "id": "rda-p1",
+   "skill": [
+    "real-data-acceptance"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "CI 全绿了但我不放心，交付前用真实数据库和真实账号狠狠实测一遍",
+   "note": "正式说法：模拟绿与真实证明分开，交付前真实链路验收"
+  },
+  {
+   "id": "rda-p2",
+   "skill": [
+    "real-data-acceptance"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "测试都过了，真机上新建的东西却只走完一半，这功能到底通没通",
+   "note": "口语：半闭环质疑，要真实路径取证"
+  },
+  {
+   "id": "rda-n1",
+   "skill": [
+    "real-data-acceptance"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "这个函数报空指针，帮我定位根因",
+   "note": "near-miss：单个程序失败定位，属于 debug"
+  },
+  {
+   "id": "rda-n2",
+   "skill": [
+    "real-data-acceptance"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "帮我把这份验收报告翻译成英文",
+   "note": "near-miss：提到验收，但要的是翻译，不是真实数据验收"
+  },
+  {
+   "id": "aef-p1",
+   "skill": [
+    "adversarial-experience-flywheel"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "这版提示词别自批自改，盲测加影子双跑看看是不是真的变好了",
+   "note": "正式说法：禁自批、盲测、影子对照"
+  },
+  {
+   "id": "aef-p2",
+   "skill": [
+    "adversarial-experience-flywheel"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "把这次失败经验沉淀成技能吧，先放候选区隔离验证再晋升",
+   "note": "口语：经验飞轮候选隔离"
+  },
+  {
+   "id": "aef-n1",
+   "skill": [
+    "adversarial-experience-flywheel"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "交付前用真实账号过一遍真实链路",
+   "note": "near-miss：真实数据验收，属于 real-data-acceptance"
+  },
+  {
+   "id": "aef-n2",
+   "skill": [
+    "adversarial-experience-flywheel"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "帮我把这篇对抗验证的文章翻译成英文",
+   "note": "near-miss：提到对抗验证，但要的是翻译"
+  },
+  {
+   "id": "fat-p1",
+   "skill": [
+    "fullstack-acceptance-testing"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "交付前前后端一起严谨测一遍，真浏览器逛每个控件，切去登录页回来别重置",
+   "note": "正式说法：探索式 QA 加状态持久化矩阵"
+  },
+  {
+   "id": "fat-p2",
+   "skill": [
+    "fullstack-acceptance-testing"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "卡片里同一句话复读两遍还露英文 key，两个界面状态还对不上，系统测一下",
+   "note": "口语：渲染洁净度与跨面一致性"
+  },
+  {
+   "id": "fat-n1",
+   "skill": [
+    "fullstack-acceptance-testing"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "把这份全栈测试报告翻译成英文",
+   "note": "near-miss：提到全栈测试，但要的是翻译"
+  },
+  {
+   "id": "fat-n2",
+   "skill": [
+    "fullstack-acceptance-testing"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "这个界面配色太阴间了，打磨一下质感",
+   "note": "near-miss：视觉打磨，属于 design 类技能"
+  },
+  {
+   "id": "vbc-p1",
+   "skill": [
+    "verification-before-completion"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "先验证再汇报，没跑新鲜检查不许说修好了，证据贴出来",
+   "note": "正式说法：完成前证据门禁"
+  },
+  {
+   "id": "vbc-p2",
+   "skill": [
+    "verification-before-completion"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "子代理说完成了，CI 也绿了，这就能报交付吗",
+   "note": "口语：转述与 CI 绿不等于完成"
+  },
+  {
+   "id": "vbc-n1",
+   "skill": [
+    "verification-before-completion"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "完成率报表几点能导出",
+   "note": "near-miss：提到完成，但问的是报表导出时间"
+  },
+  {
+   "id": "vbc-n2",
+   "skill": [
+    "verification-before-completion"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "把这份完成报告翻译成英文",
+   "note": "near-miss：提到完成，但要的是翻译"
+  },
+  {
+   "id": "sdd-p1",
+   "skill": [
+    "spec-driven-development"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "先别写代码，帮我把这个功能需求拷问清楚，写成规格和验收标准",
+   "note": "正式说法：规格先行"
+  },
+  {
+   "id": "sdd-p2",
+   "skill": [
+    "spec-driven-development"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "这个需求太大了，拆成能一步步交付验收的小步，目标和不做什么先定",
+   "note": "口语：垂直切片与非目标"
+  },
+  {
+   "id": "sdd-n1",
+   "skill": [
+    "spec-driven-development"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "把这份需求规格文档翻译成英文",
+   "note": "near-miss：提到规格，但要的是翻译"
+  },
+  {
+   "id": "sdd-n2",
+   "skill": [
+    "spec-driven-development"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "这份规格说明的排版太乱了，整理一下版面",
+   "note": "near-miss：提到规格，但要的是版面整理"
+  },
+  {
+   "id": "api-p1",
+   "skill": [
+    "api-and-interface-design"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "设计一下这个列表接口的契约，字段、分页、错误码和幂等都定清",
+   "note": "正式说法：接口契约设计"
+  },
+  {
+   "id": "api-p2",
+   "skill": [
+    "api-and-interface-design"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "前后端字段老对不上，加个字段又怕旧客户端崩，接口约定怎么定",
+   "note": "口语：字段漂移与兼容"
+  },
+  {
+   "id": "api-n1",
+   "skill": [
+    "api-and-interface-design"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "把这份接口契约文档翻译成英文",
+   "note": "near-miss：提到接口契约，但要的是翻译"
+  },
+  {
+   "id": "api-n2",
+   "skill": [
+    "api-and-interface-design"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "帮我把接口文档排版得好看一点",
+   "note": "near-miss：文档版式，属于 design 类技能"
+  },
+  {
+   "id": "sec-p1",
+   "skill": [
+    "security-hardening-audit"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "上线前做一次安全审计，查越权、注入和密钥泄漏",
+   "note": "正式说法：只读安全审计"
+  },
+  {
+   "id": "sec-p2",
+   "skill": [
+    "security-hardening-audit"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "新引的这个依赖和外部技能安不安全，会不会把密钥带出去",
+   "note": "口语：供应链审查"
+  },
+  {
+   "id": "sec-n1",
+   "skill": [
+    "security-hardening-audit"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "审查一下这个 diff 能不能合，挑挑问题",
+   "note": "near-miss：diff 审查，属于 change-review"
+  },
+  {
+   "id": "sec-n2",
+   "skill": [
+    "security-hardening-audit"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "把这篇安全审计的文章总结成三句话",
+   "note": "near-miss：提到安全审计，但要的是摘要"
+  },
+  {
+   "id": "dbm-p1",
+   "skill": [
+    "database-schema-migration"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "设计一下这张表的结构和索引，老数据回填怎么迁不锁表",
+   "note": "正式说法：结构与迁移"
+  },
+  {
+   "id": "dbm-p2",
+   "skill": [
+    "database-schema-migration"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "线上表要加字段改类型，怕迁移一半失败回不去，步骤怎么排",
+   "note": "口语：扩缩容与回滚"
+  },
+  {
+   "id": "dbm-n1",
+   "skill": [
+    "database-schema-migration"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "把这份数据库迁移报告翻译成英文",
+   "note": "near-miss：提到迁移，但要的是翻译"
+  },
+  {
+   "id": "dbm-n2",
+   "skill": [
+    "database-schema-migration"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "数据库迁移要花多少钱，预算表在哪",
+   "note": "near-miss：提到迁移，但问的是预算"
+  },
+  {
+   "id": "cut-p1",
+   "skill": [
+    "multi-env-release-cutover"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "内测过了，把新版推到生产，切版前要检查什么",
+   "note": "正式说法：生产切版检查"
+  },
+  {
+   "id": "cut-p2",
+   "skill": [
+    "multi-env-release-cutover"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "三台机器版本不一致，想对齐到同一版，切完怎么确认真生效",
+   "note": "口语：多机对齐与切后确认"
+  },
+  {
+   "id": "cut-n1",
+   "skill": [
+    "multi-env-release-cutover"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "远程那台机器连不上了，帮我看看是睡了还是网络卡",
+   "note": "near-miss：连通故障定位，属于 remote-dev-diagnosis"
+  },
+  {
+   "id": "cut-n2",
+   "skill": [
+    "multi-env-release-cutover"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "把这份发布说明翻译成英文发出去",
+   "note": "near-miss：提到发布，但要的是翻译"
+  },
+  {
+   "id": "xpr-p1",
+   "skill": [
+    "x-post-reader",
+    "skill-router"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "这条 X 帖子讲了什么，吸收一下 https://x.com/someone/status/1234567890",
+   "note": "正式说法：给 X 链接要求读原文吸收"
+  },
+  {
+   "id": "xpr-p2",
+   "skill": [
+    "x-post-reader"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "推特这条抓不到，你看看原文",
+   "note": "口语：被登录墙挡住，要求读 X 原文"
+  },
+  {
+   "id": "xpr-n1",
+   "skill": [
+    "x-post-reader"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "帮我写一条发 X 的文案，宣传新版本",
+   "note": "near-miss：提到 X，但要的是写文案初稿，属于 copy-review"
+  },
+  {
+   "id": "xpr-n2",
+   "skill": [
+    "x-post-reader"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "下个月小红书和 X 的选题排期表做一下",
+   "note": "near-miss：提到 X，但要的是选题排期，属于 content-calendar"
+  },
+  {
+   "id": "dcp-p1",
+   "skill": [
+    "desktop-client-portability",
+    "skill-router"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "把这个 Web 工作台做成 Windows 桌面客户端，要托盘和单实例",
+   "note": "正式说法：Web 转桌面客户端，点名系统集成需求"
+  },
+  {
+   "id": "dcp-p2",
+   "skill": [
+    "desktop-client-portability"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "能不能打包成本地跑的，不连服务器",
+   "note": "口语：问本地模式，不提壳与 sidecar 术语"
+  },
+  {
+   "id": "dcp-n1",
+   "skill": [
+    "desktop-client-portability"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "桌面壁纸换一张风景图，图标也排整齐",
+   "note": "near-miss: 桌面字样但是换壁纸排图标, 不是做客户端"
+  },
+  {
+   "id": "dcp-n2",
+   "skill": [
+    "desktop-client-portability"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "这台电脑的内存条想升级，看看兼容性",
+   "note": "near-miss: 本地硬件升级, 不是本地运行模式"
+  },
+  {
+   "id": "amr-p1",
+   "skill": [
+    "agent-memory-recall-eval",
+    "skill-router"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "记忆召回老把旧的当新的，测一下命中率和误注入",
+   "note": "正式说法：点名召回质量与量化指标"
+  },
+  {
+   "id": "amr-p2",
+   "skill": [
+    "agent-memory-recall-eval"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "它老记不住事，记忆系统现在能打几分",
+   "note": "口语：记不住加要评分，走诚实评分卡"
+  },
+  {
+   "id": "amr-n1",
+   "skill": [
+    "agent-memory-recall-eval"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "内存占用太高了，看看哪个进程吃的",
+   "note": "near-miss: 进程内存占用, 不是 Agent 记忆召回"
+  },
+  {
+   "id": "amr-n2",
+   "skill": [
+    "agent-memory-recall-eval"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "帮我把这份会议记录存进知识库归档",
+   "note": "near-miss: 文档归档存储, 不是召回质量评测"
+  },
+  {
+   "id": "saa-p1",
+   "skill": [
+    "social-account-automation-guardrails",
+    "skill-router"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "把小红书账号接上 MCP 自动发帖，部署在哪台机器好",
+   "note": "正式说法：账号自动化接入加部署选址"
+  },
+  {
+   "id": "saa-p2",
+   "skill": [
+    "social-account-automation-guardrails"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "扫码登录老被风控，拿不到二维码怎么办",
+   "note": "口语：风控信号，先查出口与环境"
+  },
+  {
+   "id": "saa-n1",
+   "skill": [
+    "social-account-automation-guardrails"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "小红书上刷到那家店的地址在哪",
+   "note": "near-miss: 平台上找店地址, 不是账号自动化"
+  },
+  {
+   "id": "saa-n2",
+   "skill": [
+    "social-account-automation-guardrails"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "这个账号的粉丝数最近涨了多少",
+   "note": "near-miss: 查账号数据, 不接入自动化不发布"
+  },
+  {
+   "id": "ter-p1",
+   "skill": [
+    "three-expert-review"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "每个组件都要三个专家评审，视觉交互工程各打分，挑完毛病再交付",
+   "note": "三专家评审门禁：三席独立打分与必须改勾销"
+  },
+  {
+   "id": "ter-p2",
+   "skill": [
+    "three-expert-review",
+    "skill-router"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "别自评自夸了，找几个审阅者独立审一下这批产出",
+   "note": "口语：独立审阅者与自评作废"
+  },
+  {
+   "id": "ter-n1",
+   "skill": [
+    "three-expert-review"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "看一下这个 diff 能不能合，五轴审查一下",
+   "note": "near-miss：单人 diff 审查走 change-review"
+  },
+  {
+   "id": "ter-n2",
+   "skill": [
+    "three-expert-review"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "这个界面太丑了，截图迭代打磨细节",
+   "note": "near-miss：打磨本身走 ui-polish-loop"
+  },
+  {
+   "id": "lro-p1",
+   "skill": [
+    "legacy-repo-optimization"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "深度评审这个老仓库，优化它的前后端，分批做到九分",
+   "note": "存量仓分批优化：盘点、定批、目标分"
+  },
+  {
+   "id": "lro-p2",
+   "skill": [
+    "legacy-repo-optimization",
+    "skill-router"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "这个仓太烂了系统整治一下，别重写，一批一批把质量提上去",
+   "note": "口语：存量整治不重写"
+  },
+  {
+   "id": "lro-n1",
+   "skill": [
+    "legacy-repo-optimization"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "看一下这个 diff 能不能合",
+   "note": "near-miss：单次 diff 审查走 change-review"
+  },
+  {
+   "id": "lro-n2",
+   "skill": [
+    "legacy-repo-optimization"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "这个接口偶尔报空指针，帮我定位根因",
+   "note": "near-miss：单点根因走 debug"
+  },
+  {
+   "id": "bsi-p1",
+   "skill": [
+    "busy-steer-interjection"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "这个 agent 不支持插话，发了消息必须等回复才能继续发，帮我把运行中补充消息做出来",
+   "note": "插话通道：排队与注入语义"
+  },
+  {
+   "id": "bsi-p2",
+   "skill": [
+    "busy-steer-interjection",
+    "skill-router"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "回复生成到一半我想纠正一句，能不能直接塞进当前这一轮",
+   "note": "口语：注入当前回合"
+  },
+  {
+   "id": "bsi-n1",
+   "skill": [
+    "busy-steer-interjection"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "它问我选哪个方案，我发了个新问题，它把新问题当成答案了",
+   "note": "near-miss：待答吞消息走 state-truth"
+  },
+  {
+   "id": "bsi-n2",
+   "skill": [
+    "busy-steer-interjection"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "发送按钮在生成时灰得太难看了，调一下样式",
+   "note": "near-miss：纯视觉走 ui-polish-loop"
+  },
+  {
+   "id": "wfr-p1",
+   "skill": [
+    "web-fetch-routing"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "给 agent 接个浏览器工具，要能保持登录态，选型和安全边界帮我定一下",
+   "note": "抓取选型加接缝安全"
+  },
+  {
+   "id": "wfr-p2",
+   "skill": [
+    "web-fetch-routing",
+    "skill-router"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "这个网页抓下来是空壳，反爬还老拦我们，该换什么抓法",
+   "note": "口语：空壳加反爬分层路由"
+  },
+  {
+   "id": "wfr-n1",
+   "skill": [
+    "web-fetch-routing"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "帮我把这条 X 帖子原文读出来总结一下",
+   "note": "near-miss：单条帖子走 x-post-reader"
+  },
+  {
+   "id": "wfr-n2",
+   "skill": [
+    "web-fetch-routing"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "远程机器连不上了，是不是睡了",
+   "note": "near-miss：远程连通走 remote-dev-diagnosis"
+  },
+  {
+   "id": "tw-p1",
+   "skill": [
+    "technical-writing"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "这个项目的 README 写得看不懂，帮我重写成像样的门面，文档也一起治理",
+   "note": "README 门面加文档体系"
+  },
+  {
+   "id": "tw-p2",
+   "skill": [
+    "technical-writing",
+    "skill-router"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "文档几十篇新旧混在一起找不到，死链一堆，怎么治",
+   "note": "口语：导航归档与门禁"
+  },
+  {
+   "id": "tw-n1",
+   "skill": [
+    "technical-writing"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "帮我写一条新品发布的社交文案初稿",
+   "note": "near-miss：渠道文案走 copy-review"
+  },
+  {
+   "id": "tw-n2",
+   "skill": [
+    "technical-writing"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "把这次会议纪要整理成行动项",
+   "note": "near-miss：纪要走 minutes-to-actions"
+  },
+  {
+   "id": "fca-p1",
+   "skill": [
+    "fail-closed-contract-audit"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "监控里的数据明明过期了还显示正常，帮我查有没有假成功",
+   "note": "过期冒充新鲜"
+  },
+  {
+   "id": "fca-p2",
+   "skill": [
+    "fail-closed-contract-audit",
+    "skill-router"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "坏帧被吞了没人知道，降级了下游也看不出来，这条通路帮我审计一下",
+   "note": "口语：静默拒绝加降级不盖章"
+  },
+  {
+   "id": "fca-n1",
+   "skill": [
+    "fail-closed-contract-audit"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "把这份数据质量报告翻译成英文",
+   "note": "near-miss：翻译走文员，不触发契约审计"
+  },
+  {
+   "id": "fca-n2",
+   "skill": [
+    "fail-closed-contract-audit"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "这个传感器的采购报价能出个单吗",
+   "note": "near-miss：采购报价不触发契约审计"
+  },
+  {
+   "id": "mwc-p1",
+   "skill": [
+    "merge-wave-ci-batching"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "为什么一改就跑 CI，全部改好再跑不行吗，并行线怎么合并",
+   "note": "CI 攒批加合并波"
+  },
+  {
+   "id": "mwc-p2",
+   "skill": [
+    "merge-wave-ci-batching",
+    "skill-router"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "先把剩余批次都合进去，红点登记后最后统一修，别逐个挡合并",
+   "note": "口语：先合后修红点账"
+  },
+  {
+   "id": "mwc-n1",
+   "skill": [
+    "merge-wave-ci-batching"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "表格里合并单元格的快捷键是什么",
+   "note": "near-miss：合并单元格不触发合并波"
+  },
+  {
+   "id": "mwc-n2",
+   "skill": [
+    "merge-wave-ci-batching"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "这条流水线的产能报表几点能导出",
+   "note": "near-miss：产能报表不触发 CI 攒批"
+  },
+  {
+   "id": "ufta-p1",
+   "skill": [
+    "user-face-tool-audit"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "不只是截图工具，所有工具都检查下，看看有没有假成功和守卫误伤",
+   "note": "全工具盘点真调用，用户面审计"
+  },
+  {
+   "id": "ufta-p2",
+   "skill": [
+    "user-face-tool-audit",
+    "skill-router"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "主引擎怎么又降级了，截图截的是登录页还报成功",
+   "note": "口语：静默降级加假成功同现"
+  },
+  {
+   "id": "ufta-n1",
+   "skill": [
+    "user-face-tool-audit"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "这批工具的采购报价能出个单吗",
+   "note": "near-miss：提到工具，但要的是采购报价"
+  },
+  {
+   "id": "ufta-n2",
+   "skill": [
+    "user-face-tool-audit"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "帮我把这个工具的说明书翻译一下",
+   "note": "near-miss：翻译文档，不做真调用审计"
+  },
+  {
+   "id": "psm-p1",
+   "skill": [
+    "procedural-scene-modeling"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "这个高架建模很垃圾，细节能做好就是放在一起不行，找真实施工图来做",
+   "note": "拓扑与比例问题，程序化场景建模"
+  },
+  {
+   "id": "psm-p2",
+   "skill": [
+    "procedural-scene-modeling",
+    "skill-router"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "匝道汇入不丝滑，而且压线了，场景看着像玩具",
+   "note": "口语：线形加标线压线同现"
+  },
+  {
+   "id": "psm-n1",
+   "skill": [
+    "procedural-scene-modeling"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "这个界面的面板太塑料了，打磨一下配色和密度",
+   "note": "near-miss：界面打磨走 ui-polish-loop，不触发场景建模"
+  },
+  {
+   "id": "psm-n2",
+   "skill": [
+    "procedural-scene-modeling"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "帮我把这张高架照片修一下图发朋友圈",
+   "note": "near-miss：修图出图，不做场景建模"
+  },
+  {
+   "id": "imgi-p1",
+   "skill": [
+    "image-iteration"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "同一个人换一套衣服再换个场景，别换脸，一次改一个变量出图",
+   "note": "同一形象多轮迭代，锚点锁定单变量"
+  },
+  {
+   "id": "imgi-p2",
+   "skill": [
+    "image-iteration",
+    "skill-router"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "生图老是漂移，这张定版了换背景验一下还是不是她",
+   "note": "口语：漂移加定版换场景验证"
+  },
+  {
+   "id": "imgi-n1",
+   "skill": [
+    "image-iteration"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "帮我做一张活动海报，要有标题和日期",
+   "note": "near-miss：单张海报走 visual-brief-to-image，不做形象迭代"
+  },
+  {
+   "id": "imgi-n2",
+   "skill": [
+    "image-iteration"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "这张图的排版对齐看看有没有问题",
+   "note": "near-miss：成品图排版走 layout-review"
+  },
+  {
+   "id": "viz-p1",
+   "skill": [
+    "visualize-explainer"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "把 TCP 三次握手做成能一步一步走、还能调时延看变化的演示",
+   "note": "协议机制交互讲解，步进加调参"
+  },
+  {
+   "id": "viz-p2",
+   "skill": [
+    "visualize-explainer",
+    "skill-router"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "LRU 缓存淘汰我没懂，做个页面让我自己改容量看谁被踢出去",
+   "note": "口语：算法机制自己调参数验证"
+  },
+  {
+   "id": "viz-n1",
+   "skill": [
+    "visualize-explainer"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "帮我做一张活动海报，要有标题和日期",
+   "note": "near-miss：静态海报走 visual-brief-to-image，不做交互演示"
+  },
+  {
+   "id": "viz-n2",
+   "skill": [
+    "visualize-explainer"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "这个界面配色太塑料了，打磨一下",
+   "note": "near-miss：界面打磨走 ui-polish-loop"
+  },
+  {
+   "id": "prog-p1",
+   "skill": [
+    "agent-progress-projection",
+    "skill-router"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "同一件事发了三张卡，计划、进行中、已完成各一张，信息还重复，怎么改成一张卡原地更新",
+   "note": "多卡叠发改单卡投影"
+  },
+  {
+   "id": "prog-p2",
+   "skill": [
+    "agent-progress-projection",
+    "skill-router"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "别把工具调用和思考过程直接展示给用户，进度显示说人话",
+   "note": "展示翻译层"
+  },
+  {
+   "id": "prog-n1",
+   "skill": [
+    "agent-progress-projection"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "任务明明没做完却报处理完成，状态协议怎么治理",
+   "note": "near-miss：状态说谎走 state-truth"
+  },
+  {
+   "id": "prog-n2",
+   "skill": [
+    "agent-progress-projection"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "帮我给飞书群发一条消息",
+   "note": "near-miss：平台操作走 lark-cli-ops"
+  }
+ ]
 }

@@ -90,6 +90,7 @@
         "remote-dev-diagnosis",
         "workspace-hygiene",
         "state-truth",
+        "agent-progress-projection",
         "real-data-acceptance",
         "adversarial-experience-flywheel",
         "agent-context-boundary-principle",
