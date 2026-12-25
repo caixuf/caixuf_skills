@@ -1,0 +1,18 @@
+name: visualize-explainer
+version: 1.0.0
+category: design
+entry: SKILL.md
+runtimes:
+  hermes:
+    enabled: true
+    tags: [设计, 可视化, 交互讲解, 模拟模型]
+  claude-code:
+    enabled: true
+    user_invocable: true
+    slash_command: /visualize-explainer
+  codex:
+    enabled: true
+    user_invocable: true
+  opencode:
+    enabled: true
+    user_invocable: true

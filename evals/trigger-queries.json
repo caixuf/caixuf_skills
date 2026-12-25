@@ -1886,6 +1886,47 @@
       "split": "validation",
       "query": "这张图的排版对齐看看有没有问题",
       "note": "near-miss：成品图排版走 layout-review"
+    },
+    {
+      "id": "viz-p1",
+      "skill": [
+        "visualize-explainer"
+      ],
+      "should_trigger": true,
+      "split": "train",
+      "query": "把 TCP 三次握手做成能一步一步走、还能调时延看变化的演示",
+      "note": "协议机制交互讲解，步进加调参"
+    },
+    {
+      "id": "viz-p2",
+      "skill": [
+        "visualize-explainer",
+        "skill-router"
+      ],
+      "should_trigger": true,
+      "split": "validation",
+      "query": "LRU 缓存淘汰我没懂，做个页面让我自己改容量看谁被踢出去",
+      "note": "口语：算法机制自己调参数验证"
+    },
+    {
+      "id": "viz-n1",
+      "skill": [
+        "visualize-explainer"
+      ],
+      "should_trigger": false,
+      "split": "train",
+      "query": "帮我做一张活动海报，要有标题和日期",
+      "note": "near-miss：静态海报走 visual-brief-to-image，不做交互演示"
+    },
+    {
+      "id": "viz-n2",
+      "skill": [
+        "visualize-explainer"
+      ],
+      "should_trigger": false,
+      "split": "validation",
+      "query": "这个界面配色太塑料了，打磨一下",
+      "note": "near-miss：界面打磨走 ui-polish-loop"
     }
   ]
 }
