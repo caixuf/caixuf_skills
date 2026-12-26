@@ -1969,6 +1969,47 @@
    "split": "validation",
    "query": "帮我给飞书群发一条消息",
    "note": "near-miss：平台操作走 lark-cli-ops"
+  },
+  {
+   "id": "exp-p1",
+   "skill": [
+    "export-backup-integrity",
+    "skill-router"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "导出记忆和配置的功能不够稳，换机怕把人设和状态全丢了，怎么根治",
+   "note": "备份清单漏项与恢复完整性"
+  },
+  {
+   "id": "exp-p2",
+   "skill": [
+    "export-backup-integrity"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "点击导出备份后像卡死，导入又怕把现有数据冲掉",
+   "note": "导出进度超时与导入回滚"
+  },
+  {
+   "id": "exp-n1",
+   "skill": [
+    "export-backup-integrity"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "给订单表加个复合索引，慢查询怎么优化",
+   "note": "near-miss：结构迁移走 database-schema-migration"
+  },
+  {
+   "id": "exp-n2",
+   "skill": [
+    "export-backup-integrity"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "把新版推到生产，失败怎么回滚",
+   "note": "near-miss：发布切版走 multi-env-release-cutover"
   }
  ]
 }

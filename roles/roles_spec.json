@@ -91,6 +91,7 @@
         "workspace-hygiene",
         "state-truth",
         "agent-progress-projection",
+        "export-backup-integrity",
         "real-data-acceptance",
         "adversarial-experience-flywheel",
         "agent-context-boundary-principle",

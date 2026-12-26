@@ -87,6 +87,7 @@ caixuf_skills/
 | 合并波与 CI 攒批：设计先行并行、攒批合入、红点登记统一修复 | `merge-wave-ci-batching` | 单条红根因定位与多环境切版 |
 | 只读安全审计：访问控制、注入、密钥、供应链 | `security-hardening-audit` | 某次改动的 diff 审查与动手加固 |
 | 存储结构与安全迁移：约束、索引、扩缩容、回填回滚 | `database-schema-migration` | 接口字段契约与需求口径 |
+| 导出备份与导入恢复：清单全覆盖、原子写回读、坏段整包拒绝 | `export-backup-integrity` | 数据库结构迁移与发布切版回滚 |
 | 隔离工作区做最小改动并给出可核对证据 | `change-with-evidence` | 残留文件盘点结论 |
 | 远程连通、CI、工具与跨机器同步故障诊断 | `remote-dev-diagnosis` | 已定位根因后的代码改动 |
 | 盘点残留文件、未跟踪产物与临时目录 | `workspace-hygiene` | 改动点定位与回滚说明 |
