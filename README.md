@@ -69,6 +69,7 @@ caixuf_skills/
 | 美术精致感：图标、空状态、动效、质感、量表走查 | `visual-craft` | 色彩系统与整体打磨流程 |
 | 界面连续过渡：导航、卡片展开、列表重排、共享元素与 FLIP | `frontend-continuity-motion` | 静态视觉规范与配色字体 |
 | 前端视觉规范：设计 token、组件状态、UI 评审与浏览器验收 | `frontend-design-quality` | 单个转场动效的实现细节 |
+| 界面表层逐个替换专精组件：盘清单排序、demo 拍板、确定性映射、性能预算、真后端验收 | `component-replacement-surgery` | 整体色彩密度打磨与视觉规范本身 |
 | 程序失败根因未知：系统化复现、单假设、仪器化、缩小单元、防回归 | `debug` | 环境层连通与调度故障 |
 | 需求拷问成规格：目标、非目标、验收标准、垂直切片 | `spec-driven-development` | 模块边界选型与落代码实现 |
 | 结构性改动前定模块边界与依赖方向 | `architecture` | 边界已定后的落代码 |

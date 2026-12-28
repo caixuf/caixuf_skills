@@ -2092,6 +2092,46 @@
    "split": "validation",
    "query": "有人用提示词注入想套出系统提示，怎么防御",
    "note": "near-miss：注入防御走 security-hardening-audit"
+  },
+  {
+   "id": "csr-p1",
+   "skill": [
+    "component-replacement-surgery"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "界面表层太糙了，盘一下组件清单，一个一个找好看的专精组件换上，先出 demo 我拍板再接真后端",
+   "note": "正式说法：逐个替换、先 demo 拍板再接真后端"
+  },
+  {
+   "id": "csr-p2",
+   "skill": [
+    "component-replacement-surgery"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "这个开源头像组件比我们的好看多了，直接用上吧，别大改整个前端",
+   "note": "口语：单组件吸收替换，不搞大爆炸重构"
+  },
+  {
+   "id": "csr-n1",
+   "skill": [
+    "component-replacement-surgery"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "帮我把组件供应商的报价单整理成对比表格",
+   "note": "near-miss：提到组件，但要的是采购报价整理，不是替换组件"
+  },
+  {
+   "id": "csr-n2",
+   "skill": [
+    "component-replacement-surgery"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "帮我定一套设计 token 和组件状态规范",
+   "note": "near-miss：视觉规范属于 frontend-design-quality"
   }
  ]
 }
