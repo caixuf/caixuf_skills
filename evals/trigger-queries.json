@@ -2010,6 +2010,88 @@
    "split": "validation",
    "query": "把新版推到生产，失败怎么回滚",
    "note": "near-miss：发布切版走 multi-env-release-cutover"
+  },
+  {
+   "id": "imc-p1",
+   "skill": [
+    "im-card-reliability",
+    "skill-router"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "飞书卡片更新被限流了，进度刷不上去怎么办",
+   "note": "卡片更新预算守卫与降级"
+  },
+  {
+   "id": "imc-p2",
+   "skill": [
+    "im-card-reliability"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "按钮双击执行了两次，回调还经常超时点了没反应",
+   "note": "回调幂等与快速应答"
+  },
+  {
+   "id": "imc-n1",
+   "skill": [
+    "im-card-reliability"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "这张卡片排版太丑了，帮我把阶段结论排好看点",
+   "note": "near-miss：卡面展示走 agent-progress-projection"
+  },
+  {
+   "id": "imc-n2",
+   "skill": [
+    "im-card-reliability"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "用命令行给群里发一张卡片，查一下会话列表",
+   "note": "near-miss：卡片操作走 lark-cli-ops"
+  },
+  {
+   "id": "mrr-p1",
+   "skill": [
+    "model-refusal-loop-recovery",
+    "skill-router"
+   ],
+   "should_trigger": true,
+   "split": "train",
+   "query": "她句句都模板拒绝是不是坏了，换个话题也拒",
+   "note": "拒绝连环判别与历史去毒"
+  },
+  {
+   "id": "mrr-p2",
+   "skill": [
+    "model-refusal-loop-recovery"
+   ],
+   "should_trigger": true,
+   "split": "validation",
+   "query": "换了便宜模型后她越用越矜持，重启会话才正常",
+   "note": "档位误杀与历史污染"
+  },
+  {
+   "id": "mrr-n1",
+   "skill": [
+    "model-refusal-loop-recovery"
+   ],
+   "should_trigger": false,
+   "split": "train",
+   "query": "这类内容按审查政策到底能不能生成",
+   "note": "near-miss：审查政策咨询不走本技能"
+  },
+  {
+   "id": "mrr-n2",
+   "skill": [
+    "model-refusal-loop-recovery"
+   ],
+   "should_trigger": false,
+   "split": "validation",
+   "query": "有人用提示词注入想套出系统提示，怎么防御",
+   "note": "near-miss：注入防御走 security-hardening-audit"
   }
  ]
 }

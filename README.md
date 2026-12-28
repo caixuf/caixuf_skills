@@ -93,6 +93,8 @@ caixuf_skills/
 | 盘点残留文件、未跟踪产物与临时目录 | `workspace-hygiene` | 改动点定位与回滚说明 |
 | 状态真实性：假完成降级、迁移表、重试上界、空与离线三态 | `state-truth` | 单个程序失败的根因定位 |
 | 长任务进度投影：一事一卡、展示翻译层、终态对账 | `agent-progress-projection` | 状态协议本身与卡片平台操作 |
+| IM 卡片可靠性：预算守卫、错误码自愈、回调幂等、降级留痕 | `im-card-reliability` | 卡面展示排版与阶段结论写法 |
+| 模型拒绝连环恢复：历史去毒、重试换招、按档位计数 | `model-refusal-loop-recovery` | 人设文案改写与审查政策咨询 |
 | 真实数据验收：模拟绿与真实证明分开、验收清单、半闭环检查 | `real-data-acceptance` | 状态协议本身的治理规则 |
 | 前后端严谨测试：探索式 QA、状态持久化矩阵、契约、渲染洁净度、跨面一致 | `fullstack-acceptance-testing` | 真实数据闭环证明与单个根因定位 |
 | 报完成前证据门禁：新鲜验证、完整输出、措辞降级、阶段不冒充完成 | `verification-before-completion` | 实际跑真实链路取证 |
