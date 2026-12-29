@@ -1,5 +1,5 @@
 name: skill-router
-version: 1.27.0
+version: 1.28.0
 category: _entry
 entry: SKILL.md
 runtimes:
